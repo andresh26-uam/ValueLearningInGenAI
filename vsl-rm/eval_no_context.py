@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
+import os
+default_n_threads = 8
+os.environ['OPENBLAS_NUM_THREADS'] = f"{default_n_threads}"
+os.environ['MKL_NUM_THREADS'] = f"{default_n_threads}"
+os.environ['OMP_NUM_THREADS'] = f"{default_n_threads}"
 
 from dataclasses import dataclass, field
 from functools import partial
 import csv
-import os
 from pathlib import Path
 from pprint import pprint
 import sys
 from typing import Any, Dict, List, Optional
 from enum import Enum
 import json
+from dotenv import load_dotenv
 import numpy as np
 import pandas as pd
 from sentence_transformers import SentenceTransformer
@@ -66,6 +71,9 @@ from vsllib.utils import  ScriptArguments, analyze_clustering, argument_parser, 
     invalid="raise",
     under="raise",
 )"""
+
+
+load_dotenv()
 
 @dataclass
 class EvalArguments(ScriptArguments):
@@ -975,7 +983,7 @@ def main() -> None:
                         value_outcome_agreements=value_outcome_agreements,
                         value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
                     )
-
+            print("Starting context evaluation...")
             output = trainer.evaluate_contexts(eval_dataset=dataset.eval_dataset,
                                                 test_dataset=dataset.test_dataset,
                                                 train_dataset=dataset.train_dataset,
@@ -988,6 +996,7 @@ def main() -> None:
                                                test_response_lengths=test_response_lengths,
                                                do_llm_summarization=script_args.do_llm_summarization,
                                                llm_provider=script_args.llm_provider)
+            print("Saving context evaluation...")
             save_context_evaluation(output, output_dir=script_args.results_dir)
 
             evaluate_clusterings(script_args, model, tokenizer, dataset,
