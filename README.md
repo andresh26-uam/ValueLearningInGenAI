@@ -1,12 +1,12 @@
 # Value System Learning in Generative AI
 
-This repository explores the problem of learning value systems using reward models from preference datasets. 
+This repository explores the problem of learning value systems using reward models from preference datasets. This is a development branch.
 
 Our main algorithm, VSL-RM observes a preference dataset of prompt-response pairs based on both a given set of value labels and on the personal preference of diverse agents with different value systems (multiobjective preference weights). Then, it simultaneously learns a reward vector model that implements a value alignment specification for the given set of values and a set of preference weights (value system) that describes the personal preferences observed.
 
-We will be exploring a context dependent variant of the problem when the set of weights will vary depending explicitly on contextual conditions given in the prompts.
+We are be exploring a context dependent variant of the problem when the set of weights will vary depending explicitly on contextual conditions given in the prompts.
 
-Currently, we have experiments trained on the [Ultrafeedback](https://huggingface.co/datasets/openbmb/UltraFeedback) and [PKU-Alignment (Align-Anything, text-to-text)](https://huggingface.co/datasets/PKU-Alignment/align-anything) datasets.
+Currently, we have experiments trained on the [Ultrafeedback](https://huggingface.co/datasets/openbmb/UltraFeedback), [PKU-Alignment (Align-Anything, text-to-text)](https://huggingface.co/datasets/PKU-Alignment/align-anything) and [OASST (Open Assistant 2)](https://huggingface.co/datasets/OpenAssistant/oasst2) datasets.
 
 Trained models will be published shortly.
 

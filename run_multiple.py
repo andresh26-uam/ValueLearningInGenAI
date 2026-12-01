@@ -1,6 +1,7 @@
 
 """Run a parameter sweep by creating temporary config-file variants."""
 
+import argparse
 import itertools
 import json
 import math
@@ -12,24 +13,24 @@ import traceback
 from pathlib import Path
 
 # PKU TRAIN EPOCHS = 100
-
+WANDB_PROJECT = "ValueSystemLearningInGenAI-vsl-rm"
 GPUS=""
 USE_CPU = True
 USE_SBATCH = True
 assert GPUS in {"L40S:1", "H100:1", ""}, f"GPUS must be one of 'L40S:1' or 'H100:1', or nothing (\"\"), but got {GPUS}"
 DATASET = "oasst"
-BASE_CONFIG = "run_configs/llama_ctx_linear_ae_kmeans.json"
-MAX_SIMULTANEOUS_RUNS = 8
-N_SEEDS_PER_RUN = 3
-MODEL_ALIAS = "llama"
+BASE_CONFIG = "run_configs/eval_oasstpythia.json"
+MAX_SIMULTANEOUS_RUNS = 1
+N_SEEDS_PER_RUN = 1
+MODEL_ALIAS = "pythia"
 DISCORDANCE_EPSILON = "use_default"
-CPU_PROCESSES_PER_RUN = 2
-MEMORY_GB_PER_RUN = 20
+CPU_PROCESSES_PER_RUN = 1
+MEMORY_GB_PER_RUN = 16
 
 LAST_TRACEBACK_PATH = Path("___last_rumultiple_traceback.txt")
 
 
-def _write_parallel_script(path, commands, use_current_allocation):
+def _write_parallel_script(path, commands, use_current_allocation, wandb_project=WANDB_PROJECT):
     dataset_ready_file = path.with_suffix(".dataset-ready")
     leader_finished_file = path.with_suffix(".leader-finished")
     quoted_ready_file = shlex.quote(str(dataset_ready_file))
@@ -41,6 +42,8 @@ def _write_parallel_script(path, commands, use_current_allocation):
     ]
     if use_current_allocation:
         lines.append("export RUN_IN_CURRENT_ALLOCATION=1")
+    if wandb_project:
+        lines.append(f"export WANDB_PROJECT={shlex.quote(wandb_project)}")
     lines.extend(
         [
             "(",
@@ -82,7 +85,7 @@ def _write_parallel_script(path, commands, use_current_allocation):
 
 
 print(f"Running sweep for dataset:\n {DATASET}\nbase config:\n {BASE_CONFIG}\nmodel alias: \n {MODEL_ALIAS}")
-assert MODEL_ALIAS in {"llama", "smol"}
+assert MODEL_ALIAS in {"llama", "smol", "pythia", "mlp", "gemma"}, f"Model alias {MODEL_ALIAS} is not one of the allowed values: 'llama', 'smol', 'pythia', 'mlp', or 'gemma'."
 assert MODEL_ALIAS in BASE_CONFIG, f"Model alias {MODEL_ALIAS} not in base config name path {BASE_CONFIG}, which may indicate a mismatch between the base config and the model alias."
 if not USE_CPU and not GPUS:
     raise ValueError("A non-empty GPUS value is required when USE_CPU is False.")
@@ -94,33 +97,35 @@ elif DATASET == "ultra":
     NUM_TRAIN_EPOCHS = [10]
 elif DATASET == "oasst":
     NUM_VALUES = 7
-    NUM_TRAIN_EPOCHS = [75]
+    NUM_TRAIN_EPOCHS = [40]
 elif DATASET == "prism":
     NUM_VALUES = 7
     NUM_TRAIN_EPOCHS = [50]
 else:
     raise ValueError(f"Unknown dataset {DATASET}")
 ARGS_TO_CHANGE = {
-    "loss_func_type":["DEFAULT"],
+    "loss_func_type":["EVALUATION_ONLY"],
     "C1_learning_rate": [0.0003],
     "C1_grounding_learning_rate": [0.0003],
     "C1_context_learning_rate": [0.0003],
-    "weight_decay": [0.001,0.0],
+    "weight_decay": [0.001],
     "vae_type": ["ae"],
     "vae_dropout": [0.0],
     "max_grad_norm": [10.0,],
-    "ctx_coefficient": [1.0],
+    "ctx_coefficient": [0.0],
     "ctx_chr_coefficient": [0.0],
-    "do_initialization": [False, True],
-    "vae_orthogonality_coefficient": [1.0],
-    "detach_context_selection_for_value_system_selection": [False, True],
+    "do_initialization": [False],
+    #"do_vs_initialization": [False, True],
+    "vae_orthogonality_coefficient": [0.0],
+    "detach_context_selection_for_value_system_selection": [False],
     "layer_normalization": ["BatchNorm"],
+    #"clustering_algorithm": ["kNLPmeans_textrank", "kmeans"],
     "final_layer_activation": ["none"],
     "vs_weight_initialization": ["equal"],
-    "grounding_loss_tendency_update_ratio": [0.1,0.01],
+    #"grounding_loss_tendency_update_ratio": [0.01],
     "vae_latent_dim": [128],
-    "C2_max_contexts": [20],
-    "C2_max_value_systems": [20]
+    "C2_max_contexts": [10],
+    "C2_max_value_systems": [10]
 }
 # If an argument starts with C<number>_, arguments with the same number are
 # coupled and vary together by position instead of by Cartesian product.
@@ -131,8 +136,6 @@ ARGS_TO_CHANGE = {
 
 AVOID_COMBINATIONS = [
     {"ctx_coefficient": 50.0, "do_initialization": False},
-    {"ctx_coefficient": 1.0, "vae_orthogonality_coefficient": 1.0, "max_contexts": 10},
-
     {"final_layer_activation": "Tanh",},
 ]
 def _split_coupled_arguments(arguments):
@@ -187,6 +190,15 @@ def _config_variants(base_config):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Run a parameter sweep.")
+    parser.add_argument(
+        "--wandb-project",
+        default=None,
+        help="W&B project to use for every run in the sweep.",
+    )
+    args = parser.parse_args()
+    wandb_project = args.wandb_project
+
     base_path = Path(BASE_CONFIG)
     with base_path.open(encoding="utf-8") as config_file:
         base_config = json.load(config_file)
@@ -264,9 +276,11 @@ def main():
 
             cycle_number = cycle_start // MAX_SIMULTANEOUS_RUNS + 1
             batch_script = temporary_directory / f"cycle_{cycle_number}.sh"
-            _write_parallel_script(batch_script, cycle, USE_SBATCH)
+            _write_parallel_script(batch_script, cycle, USE_SBATCH, wandb_project)
             if USE_SBATCH:
                 sbatch_command = ["sbatch", "--wait"]
+                if wandb_project:
+                    sbatch_command.append(f"--export=ALL,WANDB_PROJECT={wandb_project}")
                 if USE_CPU:
                     sbatch_command.extend(
                         [
