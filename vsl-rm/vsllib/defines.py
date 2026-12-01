@@ -232,6 +232,13 @@ SENTENCE_MODEL_SIZES = {
 
 MODEL_PRESETS: Dict[str, Dict[str, Any]] = {
     "mlp": {},
+    "pythia": {
+        "tokenizer_use_fast": None,
+        "tokenizer_add_pad_token": False,
+        "use_flash_attention_2": False,
+        "tokenizer_use_auth_token": False,
+        "device_map": "auto"
+    },
     "gemma": {
         "tokenizer_use_fast": None,
         "tokenizer_add_pad_token": False,
@@ -278,6 +285,11 @@ def infer_variant(model_name: str, requested_variant: str) -> str:
         return "smol"
     if "mlp" in lower_name:
          return "mlp"
+    if "pythia" in lower_name:
+         
+         import oasstmodel.model_training.models.reward_model 
+         print("IMPORTED?")
+         return "pythia"
     
     raise ValueError(
         "Could not infer model variant from model_name. "

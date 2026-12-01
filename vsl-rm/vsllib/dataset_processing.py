@@ -220,7 +220,6 @@ class BasePairwisePreferenceDataset():
             print("KEYS?", self.data[0].keys())
             print("RECALCULATING EMBEDDINGS WITH MODEL")
             recalculate_features = True
-            exit(1)
         # Extract value keys from the first data item
         if self.data:
             self.value_keys = [key for key in self.data[0].keys() if key.startswith("value_") and key.endswith("_1")]
