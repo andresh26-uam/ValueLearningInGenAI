@@ -1,0 +1,16 @@
+# Python dependencies for the V3.6 reproducibility package.
+# Install with:  pip install -r requirements.txt
+
+# Core analysis + visualization
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+statsmodels>=0.14
+
+# Collection (optional — required only if re-running OpenRouter API calls)
+litellm>=1.30
+
+# Tests
+pytest>=7.0
+PyYAML>=6.0

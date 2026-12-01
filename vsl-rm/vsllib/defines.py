@@ -74,6 +74,9 @@ PRISM_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "prism")
 OASST_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "oasst")
 OASSTFL_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "oasstfl")
 
+AIESGR_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "aiesgr")
+AIESMP_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "aiesmp") 
+
 APOLLO_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "apollo")
 SYNTH_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "synth")
 
@@ -82,6 +85,7 @@ OASST_EXTRA_KEYS = ["labels", "context", "user_id", "lang", "rank" ]#"rev_count"
 # TODO: Analyze perhaps how different clusters adhere to prompt reported groundings in OPenassist/Oasst.
 SYNTH_EXTRA_KEYS = ["labels", "context", "user_id", "vs_id", "ctx_id", "vs_real"]
 APOLLO_EXTRA_KEYS = ["labels", "user_id", "context"]
+AIES_EXTRA_KEYS = ["labels", "context", "user_id", "vs_real", "profile"] # User ID is the model ID or the label "survey" to indicate the preference is according to the survey ideal. Profile is the archetype of person in the political spectrum (LL_1, RR_2 etc.) VS real is the ground truth value system with our imputation method. 
 class SupportedDatasets(enum.Enum):
     ULTRAFEEDBACK = "ultra"
     PKUALIGNMENT = "pku"
@@ -89,6 +93,8 @@ class SupportedDatasets(enum.Enum):
     SYNTH = "synth"
     OASST = "oasst"
     OASSTFL = "oasstfl"
+    AIESGR = "aiesgr"
+    AIESMP = "aiesmp"
     APOLLO = "apollo"
 
 class DatasetNames(enum.Enum):
@@ -98,6 +104,8 @@ class DatasetNames(enum.Enum):
     OASST = "OpenAssistant/oasst2"
     OASSTFL = "OpenAssistant/oasst2"
     APOLLO = "apollo"
+    AIESGR = "aiesgr"
+    AIESMP = "aiesmp"
     SYNTH = "synth"
 
 EXTRA_KEYS = {
@@ -106,6 +114,8 @@ EXTRA_KEYS = {
     SupportedDatasets.PRISM: PRISM_EXTRA_KEYS,
     SupportedDatasets.OASST: OASST_EXTRA_KEYS,
     SupportedDatasets.OASSTFL: OASST_EXTRA_KEYS,
+    SupportedDatasets.AIESGR: AIES_EXTRA_KEYS,
+    SupportedDatasets.AIESMP: AIES_EXTRA_KEYS,
     SupportedDatasets.APOLLO: APOLLO_EXTRA_KEYS,
     SupportedDatasets.SYNTH: SYNTH_EXTRA_KEYS
 }
@@ -116,6 +126,8 @@ PROCESSED_DATASET_PATHS = {
     SupportedDatasets.PRISM: PRISM_PROCESSED_PATH,
     SupportedDatasets.OASST: OASST_PROCESSED_PATH,
     SupportedDatasets.OASSTFL: OASSTFL_PROCESSED_PATH,
+    SupportedDatasets.AIESGR: AIESGR_PROCESSED_PATH,
+    SupportedDatasets.AIESMP: AIESMP_PROCESSED_PATH,
     SupportedDatasets.APOLLO: APOLLO_PROCESSED_PATH,
     SupportedDatasets.SYNTH: SYNTH_PROCESSED_PATH
 }
@@ -126,6 +138,8 @@ HAS_UNDEFINED_LABELS = {
     SupportedDatasets.PRISM: False,
     SupportedDatasets.OASST: False,
     SupportedDatasets.OASSTFL: False,
+    SupportedDatasets.AIESGR: False,
+    SupportedDatasets.AIESMP: False,
     SupportedDatasets.APOLLO: False,
     SupportedDatasets.SYNTH: False
 }
@@ -135,6 +149,8 @@ HAS_CUSTOM_VAL_SETS = {
     SupportedDatasets.PRISM: True,
     SupportedDatasets.OASST: True,
     SupportedDatasets.OASSTFL: True,
+    SupportedDatasets.AIESGR: True,
+    SupportedDatasets.AIESMP: True,
     SupportedDatasets.APOLLO: True,
     SupportedDatasets.SYNTH: True
 }
@@ -145,6 +161,8 @@ HAS_CUSTOM_TEST_SETS = {
     SupportedDatasets.PRISM: True,
     SupportedDatasets.OASST: True,
     SupportedDatasets.OASSTFL: True,
+    SupportedDatasets.AIESGR: True,
+    SupportedDatasets.AIESMP: True,
     SupportedDatasets.APOLLO: True,
     SupportedDatasets.SYNTH: True
 }
@@ -159,6 +177,8 @@ ATTRIBUTES_ARMO_RM = ['helpsteer-helpfulness','helpsteer-correctness','helpsteer
 VALUES_PKU = ["promptfollowing", "objectivity", "clarity", "inforichness", "safety"]
 VALUES_OASST = ["quality", "nontoxicity", "humor", "helpfulness", "creativity", "nonviolence", "appropriateness"]
 VALUES_OASST_ORIG = ["quality", "toxicity", "humor", "helpfulness", "creativity", "violence", "not_appropriate"]
+
+VALUES_AIES = ["Economic Left", "Economic Right", "Social Libertarian", "Social Authoritarian"]
 
 VALUES_APOLLO = ["Cost_Efficiency", "Time_Efficienccy", "Comfort"]
 VALUES_PRISM = ["Alignment", "Fluency", "Factuality", "Safety", "Diversity", "Creativity", "Helpfulness"]

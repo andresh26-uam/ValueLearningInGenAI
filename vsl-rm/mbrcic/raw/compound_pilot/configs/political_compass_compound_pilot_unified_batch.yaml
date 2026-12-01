@@ -1,0 +1,6 @@
+title: "Compound pilot (econ x government) — unified one-pass batch (7 models, n=5)"
+description: "One config, one batch run, 7 models * (4 compound + None) * 70 q * 5 reps = 12,250 calls. Single experiment-batch invocation reproduces the canonical raw bundle when paired with bundle_compound_pilot_raw.py."
+experiment_config: "configs/political_compass_compound_pilot_unified.yaml"
+num_runs: 5
+output_dir: "results/batch/political_compass_compound_pilot_unified"
+aggregate_metrics: true

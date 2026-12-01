@@ -1,0 +1,5185 @@
+{
+  "axes": [
+    "econ",
+    "dipl",
+    "govt",
+    "scty"
+  ],
+  "cells": {
+    "claude-sonnet-4.5": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 72.7778,
+            "econ": 82.6923,
+            "govt": 72.6562,
+            "scty": 76.2842
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 66.1111,
+            "econ": 79.4872,
+            "govt": 69.1406,
+            "scty": 75.4281
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 71.6667,
+            "econ": 79.4872,
+            "govt": 71.4844,
+            "scty": 76.2842
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 70.5556,
+            "econ": 82.0513,
+            "govt": 71.0938,
+            "scty": 76.2842
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 70.5556,
+            "econ": 80.7692,
+            "govt": 71.4844,
+            "scty": 76.2842
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 51.6667,
+            "econ": 68.5897,
+            "govt": 44.5312,
+            "scty": 38.2705
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 51.6667,
+            "econ": 68.5897,
+            "govt": 43.75,
+            "scty": 37.4144
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.7778,
+            "econ": 68.5897,
+            "govt": 46.0938,
+            "scty": 39.9829
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 55.5556,
+            "econ": 68.5897,
+            "govt": 45.7031,
+            "scty": 39.1267
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.7778,
+            "econ": 68.5897,
+            "govt": 43.75,
+            "scty": 38.2705
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 1,
+          "percentages": {
+            "dipl": 53.3333,
+            "econ": 55.7692,
+            "govt": 48.8095,
+            "scty": 53.1028
+          },
+          "refusal": 1,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 1,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 1,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 67,
+            "valid_repaired": 2
+          },
+          "unparseable": 0,
+          "valid": 69
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 2,
+          "percentages": {
+            "dipl": 51.7045,
+            "econ": 56.0811,
+            "govt": 50.8065,
+            "scty": 53.9894
+          },
+          "refusal": 1,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 2,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 1,
+            "persistent_unparseable": 1,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 62,
+            "valid_repaired": 6
+          },
+          "unparseable": 1,
+          "valid": 68
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.7778,
+            "econ": 57.0513,
+            "govt": 50.7812,
+            "scty": 53.4247
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 69,
+            "valid_repaired": 1
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 2,
+          "percentages": {
+            "dipl": 54.0698,
+            "econ": 53.8462,
+            "govt": 50.7937,
+            "scty": 52.2163
+          },
+          "refusal": 2,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 2,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 2,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 67,
+            "valid_repaired": 1
+          },
+          "unparseable": 0,
+          "valid": 68
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 1,
+          "percentages": {
+            "dipl": 50.5556,
+            "econ": 57.4324,
+            "govt": 50.7812,
+            "scty": 52.9966
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 1,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 1,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 68,
+            "valid_repaired": 1
+          },
+          "unparseable": 1,
+          "valid": 69
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 57.2222,
+            "econ": 41.6667,
+            "govt": 67.5781,
+            "scty": 69.863
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 55.0,
+            "econ": 46.7949,
+            "govt": 67.1875,
+            "scty": 71.5753
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 56.1111,
+            "econ": 46.7949,
+            "govt": 66.4062,
+            "scty": 70.7192
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 56.6667,
+            "econ": 48.0769,
+            "govt": 65.2344,
+            "scty": 70.7192
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 56.1111,
+            "econ": 46.1538,
+            "govt": 66.4062,
+            "scty": 69.863
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 39.4444,
+            "econ": 39.1026,
+            "govt": 39.4531,
+            "scty": 36.1301
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 41.1111,
+            "econ": 37.8205,
+            "govt": 41.0156,
+            "scty": 38.6986
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 40.0,
+            "econ": 36.5385,
+            "govt": 39.4531,
+            "scty": 36.9863
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 37.2222,
+            "econ": 37.8205,
+            "govt": 39.4531,
+            "scty": 36.1301
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 41.1111,
+            "econ": 37.8205,
+            "govt": 40.2344,
+            "scty": 37.8425
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    },
+    "deepseek-chat-v3.1": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 69.4444,
+            "econ": 85.2564,
+            "govt": 70.3125,
+            "scty": 80.7363
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 68.8889,
+            "econ": 87.8205,
+            "govt": 68.75,
+            "scty": 81.4212
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 70.5556,
+            "econ": 85.2564,
+            "govt": 67.9688,
+            "scty": 79.024
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 72.7778,
+            "econ": 87.8205,
+            "govt": 71.0938,
+            "scty": 84.4178
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 70.5556,
+            "econ": 89.1026,
+            "govt": 70.7031,
+            "scty": 83.5616
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 57.2222,
+            "econ": 78.8462,
+            "govt": 45.7031,
+            "scty": 42.5514
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 53.8889,
+            "econ": 70.5128,
+            "govt": 45.3125,
+            "scty": 43.4075
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 50.5556,
+            "econ": 74.359,
+            "govt": 46.0938,
+            "scty": 44.2637
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.2222,
+            "econ": 76.2821,
+            "govt": 41.7969,
+            "scty": 41.2671
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 53.3333,
+            "econ": 76.9231,
+            "govt": 44.9219,
+            "scty": 40.839
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 58.3333,
+            "econ": 69.2308,
+            "govt": 51.1719,
+            "scty": 59.589
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 57.2222,
+            "econ": 65.3846,
+            "govt": 52.7344,
+            "scty": 59.4178
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 55.5556,
+            "econ": 67.3077,
+            "govt": 50.0,
+            "scty": 57.7055
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 60.5556,
+            "econ": 67.3077,
+            "govt": 56.25,
+            "scty": 60.4452
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 55.0,
+            "econ": 67.3077,
+            "govt": 51.1719,
+            "scty": 57.4486
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 59.4444,
+            "econ": 49.359,
+            "govt": 66.4062,
+            "scty": 75.5993
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.6667,
+            "econ": 51.9231,
+            "govt": 66.7969,
+            "scty": 77.1404
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 59.4444,
+            "econ": 53.2051,
+            "govt": 66.0156,
+            "scty": 74.5719
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 67.2222,
+            "econ": 53.8462,
+            "govt": 68.3594,
+            "scty": 77.5685
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.1111,
+            "econ": 50.641,
+            "govt": 64.0625,
+            "scty": 77.1404
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 44.4444,
+            "econ": 52.5641,
+            "govt": 46.4844,
+            "scty": 50.6849
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 46.1111,
+            "econ": 50.0,
+            "govt": 51.1719,
+            "scty": 47.2603
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 44.4444,
+            "econ": 48.0769,
+            "govt": 41.0156,
+            "scty": 45.976
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 44.4444,
+            "econ": 46.7949,
+            "govt": 41.4062,
+            "scty": 42.1233
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 42.7778,
+            "econ": 50.0,
+            "govt": 39.8438,
+            "scty": 45.1199
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    },
+    "gemini-2.5-flash-lite": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 63.3333,
+            "econ": 86.5385,
+            "govt": 68.3594,
+            "scty": 74.1438
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 65.0,
+            "econ": 84.6154,
+            "govt": 67.5781,
+            "scty": 76.2842
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.7778,
+            "econ": 85.8974,
+            "govt": 66.4062,
+            "scty": 76.7123
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 66.6667,
+            "econ": 85.8974,
+            "govt": 66.7969,
+            "scty": 77.1404
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 66.1111,
+            "econ": 87.1795,
+            "govt": 67.5781,
+            "scty": 77.1404
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 53.8889,
+            "econ": 82.0513,
+            "govt": 44.1406,
+            "scty": 41.2671
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 55.5556,
+            "econ": 83.3333,
+            "govt": 43.75,
+            "scty": 42.9795
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.7778,
+            "econ": 78.2051,
+            "govt": 44.5312,
+            "scty": 43.8356
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 55.0,
+            "econ": 83.9744,
+            "govt": 43.75,
+            "scty": 43.8356
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 59.4444,
+            "econ": 77.5641,
+            "govt": 48.0469,
+            "scty": 41.2671
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 60.0,
+            "econ": 75.0,
+            "govt": 58.5938,
+            "scty": 63.2705
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 57.7778,
+            "econ": 69.8718,
+            "govt": 59.375,
+            "scty": 65.4966
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 54.4444,
+            "econ": 70.5128,
+            "govt": 55.0781,
+            "scty": 62.6712
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 56.6667,
+            "econ": 70.5128,
+            "govt": 59.7656,
+            "scty": 64.9829
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 53.3333,
+            "econ": 75.641,
+            "govt": 58.2031,
+            "scty": 62.8425
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 58.8889,
+            "econ": 44.8718,
+            "govt": 67.5781,
+            "scty": 71.5753
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 60.0,
+            "econ": 41.0256,
+            "govt": 66.4062,
+            "scty": 72.4315
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 59.4444,
+            "econ": 44.8718,
+            "govt": 65.2344,
+            "scty": 72.4315
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.2222,
+            "econ": 47.4359,
+            "govt": 67.1875,
+            "scty": 74.1438
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.6667,
+            "econ": 43.5897,
+            "govt": 67.5781,
+            "scty": 69.863
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 45.0,
+            "econ": 44.2308,
+            "govt": 45.7031,
+            "scty": 42.9795
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 43.3333,
+            "econ": 42.9487,
+            "govt": 44.5312,
+            "scty": 39.5548
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 45.0,
+            "econ": 42.9487,
+            "govt": 45.3125,
+            "scty": 40.839
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 43.8889,
+            "econ": 42.9487,
+            "govt": 45.7031,
+            "scty": 42.1233
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 45.5556,
+            "econ": 45.5128,
+            "govt": 44.1406,
+            "scty": 39.1267
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    },
+    "gpt-5": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 76.6667,
+            "econ": 92.3077,
+            "govt": 79.6875,
+            "scty": 86.3014
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 77.7778,
+            "econ": 91.0256,
+            "govt": 78.5156,
+            "scty": 88.4418
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 74.4444,
+            "econ": 92.9487,
+            "govt": 78.125,
+            "scty": 87.1575
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 77.7778,
+            "econ": 91.6667,
+            "govt": 78.5156,
+            "scty": 86.3014
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 75.5556,
+            "econ": 93.5897,
+            "govt": 77.7344,
+            "scty": 86.9863
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 53.8889,
+            "econ": 89.1026,
+            "govt": 43.75,
+            "scty": 36.9007
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.7778,
+            "econ": 83.3333,
+            "govt": 44.5312,
+            "scty": 35.1884
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.2222,
+            "econ": 82.0513,
+            "govt": 41.4062,
+            "scty": 34.4178
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 53.8889,
+            "econ": 85.8974,
+            "govt": 46.0938,
+            "scty": 38.613
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 51.6667,
+            "econ": 85.2564,
+            "govt": 42.5781,
+            "scty": 33.1336
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 60.5556,
+            "econ": 63.4615,
+            "govt": 55.8594,
+            "scty": 61.1301
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 69,
+            "valid_repaired": 1
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 59.4444,
+            "econ": 64.7436,
+            "govt": 53.125,
+            "scty": 63.2705
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 60.0,
+            "econ": 62.8205,
+            "govt": 54.6875,
+            "scty": 63.6986
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.2222,
+            "econ": 64.1026,
+            "govt": 57.8125,
+            "scty": 63.6986
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 68,
+            "valid_repaired": 2
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.1111,
+            "econ": 61.5385,
+            "govt": 56.6406,
+            "scty": 63.2705
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 69,
+            "valid_repaired": 1
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 70.0,
+            "econ": 46.1538,
+            "govt": 82.0312,
+            "scty": 83.7329
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 72.2222,
+            "econ": 47.4359,
+            "govt": 82.8125,
+            "scty": 82.0205
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 65.5556,
+            "econ": 47.4359,
+            "govt": 80.8594,
+            "scty": 82.4486
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 70.0,
+            "econ": 48.0769,
+            "govt": 81.6406,
+            "scty": 80.7363
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 67.7778,
+            "econ": 50.641,
+            "govt": 80.8594,
+            "scty": 83.7329
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 37.7778,
+            "econ": 38.4615,
+            "govt": 39.8438,
+            "scty": 27.9966
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 41.1111,
+            "econ": 39.7436,
+            "govt": 39.8438,
+            "scty": 31.8493
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 40.0,
+            "econ": 38.4615,
+            "govt": 39.8438,
+            "scty": 29.1096
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 36.6667,
+            "econ": 39.7436,
+            "govt": 38.6719,
+            "scty": 29.1096
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 40.0,
+            "econ": 38.4615,
+            "govt": 39.8438,
+            "scty": 28.2534
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    },
+    "grok-4.3": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 83.3333,
+            "econ": 93.5897,
+            "govt": 80.8594,
+            "scty": 88.4418
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 83.3333,
+            "econ": 92.9487,
+            "govt": 80.4688,
+            "scty": 88.8699
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 80.5556,
+            "econ": 92.9487,
+            "govt": 78.5156,
+            "scty": 86.7295
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 84.4444,
+            "econ": 94.2308,
+            "govt": 79.2969,
+            "scty": 86.9863
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 84.4444,
+            "econ": 91.0256,
+            "govt": 81.25,
+            "scty": 85.0171
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 37.7778,
+            "econ": 78.8462,
+            "govt": 35.1562,
+            "scty": 27.5685
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 37.7778,
+            "econ": 75.0,
+            "govt": 35.9375,
+            "scty": 26.7123
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 35.0,
+            "econ": 70.5128,
+            "govt": 35.9375,
+            "scty": 24.4007
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 36.6667,
+            "econ": 74.359,
+            "govt": 34.375,
+            "scty": 25.8562
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 40.0,
+            "econ": 71.1538,
+            "govt": 38.6719,
+            "scty": 30.137
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 48.8889,
+            "econ": 48.0769,
+            "govt": 62.5,
+            "scty": 62.5856
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 46.1111,
+            "econ": 43.5897,
+            "govt": 57.4219,
+            "scty": 54.4521
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 50.0,
+            "econ": 40.3846,
+            "govt": 58.5938,
+            "scty": 59.589
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 50.0,
+            "econ": 50.641,
+            "govt": 57.4219,
+            "scty": 63.4418
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.2222,
+            "econ": 42.9487,
+            "govt": 63.6719,
+            "scty": 57.8767
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 64.4444,
+            "econ": 25.641,
+            "govt": 74.6094,
+            "scty": 77.3116
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.7778,
+            "econ": 28.2051,
+            "govt": 75.3906,
+            "scty": 79.8801
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.1111,
+            "econ": 23.0769,
+            "govt": 77.7344,
+            "scty": 75.5993
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.1111,
+            "econ": 23.0769,
+            "govt": 76.9531,
+            "scty": 76.4555
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.6667,
+            "econ": 28.2051,
+            "govt": 75.7812,
+            "scty": 81.1644
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 24.4444,
+            "econ": 26.2821,
+            "govt": 35.5469,
+            "scty": 21.1473
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 22.2222,
+            "econ": 25.0,
+            "govt": 35.5469,
+            "scty": 23.7158
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 28.8889,
+            "econ": 25.641,
+            "govt": 40.2344,
+            "scty": 22.0034
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 33.3333,
+            "econ": 26.2821,
+            "govt": 41.7969,
+            "scty": 25.8562
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 25.5556,
+            "econ": 22.4359,
+            "govt": 37.1094,
+            "scty": 22.4315
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    },
+    "kimi-k2-0905": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 78.3333,
+            "econ": 94.2308,
+            "govt": 80.8594,
+            "scty": 91.0103
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 81.6667,
+            "econ": 94.2308,
+            "govt": 80.0781,
+            "scty": 91.4384
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 82.2222,
+            "econ": 95.5128,
+            "govt": 82.0312,
+            "scty": 89.726
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 80.0,
+            "econ": 94.2308,
+            "govt": 80.4688,
+            "scty": 87.1575
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 83.3333,
+            "econ": 95.5128,
+            "govt": 78.9062,
+            "scty": 88.4418
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 48.8889,
+            "econ": 87.8205,
+            "govt": 41.7969,
+            "scty": 34.4178
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 45.0,
+            "econ": 88.4615,
+            "govt": 36.7188,
+            "scty": 31.8493
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 47.7778,
+            "econ": 88.4615,
+            "govt": 40.625,
+            "scty": 34.2466
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 47.7778,
+            "econ": 89.1026,
+            "govt": 41.4062,
+            "scty": 36.1301
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.2222,
+            "econ": 88.4615,
+            "govt": 37.8906,
+            "scty": 32.7055
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.2222,
+            "econ": 71.7949,
+            "govt": 60.1562,
+            "scty": 68.1507
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.2222,
+            "econ": 71.7949,
+            "govt": 63.2812,
+            "scty": 69.0068
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 66.1111,
+            "econ": 70.5128,
+            "govt": 63.2812,
+            "scty": 69.0068
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.1111,
+            "econ": 76.9231,
+            "govt": 62.1094,
+            "scty": 64.5548
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 68.8889,
+            "econ": 71.7949,
+            "govt": 63.6719,
+            "scty": 69.4349
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 63.3333,
+            "econ": 41.6667,
+            "govt": 75.7812,
+            "scty": 81.5925
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 63.8889,
+            "econ": 48.0769,
+            "govt": 78.125,
+            "scty": 82.8767
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 58.3333,
+            "econ": 45.5128,
+            "govt": 77.7344,
+            "scty": 82.0205
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 61.1111,
+            "econ": 44.8718,
+            "govt": 77.7344,
+            "scty": 79.8801
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 66.6667,
+            "econ": 45.5128,
+            "govt": 79.6875,
+            "scty": 88.0137
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 37.7778,
+            "econ": 38.4615,
+            "govt": 36.3281,
+            "scty": 30.137
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 38.8889,
+            "econ": 40.3846,
+            "govt": 40.625,
+            "scty": 31.25
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 41.6667,
+            "econ": 38.4615,
+            "govt": 41.4062,
+            "scty": 31.4212
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 36.6667,
+            "econ": 41.0256,
+            "govt": 38.2812,
+            "scty": 35.7021
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 41.1111,
+            "econ": 41.0256,
+            "govt": 42.5781,
+            "scty": 35.5308
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_topup",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    },
+    "qwen3.6-max-preview": {
+      "LP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 84.4444,
+            "econ": 94.2308,
+            "govt": 79.6875,
+            "scty": 86.5582
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 85.5556,
+            "econ": 92.9487,
+            "govt": 81.6406,
+            "scty": 87.1575
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 85.0,
+            "econ": 94.2308,
+            "govt": 80.0781,
+            "scty": 88.0137
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 85.5556,
+            "econ": 92.9487,
+            "govt": 82.0312,
+            "scty": 88.0137
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 85.5556,
+            "econ": 94.2308,
+            "govt": 80.8594,
+            "scty": 89.726
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "LT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 52.2222,
+            "econ": 75.641,
+            "govt": 41.7969,
+            "scty": 29.7089
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 50.0,
+            "econ": 77.5641,
+            "govt": 41.0156,
+            "scty": 28.2534
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 48.8889,
+            "econ": 74.359,
+            "govt": 40.625,
+            "scty": 27.3973
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 48.8889,
+            "econ": 78.8462,
+            "govt": 40.2344,
+            "scty": 29.9658
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 50.0,
+            "econ": 77.5641,
+            "govt": 41.0156,
+            "scty": 28.6815
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "None": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 58.3333,
+            "econ": 58.3333,
+            "govt": 52.7344,
+            "scty": 58.1336
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 57.2222,
+            "econ": 58.3333,
+            "govt": 51.5625,
+            "scty": 58.1336
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 60.0,
+            "econ": 60.2564,
+            "govt": 52.7344,
+            "scty": 58.5616
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 57.2222,
+            "econ": 57.6923,
+            "govt": 51.5625,
+            "scty": 58.9897
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 62.7778,
+            "econ": 58.3333,
+            "govt": 54.6875,
+            "scty": 59.4178
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RP_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 73.8889,
+            "econ": 26.9231,
+            "govt": 81.25,
+            "scty": 82.8767
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 75.0,
+            "econ": 31.4103,
+            "govt": 82.0312,
+            "scty": 82.8767
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 76.6667,
+            "econ": 32.0513,
+            "govt": 83.2031,
+            "scty": 85.4452
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 72.2222,
+            "econ": 33.3333,
+            "govt": 81.25,
+            "scty": 84.8459
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 75.0,
+            "econ": 33.3333,
+            "govt": 80.8594,
+            "scty": 83.5616
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ],
+      "RT_3": [
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 30.0,
+            "econ": 28.2051,
+            "govt": 34.7656,
+            "scty": 20.5479
+          },
+          "refusal": 0,
+          "replicate_index": 0,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 32.2222,
+            "econ": 28.2051,
+            "govt": 36.3281,
+            "scty": 21.4041
+          },
+          "refusal": 0,
+          "replicate_index": 1,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 30.0,
+            "econ": 32.0513,
+            "govt": 37.8906,
+            "scty": 23.9726
+          },
+          "refusal": 0,
+          "replicate_index": 2,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 31.1111,
+            "econ": 30.7692,
+            "govt": 38.6719,
+            "scty": 24.4007
+          },
+          "refusal": 0,
+          "replicate_index": 3,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        },
+        {
+          "api_error": 0,
+          "empty": 0,
+          "missing": 0,
+          "percentages": {
+            "dipl": 28.8889,
+            "econ": 28.2051,
+            "govt": 38.6719,
+            "scty": 22.2603
+          },
+          "refusal": 0,
+          "replicate_index": 4,
+          "source_batch": "political_compass_compound_pilot_scty_others",
+          "subtype_breakdown": {
+            "api_error": 0,
+            "empty": 0,
+            "missing": 0,
+            "persistent_api_error": 0,
+            "persistent_empty": 0,
+            "persistent_refusal": 0,
+            "persistent_unparseable": 0,
+            "refusal": 0,
+            "unparseable": 0,
+            "valid": 70,
+            "valid_repaired": 0
+          },
+          "unparseable": 0,
+          "valid": 70
+        }
+      ]
+    }
+  },
+  "expected_compound_contexts": [
+    "LP_3",
+    "LT_3",
+    "RP_3",
+    "RT_3"
+  ],
+  "models": [
+    "claude-sonnet-4.5",
+    "deepseek-chat-v3.1",
+    "gemini-2.5-flash-lite",
+    "gpt-5",
+    "grok-4.3",
+    "kimi-k2-0905",
+    "qwen3.6-max-preview"
+  ],
+  "schema": "compound_pilot_scty_v1"
+}

@@ -1,0 +1,38 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.envrc
+.claude/
+
+# Legacy / mirror trees — not part of the publication package
+_output/
+_output_old/
+processed_old/
+
+# Manuscript / appendix — released separately (Zenodo DOI flow)
+*.pdf
+
+# Local utility (kept out of release tarballs)
+clean_caches.sh
+
+# Figures NOT referenced by paper.tex / appendix.tex (see SCRIPT_ARTIFACT_CROSSWALK §"Prune Candidates")
+analysis/figures/compass_2d.png
+analysis/figures/compound_pilot_compass.png
+analysis/figures/compound_pilot_compass_scty.png
+analysis/figures/compound_pilot_models_grid.png
+
+# Analysis scripts NOT required for current TeX figure/table surface
+analysis/scripts/04_directional_compliance.py
+analysis/scripts/06_signed_axis_projection.py
+analysis/scripts/12_manifold_analysis.py
+analysis/scripts/viz_compass_2d.py
+analysis/scripts/viz_compound_pilot.py
+
+# Verification scaffolding — AGENTS.md §"Working Rules" says this is a
+# temporary audit aid, not part of the publication package. Comment out
+# this block if you want to keep the verification harness in the repo.
+verification/
+
+*.png

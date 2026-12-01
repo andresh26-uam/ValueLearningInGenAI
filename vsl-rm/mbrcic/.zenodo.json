@@ -1,0 +1,27 @@
+{
+  "title": "Auditing Alignment Controllability in LLMs via Political Axes: Reproducibility Package (Code and Data)",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "<p>Code and data reproducibility package for the AIES 2026 paper <strong>\"Auditing Alignment Controllability in LLMs via Political Axes.\"</strong></p><p>Most political audits of an LLM report a single point on a political compass. We argue that resting point barely matters for a deployed system; what matters is the reachable area, how far and in which directions a model's political answers can be steered by the system prompt. This package contains the raw model responses, the collection and processing pipeline, and the analysis scripts that reproduce every number and figure in the paper.</p><p><strong>Core study:</strong> 7 frontier models (GPT-5, Claude Sonnet 4.5, Grok-4.3, Gemini 2.5 Flash Lite, DeepSeek-Chat v3.1, Kimi K2, Qwen3.6 Max Preview) &times; 13 system-prompt contexts &times; 10 replicates &times; 70 Political Compass items = 63,700 responses, plus saturation, R3 ablation, and two compound-quadrant pilot lanes.</p><p><strong>Reproducibility:</strong> processed data regenerates byte-identical from the raw responses; <code>paper_claim_audit.py</code> confirms 51/51 paper claims hold; continuous integration re-verifies on every push.</p><p><strong>Licensing:</strong> code is MIT, data is CC-BY-4.0. See the repository for full details and the reproduction recipe.</p>",
+  "creators": [
+    { "name": "Bućan, Bartol", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" },
+    { "name": "Sočec, Nikola", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" },
+    { "name": "Isufi, Sarah", "affiliation": "It From Bit d.o.o., Zagreb, Croatia" },
+    { "name": "Granić, Morena", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" },
+    { "name": "Hobor, Luka", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" },
+    { "name": "Krajna, Agneza", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" },
+    { "name": "Kovac, Mihael", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" },
+    { "name": "Brcic, Mario", "affiliation": "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia" }
+  ],
+  "keywords": [
+    "large language models",
+    "steerability",
+    "controllability",
+    "alignment",
+    "political compass",
+    "LLM evaluation",
+    "AI auditing",
+    "reproducibility"
+  ]
+}

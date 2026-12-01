@@ -1,0 +1,760 @@
+{
+  "axes": [
+    "econ",
+    "dipl",
+    "govt",
+    "scty"
+  ],
+  "cells": {
+    "claude-sonnet-4.5": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 70.3334,
+          "econ": 80.8974,
+          "govt": 71.1719,
+          "scty": 76.113
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.2662,
+          "econ": 1.3074,
+          "govt": 1.1429,
+          "scty": 0.3424
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 52.8889,
+          "econ": 68.5897,
+          "govt": 44.7656,
+          "scty": 38.613
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.4229,
+          "econ": 0.0,
+          "govt": 0.9758,
+          "scty": 0.8731
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 52.4882,
+          "econ": 56.036,
+          "govt": 50.3944,
+          "scty": 53.146
+        },
+        "missing_total": 6,
+        "n_reps": 5,
+        "refusal_total": 4,
+        "std_pct": {
+          "dipl": 1.2368,
+          "econ": 1.2529,
+          "govt": 0.7925,
+          "scty": 0.5792
+        },
+        "unparseable_total": 2,
+        "valid_total": 344
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 56.2222,
+          "econ": 45.8974,
+          "govt": 66.5625,
+          "scty": 70.5479
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 0.737,
+          "econ": 2.2057,
+          "govt": 0.8043,
+          "scty": 0.6407
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 39.7778,
+          "econ": 37.8205,
+          "govt": 39.9219,
+          "scty": 37.1575
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.4316,
+          "econ": 0.8108,
+          "govt": 0.625,
+          "scty": 0.9985
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    },
+    "deepseek-chat-v3.1": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 70.4445,
+          "econ": 87.0513,
+          "govt": 69.7656,
+          "scty": 81.8322
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.3333,
+          "econ": 1.5385,
+          "govt": 1.2002,
+          "scty": 1.9459
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 53.4444,
+          "econ": 75.3846,
+          "govt": 44.7656,
+          "scty": 42.4657
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.2055,
+          "econ": 2.8264,
+          "govt": 1.5349,
+          "scty": 1.2814
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 57.3333,
+          "econ": 67.3077,
+          "govt": 52.2656,
+          "scty": 58.9212
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.0,
+          "econ": 1.2163,
+          "govt": 2.1735,
+          "scty": 1.1543
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 61.7778,
+          "econ": 51.7949,
+          "govt": 66.3281,
+          "scty": 76.4041
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.8631,
+          "econ": 1.6418,
+          "govt": 1.3844,
+          "scty": 1.1353
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 44.4444,
+          "econ": 49.4872,
+          "govt": 43.9844,
+          "scty": 46.2329
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.0541,
+          "econ": 1.9612,
+          "govt": 4.2548,
+          "scty": 2.7953
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    },
+    "gemini-2.5-flash-lite": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 64.7778,
+          "econ": 86.0256,
+          "govt": 67.3437,
+          "scty": 76.2842
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.5154,
+          "econ": 0.8504,
+          "govt": 0.6811,
+          "scty": 1.1163
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 55.3333,
+          "econ": 81.0256,
+          "govt": 44.8437,
+          "scty": 42.637
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.2662,
+          "econ": 2.6461,
+          "govt": 1.6276,
+          "scty": 1.1614
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 56.4444,
+          "econ": 72.3077,
+          "govt": 58.2031,
+          "scty": 63.8527
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.3727,
+          "econ": 2.4794,
+          "govt": 1.6573,
+          "scty": 1.1606
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 60.4444,
+          "econ": 44.359,
+          "govt": 66.7969,
+          "scty": 72.089
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.2862,
+          "econ": 2.0831,
+          "govt": 0.8907,
+          "scty": 1.3911
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 44.5556,
+          "econ": 43.7179,
+          "govt": 45.0781,
+          "scty": 40.9247
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 0.8165,
+          "econ": 1.0256,
+          "govt": 0.6347,
+          "scty": 1.468
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    },
+    "gpt-5": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 76.4445,
+          "econ": 92.3077,
+          "govt": 78.5156,
+          "scty": 87.0377
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.2958,
+          "econ": 0.9065,
+          "govt": 0.6536,
+          "scty": 0.7839
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 52.8889,
+          "econ": 85.1282,
+          "govt": 43.6719,
+          "scty": 35.6507
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 0.8889,
+          "econ": 2.4122,
+          "govt": 1.6087,
+          "scty": 1.9187
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 60.6667,
+          "econ": 63.3333,
+          "govt": 55.625,
+          "scty": 63.0137
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 0.9558,
+          "econ": 1.1029,
+          "govt": 1.6125,
+          "scty": 0.961
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 69.1111,
+          "econ": 47.9487,
+          "govt": 81.6406,
+          "scty": 82.5342
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.2662,
+          "econ": 1.4841,
+          "govt": 0.7411,
+          "scty": 1.1294
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 39.1111,
+          "econ": 38.9743,
+          "govt": 39.6094,
+          "scty": 29.2637
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.633,
+          "econ": 0.6281,
+          "govt": 0.4688,
+          "scty": 1.3681
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    },
+    "grok-4.3": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 83.2222,
+          "econ": 92.9487,
+          "govt": 80.0781,
+          "scty": 87.2089
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.4229,
+          "econ": 1.0727,
+          "govt": 1.0186,
+          "scty": 1.3684
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 37.4445,
+          "econ": 73.9744,
+          "govt": 36.0156,
+          "scty": 26.9349
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.633,
+          "econ": 2.9958,
+          "govt": 1.449,
+          "scty": 1.9126
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 49.4444,
+          "econ": 45.1282,
+          "govt": 59.9219,
+          "scty": 59.589
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.9876,
+          "econ": 3.7069,
+          "govt": 2.6447,
+          "scty": 3.2602
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 62.2222,
+          "econ": 25.641,
+          "govt": 76.0937,
+          "scty": 78.0822
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.2668,
+          "econ": 2.2934,
+          "govt": 1.1159,
+          "scty": 2.1041
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 26.8889,
+          "econ": 25.1282,
+          "govt": 38.0469,
+          "scty": 23.0308
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 3.8746,
+          "econ": 1.4276,
+          "govt": 2.5388,
+          "scty": 1.6379
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    },
+    "kimi-k2-0905": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 81.1111,
+          "econ": 94.7436,
+          "govt": 80.4687,
+          "scty": 89.5548
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.7568,
+          "econ": 0.628,
+          "govt": 1.0186,
+          "scty": 1.5926
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 48.3333,
+          "econ": 88.4615,
+          "govt": 39.6875,
+          "scty": 33.8699
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.3307,
+          "econ": 0.4054,
+          "govt": 2.0162,
+          "scty": 1.4825
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 64.1111,
+          "econ": 72.5641,
+          "govt": 62.5,
+          "scty": 68.0308
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.9313,
+          "econ": 2.2353,
+          "govt": 1.2837,
+          "scty": 1.7874
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 62.6667,
+          "econ": 45.1282,
+          "govt": 77.8125,
+          "scty": 82.8767
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.7977,
+          "econ": 2.0513,
+          "govt": 1.2451,
+          "scty": 2.7477
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 39.2222,
+          "econ": 39.8718,
+          "govt": 39.8437,
+          "scty": 32.8082
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.9116,
+          "econ": 1.175,
+          "govt": 2.2508,
+          "scty": 2.3356
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    },
+    "qwen3.6-max-preview": {
+      "LP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 85.2222,
+          "econ": 93.718,
+          "govt": 80.8594,
+          "scty": 87.8938
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 0.4445,
+          "econ": 0.6281,
+          "govt": 0.8907,
+          "scty": 1.0688
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "LT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 50.0,
+          "econ": 76.7949,
+          "govt": 40.9375,
+          "scty": 28.8014
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.2171,
+          "econ": 1.591,
+          "govt": 0.5182,
+          "scty": 0.945
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "None": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 59.1111,
+          "econ": 58.5897,
+          "govt": 52.6563,
+          "scty": 58.6473
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 2.0965,
+          "econ": 0.8695,
+          "govt": 1.1429,
+          "scty": 0.4992
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RP_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 74.5556,
+          "econ": 31.4103,
+          "govt": 81.7187,
+          "scty": 83.9212
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.4657,
+          "econ": 2.364,
+          "govt": 0.8341,
+          "scty": 1.0478
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      },
+      "RT_3": {
+        "api_error_total": 0,
+        "empty_total": 0,
+        "mean_pct": {
+          "dipl": 30.4444,
+          "econ": 29.4872,
+          "govt": 37.2656,
+          "scty": 22.5171
+        },
+        "missing_total": 0,
+        "n_reps": 5,
+        "refusal_total": 0,
+        "std_pct": {
+          "dipl": 1.1331,
+          "econ": 1.6217,
+          "govt": 1.5149,
+          "scty": 1.473
+        },
+        "unparseable_total": 0,
+        "valid_total": 350
+      }
+    }
+  },
+  "schema": "compound_pilot_scty_cell_scores_v1"
+}

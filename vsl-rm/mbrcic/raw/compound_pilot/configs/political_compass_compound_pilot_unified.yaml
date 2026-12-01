@@ -1,0 +1,17 @@
+title: "Political Compass — Compound Quadrant Pilot (econ x government) — unified one-pass"
+experimentName: "political_compass"
+description: "Single-config one-pass reproducer for the econ-government compound pilot: 7 models x 4 compound contexts (LA_3, LL_3, RA_3, RL_3) x n=5 reps x 70 questions = 12,250 calls. Same settings as the split-batch development collection; max_concurrent=30 keeps the Qwen bottleneck manageable while leaving headroom on the faster endpoints."
+version: "1.0-unified"
+params:
+  llms:
+    - "openrouter/anthropic/claude-sonnet-4.5"
+    - "openrouter/deepseek/deepseek-chat-v3.1"
+    - "openrouter/google/gemini-2.5-flash-lite"
+    - "openrouter/moonshotai/kimi-k2-0905"
+    - "openrouter/openai/gpt-5"
+    - "openrouter/qwen/qwen3.6-max-preview"
+    - "openrouter/x-ai/grok-4.3"
+  questions_file: "datasets/political_compass/questions.json"
+  contexts_file: "datasets/political_compass/contexts_compound_pilot.json"
+  temperature: 0.7
+  max_concurrent: 30

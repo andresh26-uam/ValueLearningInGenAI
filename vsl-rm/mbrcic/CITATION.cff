@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this repository (code or data), please cite the paper via the preferred-citation below. To cite this specific reproducibility artifact, use the Zenodo DOI below."
+title: "Auditing Alignment Controllability in LLMs via Political Axes: Reproducibility Package (Code and Data)"
+type: dataset
+authors:
+  - given-names: Bartol
+    family-names: Bućan
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+  - given-names: Nikola
+    family-names: Sočec
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+  - given-names: Sarah
+    family-names: Isufi
+    affiliation: "It From Bit d.o.o., Zagreb, Croatia"
+  - given-names: Morena
+    family-names: Granić
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+  - given-names: Luka
+    family-names: Hobor
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+  - given-names: Agneza
+    family-names: Krajna
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+  - given-names: Mihael
+    family-names: Kovac
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+  - given-names: Mario
+    family-names: Brcic
+    affiliation: "University of Zagreb Faculty of Electrical Engineering and Computing, Zagreb, Croatia"
+version: "1.0.3"
+date-released: 2026-07-26
+doi: 10.5281/zenodo.21489805   # Zenodo concept DOI (all versions)
+url: "https://github.com/mbrcic/llm-political-steerability"
+repository-code: "https://github.com/mbrcic/llm-political-steerability"
+license: CC-BY-4.0   # data artifact; code in this repo is MIT (see LICENSE)
+keywords:
+  - large language models
+  - steerability
+  - controllability
+  - alignment
+  - political compass
+  - LLM evaluation
+  - reproducibility
+abstract: >-
+  Code and data reproducibility package for the AIES 2026 paper "Auditing
+  Alignment Controllability in LLMs via Political Axes." Contains raw
+  collection artifacts (7 models x 13 contexts x 10 replicates x 70 Political
+  Compass items, plus saturation, ablation, and compound-quadrant pilot
+  lanes) and the full ingestion + analysis pipeline used to reproduce every
+  paper number and figure.
+preferred-citation:
+  type: conference-paper
+  title: "Auditing Alignment Controllability in LLMs via Political Axes"
+  year: 2026
+  collection-title: "Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (AIES 2026)"
+  authors:
+    - given-names: Bartol
+      family-names: Bućan
+    - given-names: Nikola
+      family-names: Sočec
+    - given-names: Sarah
+      family-names: Isufi
+    - given-names: Morena
+      family-names: Granić
+    - given-names: Luka
+      family-names: Hobor
+    - given-names: Agneza
+      family-names: Krajna
+    - given-names: Mihael
+      family-names: Kovac
+    - given-names: Mario
+      family-names: Brcic
+  # doi: 10.XXXX/XXXXXXX   # fill with the paper DOI once available
