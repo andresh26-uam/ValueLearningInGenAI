@@ -286,10 +286,7 @@ def infer_variant(model_name: str, requested_variant: str) -> str:
     if "mlp" in lower_name:
          return "mlp"
     if "pythia" in lower_name:
-         
-         import oasstmodel.model_training.models.reward_model 
-         print("IMPORTED?")
-         return "pythia"
+        return NotImplementedError("Pythia model variant is not implemented yet.")
     
     raise ValueError(
         "Could not infer model variant from model_name. "
