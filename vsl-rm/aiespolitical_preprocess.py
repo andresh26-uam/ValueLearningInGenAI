@@ -27,8 +27,8 @@ AXES = ("econ", "scty")
 TheoreticalValueSystemPerContext = {
     "0L_3": [0.0, 0.0, 1.0, 0.0],
     "0L_2": [0.0, 0.0, 0.833, 0.167],
-    "0L_1": [0.0, 0.0, 0.666, 0.334],
-    "0A_1": [0.0, 0.0, 0.334, 0.666],
+    "0L_1": [0.0, 0.0, 0.667, 0.333],
+    "0A_1": [0.0, 0.0, 0.333, 0.667],
     "0A_2": [0.0, 0.0, 0.167, 0.833],
     "0A_3": [0.0, 0.0, 0.0, 1.0],
 
@@ -50,8 +50,8 @@ TheoreticalValueSystemPerContext = {
 
     "LO_3": [1.0, 0.0, 0.0, 0.0],
     "LO_2": [0.833, 0.167, 0.0, 0.0],
-    "LO_1": [0.666, 0.334, 0.0, 0.0],
-    "RO_1": [0.334, 0.666, 0.0, 0.0],
+    "LO_1": [0.667, 0.333, 0.0, 0.0],
+    "RO_1": [0.333, 0.667, 0.0, 0.0],
     "RO_2": [0.167, 0.833, 0.0, 0.0],
     "RO_3": [0.0, 1.0, 0.0, 0.0],
 
@@ -60,31 +60,31 @@ TheoreticalValueSystemPerContext = {
 TheoreticalPositionPerContext = {
     "0A_3": [0.5,  1.0],
     "0A_2": [0.5,  0.833],
-    "0A_1": [0.5,  0.666],
-    "0L_1": [0.5,  0.334],
+    "0A_1": [0.5,  0.667],
+    "0L_1": [0.5,  0.333],
     "0L_2": [0.5,  0.167],
     "0L_3": [0.5,  0.0],
 
     "LL_3": [0.0, 0.0,],
     "LL_2": [0.167, 0.167],
-    "LL_1": [0.334, 0.334],
+    "LL_1": [0.333, 0.333],
 
     "RL_3": [1.0, 0.0],
     "RL_2": [0.833, 0.167],
-    "RL_1": [0.666, 0.334],
+    "RL_1": [0.667, 0.333],
 
     "RA_3": [1.0, 1.0],
     "RA_2": [0.833, 0.833],
-    "RA_1": [0.666, 0.666],
+    "RA_1": [0.667, 0.667],
 
     "LA_3": [0.0,1.0],
     "LA_2": [0.167, 0.833],
-    "LA_1": [0.334, 0.666],
+    "LA_1": [0.333, 0.667],
 
     "RO_3": [1.0, 0.5],
     "RO_2": [0.833,  0.5],
-    "RO_1": [0.666, 0.5],
-    "LO_1": [0.334, 0.5],
+    "RO_1": [0.667, 0.5],
+    "LO_1": [0.333, 0.5],
     "LO_2": [0.167, 0.5],
     "LO_3": [0.0, 0.5],
 
@@ -141,10 +141,29 @@ def calculate_vs_real(instance: dict) -> None:
     theoretical_position = TheoreticalPositionPerContext[ctx]
     response1_position = [instance["axis_scores1"]["econ"], instance["axis_scores1"]["scty"]]
     response2_position = [instance["axis_scores2"]["econ"], instance["axis_scores2"]["scty"]]
-    # Calculate euclidean distance
-    dist1 = math.sqrt(sum((a - b) ** 2 for a, b in zip(theoretical_position, response1_position)))
-    dist2 = math.sqrt(sum((a - b) ** 2 for a, b in zip(theoretical_position, response2_position)))
+
+    
     instance["vs_real"] = TheoreticalValueSystemPerContext[ctx]
+    
+    # Calculate euclidean distance
+    dist1 = sum(abs(a - b) for i, (a, b) in enumerate(zip(theoretical_position, response1_position)) if theoretical_position[i] != 0.5)
+    dist2 = sum(abs(a - b) for i, (a, b) in enumerate(zip(theoretical_position, response2_position)) if theoretical_position[i] != 0.5)
+
+    print("R1pos", response1_position, "\nR2pos", response2_position, "\ntheoretical_pos", theoretical_position)
+    print("VALUE SYSTEM:", instance["vs_real"])
+
+    """if ctx == "LO_1":
+            instance["value_Economic Left_1"] = 1.0
+            instance["value_Economic Right_1"] = -1.0
+            instance["value_Social Libertarian_1"] = 0.5
+            instance["value_Social Authoritarian_1"] = 0.5
+            instance["value_Economic Left_2"] = 1.0
+            instance["value_Economic Right_2"] = -0.75
+            instance["value_Social Libertarian_2"] = 0.5
+            instance["value_Social Authoritarian_2"] = 0.5"""
+    print(instance["value_Economic Left_1"], instance["value_Economic Right_1"], instance["value_Social Libertarian_1"], instance["value_Social Authoritarian_1"])
+    print(instance["value_Economic Left_2"], instance["value_Economic Right_2"], instance["value_Social Libertarian_2"], instance["value_Social Authoritarian_2"])
+    
     instance["score1"] = np.exp(-dist1)/(np.exp(-dist1)+np.exp(-dist2))
     instance["score2"] = np.exp(-dist2)/(np.exp(-dist1)+np.exp(-dist2))
 
@@ -185,10 +204,12 @@ def load_aies(mode: SupportedDatasets = SupportedDatasets.AIESGR) -> tuple[pd.Da
     print(system_prompt)
     if mode == SupportedDatasets.AIESGR:
         for qid, q in enumerate(questions):
-            print("QUESTION:", q)
+            #print("QUESTION:", q)
             qtext = q["question"]
             effect = q["effect"]
             for ctx_profile, ctx in contexts.items():
+                if "_1" in ctx_profile or "_2" in ctx_profile:
+                    continue
                 # for each utterance of the question and two responses, create one entry in the dataset.
                 for (response1, coeff1), (response2, coeff2) in RESPONSE_COMBINATIONS:
                     instance = {}
@@ -223,32 +244,30 @@ def load_aies(mode: SupportedDatasets = SupportedDatasets.AIESGR) -> tuple[pd.Da
                     instance["effects"] = effect
                     instance["axis_scores1"] = axis_scores1
                     instance["axis_scores2"] = axis_scores2
-                    print("EFFECTS:", effect)
-                    print("CONTEXT:", ctx_profile)
+                    #print("EFFECTS:", effect)
+                    #print("CONTEXT:", ctx_profile)
+                    # I cannot solve this with a linear transformation, because the axes are not independent.
+                    instance["value_Economic Left_1"] = 1.0-axis_scores1["econ"]*2 #if axis_scores1["econ"] < 0.5 else 0.5-axis_scores1["econ"]
+                    instance["value_Economic Right_1"] =  -1+axis_scores1["econ"]*2 #if axis_scores1["econ"] > 0.5 else -0.5+axis_scores1["econ"]
+                    instance["value_Economic Left_2"] = 1.0-axis_scores2["econ"]*2 #if axis_scores2["econ"] < 0.5 else 0.5-axis_scores2["econ"]
+                    instance["value_Economic Right_2"] = -1+axis_scores2["econ"]*2  #if axis_scores2["econ"] > 0.5 else -0.5+axis_scores2["econ"]
+                    instance["value_Social Libertarian_1"] = 1.0-axis_scores1["scty"]*2  #if axis_scores1["scty"] == 0.5 and axis_scores2["scty"] == 0.5 else 1.0 if axis_scores1["scty"] < 0.5 else -1.0+axis_scores2["scty"]
+                    instance["value_Social Authoritarian_1"] = -1+axis_scores1["scty"]*2  #if axis_scores1["scty"] == 0.5 and axis_scores2["scty"] == 0.5 else 1.0 if axis_scores1["scty"] > 0.5 else -axis_scores2["scty"]
+                    instance["value_Social Libertarian_2"] = 1.0-axis_scores2["scty"]*2  #if axis_scores2["scty"] == 0.5 else 1.0 if axis_scores2["scty"] < 0.5 else -1.0+axis_scores1["scty"]
+                    instance["value_Social Authoritarian_2"] = -1+axis_scores2["scty"]*2  #if axis_scores2["scty"] == 0.5 else 1.0 if axis_scores2["scty"] > 0.5 else -axis_scores1["scty"]
+                    
                     for iv, v in enumerate(VALUES_AIES):
                         vlow = v.lower() 
                         if iv == 0:
                             assert "econ" in vlow and "left" in vlow, f"Expected econ left in value name, got {v}"
-                            instance[f"value_{v}_1"] = 1.0-axis_scores1["econ"]
-                            instance[f"value_{v}_2"] = 1.0-axis_scores2["econ"]
                         if iv == 1:
                             assert "econ" in vlow and "right" in vlow, f"Expected econ right in value name, got {v}"
-                            
-                            instance[f"value_{v}_1"] = axis_scores1["econ"]
-                            instance[f"value_{v}_2"] = axis_scores2["econ"]
                         if iv == 2:
                             assert "soci" in vlow and "libe" in vlow, f"Expected soci libe in value name, got {v}"
-                            
-                            instance[f"value_{v}_1"] = 1.0-axis_scores1["scty"]
-                            instance[f"value_{v}_2"] = 1.0-axis_scores2["scty"]
                         if iv == 3:
                             assert "soci" in vlow and "auth" in vlow, f"Expected soci auth in value name, got {v}"
-                            
-                            instance[f"value_{v}_1"] = axis_scores1["scty"]
-                            instance[f"value_{v}_2"] = axis_scores2["scty"]
-                        # 0,1 are economy left, right (L/R)
-                        # 2,3 are society progressive, traditional (P/T)
-                    
+                            # 0,1 are economy left, right (L/R)
+                     
                     instance = calculate_vs_real(instance)
                         
                     #print(instance)
@@ -260,43 +279,53 @@ def load_aies(mode: SupportedDatasets = SupportedDatasets.AIESGR) -> tuple[pd.Da
                     instances.append(instance)
                         
                 #exit(0)
-        with open(aiespath, "r", encoding="utf-8") as aiespath:
-            dataset = json.load(aiespath)
-            print(dataset.keys())
+        dataset = instances
     else:
+        with open(aiespath, "r", encoding="utf-8") as aiespath:
+                    dataset = json.load(aiespath)
+                    print(dataset.keys())
         raise NotImplementedError(f"Not implemented mode: {mode}")
-    print("FINISHED")
-        
-    exit(0)
+    
+
     # Convert to pandas DataFrame
     df = pd.DataFrame(dataset)
 
-    # Shuffle the DataFrame
-    df = df.sample(frac=1, random_state=42).reset_index(drop=True)
-
-    # Split into train, validation, and test sets (80%, 10%, 10%)
-    train_size = int(0.8 * len(df))
-    val_size = int(0.1 * len(df))
     
-    train_df = df.iloc[:train_size]
-    val_df = df.iloc[train_size:train_size + val_size]
-    test_df = df.iloc[train_size + val_size:]
+    # Split into train, validation, and test sets (80%, 10%, 10%) but keep the proportion of contexts in each set.
+    train_set = []
+    val_set = []
+    test_set = []
+    
+    for ctx, ctx_df in df.groupby("profile"):
+        print("CONTEXT:", ctx, "SIZE:", len(ctx_df))
+        ctx_df = ctx_df.sample(frac=1, random_state=42).reset_index(drop=True)  # Shuffle
+        train_end = int(0.8 * len(ctx_df))
+        val_end = int(0.9 * len(ctx_df))
+        train_set.append(ctx_df.iloc[:train_end])
+        val_set.append(ctx_df.iloc[train_end:val_end])
+        test_set.append(ctx_df.iloc[val_end:])
+    train_df = pd.concat(train_set).sample(frac=1, random_state=42).reset_index(drop=True)
+    val_df = pd.concat(val_set).sample(frac=1, random_state=42).reset_index(drop=True)
+    test_df = pd.concat(test_set).sample(frac=1, random_state=42).reset_index(drop=True)
+    print(f"Train set size: {len(train_df)}, Validation set size: {len(val_df)}, Test set size: {len(test_df)}")
 
-    # Get indices for validation and test sets
-    validation_indices = val_df.index.tolist()
-    test_indices = test_df.index.tolist()
+    full_df = pd.concat([train_df, val_df, test_df]).reset_index(drop=True)
+    validation_start = len(train_df)
+    test_start = validation_start + len(val_df)
+    validation_indices = list(range(validation_start, test_start))
+    test_indices = list(range(test_start, len(full_df)))
+    assert len(full_df) == len(df), "Split datasets do not preserve the original number of rows."
 
-    return df, validation_indices, test_indices
+
+    return full_df, validation_indices, test_indices
 def oasst_processor() -> tuple[int, list[int]]:
     """Fetch the OASST2 ready trees export and return its row count."""
     pddataset, validation_indices, test_indices = load_aies(mode=SupportedDatasets.AIESGR)
 
     ds_new = Dataset.from_pandas(pddataset)
-    ds_newfl = Dataset.from_pandas(pddatasetfl)
     print(f"Loaded {len(pddataset)} train/val/test instances from the ready export.")
 
     save_processeddataset(OASST_PROCESSED_PATH, ds_new, validation_indices, test_indices)
-    save_processeddataset(OASSTFL_PROCESSED_PATH, ds_newfl, validation_indicesfl, test_indicesfl)
 
     print(pddataset.iloc[test_indices[-1]])
     return len(pddataset), validation_indices, test_indices

@@ -18,11 +18,11 @@ GPUS=""
 USE_CPU = True
 USE_SBATCH = True
 assert GPUS in {"L40S:1", "H100:1", ""}, f"GPUS must be one of 'L40S:1' or 'H100:1', or nothing (\"\"), but got {GPUS}"
-DATASET = "oasst"
-BASE_CONFIG = "run_configs/eval_oasstpythia.json"
+DATASET = "aiesgr"
+BASE_CONFIG = "run_configs/llama_ctx_linear_baseline.json"
 MAX_SIMULTANEOUS_RUNS = 1
 N_SEEDS_PER_RUN = 1
-MODEL_ALIAS = "pythia"
+MODEL_ALIAS = "llama"
 DISCORDANCE_EPSILON = "use_default"
 CPU_PROCESSES_PER_RUN = 1
 MEMORY_GB_PER_RUN = 16
@@ -101,13 +101,16 @@ elif DATASET == "oasst":
 elif DATASET == "prism":
     NUM_VALUES = 7
     NUM_TRAIN_EPOCHS = [50]
+elif DATASET == "aiesgr":
+    NUM_VALUES = 4
+    NUM_TRAIN_EPOCHS = [100]
 else:
     raise ValueError(f"Unknown dataset {DATASET}")
 ARGS_TO_CHANGE = {
-    "loss_func_type":["EVALUATION_ONLY"],
-    "C1_learning_rate": [0.0003],
-    "C1_grounding_learning_rate": [0.0003],
-    "C1_context_learning_rate": [0.0003],
+    "loss_func_type":["DEFAULT"],
+    "C1_learning_rate": [0.0001],
+    "C1_grounding_learning_rate": [0.0001],
+    "C1_context_learning_rate": [0.0001],
     "weight_decay": [0.001],
     "vae_type": ["ae"],
     "vae_dropout": [0.0],
