@@ -13,15 +13,15 @@ import traceback
 from pathlib import Path
 
 # PKU TRAIN EPOCHS = 100
-WANDB_PROJECT = "ValueSystemLearningInGenAI-vsl-rm"
+WANDB_PROJECT = "ValueLearningInGenAI-vsl-rm"
 GPUS=""
 USE_CPU = True
 USE_SBATCH = True
 assert GPUS in {"L40S:1", "H100:1", ""}, f"GPUS must be one of 'L40S:1' or 'H100:1', or nothing (\"\"), but got {GPUS}"
 DATASET = "aiesgr"
-BASE_CONFIG = "run_configs/llama_ctx_linear_baseline.json"
-MAX_SIMULTANEOUS_RUNS = 1
-N_SEEDS_PER_RUN = 1
+BASE_CONFIG = "run_configs/llama_ctx_linear_kmeans.json"
+MAX_SIMULTANEOUS_RUNS = 2
+N_SEEDS_PER_RUN = 5
 MODEL_ALIAS = "llama"
 DISCORDANCE_EPSILON = "use_default"
 CPU_PROCESSES_PER_RUN = 1
@@ -103,25 +103,25 @@ elif DATASET == "prism":
     NUM_TRAIN_EPOCHS = [50]
 elif DATASET == "aiesgr":
     NUM_VALUES = 4
-    NUM_TRAIN_EPOCHS = [100]
+    NUM_TRAIN_EPOCHS = [1000]
 else:
     raise ValueError(f"Unknown dataset {DATASET}")
 ARGS_TO_CHANGE = {
     "loss_func_type":["DEFAULT"],
-    "C1_learning_rate": [0.0001],
-    "C1_grounding_learning_rate": [0.0001],
-    "C1_context_learning_rate": [0.0001],
+    "C1_learning_rate": [0.0003],
+    "C1_grounding_learning_rate": [0.0003],
+    "C1_context_learning_rate": [0.0003],
     "weight_decay": [0.001],
     "vae_type": ["ae"],
     "vae_dropout": [0.0],
-    "max_grad_norm": [10.0,],
+    "max_grad_norm": [10.0],
     "ctx_coefficient": [0.0],
     "ctx_chr_coefficient": [0.0],
-    "do_initialization": [False],
-    #"do_vs_initialization": [False, True],
+    "do_initialization": [True],
+    "do_vs_initialization": [False],
     "vae_orthogonality_coefficient": [0.0],
-    "detach_context_selection_for_value_system_selection": [False],
-    "layer_normalization": ["BatchNorm"],
+    "detach_context_selection_for_value_system_selection": [True],
+    "layer_normalization": ["BatchNorm", "none"],
     #"clustering_algorithm": ["kNLPmeans_textrank", "kmeans"],
     "final_layer_activation": ["none"],
     "vs_weight_initialization": ["equal"],

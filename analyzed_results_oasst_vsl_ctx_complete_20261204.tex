@@ -1,0 +1,131 @@
+\documentclass{article}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{array}
+
+\usepackage{makecell}
+
+\usepackage{graphicx}
+
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\title{Analyzed Results}
+
+\date{}
+
+\maketitle
+
+\section*{Summary}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of each metric and value system weight per group.}
+\label{tab:group-summary}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Group & Quality & Non-Toxic. & Humor & Helpfulness & Creativity & Non-Viol. & Appropr. & Avg. Chr. & Represent. \\
+\midrule
+KMeans-TR & \makecell[r]{0.658 \\ $\pm$0.0005} & \makecell[r]{0.559 \\ $\pm$0.0018} & \makecell[r]{0.570 \\ $\pm$0.0033} & \makecell[r]{0.600 \\ $\pm$0.0010} & \makecell[r]{0.602 \\ $\pm$0.0010} & \makecell[r]{0.545 \\ $\pm$0.0060} & \makecell[r]{0.647 \\ $\pm$0.0046} & \makecell[r]{0.597 \\ $\pm$0.0008} & \makecell[r]{0.687 \\ $\pm$0.0041} \\
+KMeans & \makecell[r]{0.657 \\ $\pm$0.0017} & \makecell[r]{0.562 \\ $\pm$0.0027} & \makecell[r]{0.570 \\ $\pm$0.0033} & \makecell[r]{0.598 \\ $\pm$0.0026} & \makecell[r]{0.601 \\ $\pm$0.0025} & \makecell[r]{0.548 \\ $\pm$0.0019} & \makecell[r]{0.647 \\ $\pm$0.0024} & \makecell[r]{0.597 \\ $\pm$0.0009} & \makecell[r]{0.694 \\ $\pm$0.0016} \\
+DirVS/Armo & \makecell[r]{0.656 \\ $\pm$0.0022} & \makecell[r]{0.558 \\ $\pm$0.0022} & \makecell[r]{0.571 \\ $\pm$0.0015} & \makecell[r]{0.628 \\ $\pm$0.0029} & \makecell[r]{0.613 \\ $\pm$0.0022} & \makecell[r]{0.559 \\ $\pm$0.0005} & \makecell[r]{0.657 \\ $\pm$0.0008} & \makecell[r]{0.606 \\ $\pm$0.0007} & \makecell[r]{0.678 \\ $\pm$0.0027} \\
+CVSL-RM & \makecell[r]{0.660 \\ $\pm$0.0038} & \makecell[r]{0.558 \\ $\pm$0.0022} & \makecell[r]{0.568 \\ $\pm$0.0035} & \makecell[r]{0.600 \\ $\pm$0.0051} & \makecell[r]{0.606 \\ $\pm$0.0014} & \makecell[r]{0.549 \\ $\pm$0.0074} & \makecell[r]{0.624 \\ $\pm$0.0198} & \makecell[r]{0.595 \\ $\pm$0.0039} & \makecell[r]{0.652 \\ $\pm$0.0087} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Value System Weights}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of value system weights per group.}
+\label{tab:group-weights}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & value\_0 & value\_1 & value\_2 & value\_3 & value\_4 & value\_5 & value\_6 \\
+\midrule
+KMeans-TR & \makecell[r]{0.466 \\ $\pm$0.139} & \makecell[r]{0.191 \\ $\pm$0.095} & \makecell[r]{0.021 \\ $\pm$0.015} & \makecell[r]{0.157 \\ $\pm$0.073} & \makecell[r]{0.031 \\ $\pm$0.017} & \makecell[r]{0.042 \\ $\pm$0.014} & \makecell[r]{0.092 \\ $\pm$0.047} \\
+KMeans & \makecell[r]{0.468 \\ $\pm$0.153} & \makecell[r]{0.189 \\ $\pm$0.084} & \makecell[r]{0.021 \\ $\pm$0.012} & \makecell[r]{0.154 \\ $\pm$0.068} & \makecell[r]{0.036 \\ $\pm$0.023} & \makecell[r]{0.043 \\ $\pm$0.010} & \makecell[r]{0.090 \\ $\pm$0.042} \\
+DirVS/Armo & \makecell[r]{0.100 \\ $\pm$0.308} & \makecell[r]{0.100 \\ $\pm$0.308} & \makecell[r]{0.100 \\ $\pm$0.308} & \makecell[r]{0.100 \\ $\pm$0.308} & \makecell[r]{0.200 \\ $\pm$0.340} & \makecell[r]{0.200 \\ $\pm$0.340} & \makecell[r]{0.200 \\ $\pm$0.340} \\
+CVSL-RM & \makecell[r]{0.139 \\ $\pm$0.291} & \makecell[r]{0.087 \\ $\pm$0.168} & \makecell[r]{0.016 \\ $\pm$0.019} & \makecell[r]{0.621 \\ $\pm$0.369} & \makecell[r]{0.044 \\ $\pm$0.057} & \makecell[r]{0.013 \\ $\pm$0.019} & \makecell[r]{0.080 \\ $\pm$0.234} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Pairwise statistical tests}
+
+\begin{longtable}{llllrrl}
+\caption{Pairwise one-tailed Welch t-tests with data-adaptive direction per metric: test $H_1: \mu_{A} > \mu_{B}$ when Group A's sample mean exceeds Group B's, otherwise test $H_1: \mu_{A} < \mu_{B}$.}\label{tab:pairwise-tests}\\
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endfirsthead
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+KMeans-TR & KMeans & Quality & Welch t-test (A>B) & 1.27 & 0.1318 & ns \\
+KMeans-TR & KMeans & Non-Toxic. & Welch t-test (A<B) & -1.50 & 0.0880 & ns \\
+KMeans-TR & KMeans & Humor & Welch t-test (A<B) & -0.05 & 0.4800 & ns \\
+KMeans-TR & KMeans & Helpfulness & Welch t-test (A>B) & 1.76 & 0.0681 & ns \\
+KMeans-TR & KMeans & Creativity & Welch t-test (A>B) & 0.45 & 0.3360 & ns \\
+KMeans-TR & KMeans & Non-Viol. & Welch t-test (A<B) & -1.17 & 0.1487 & ns \\
+KMeans-TR & KMeans & Appropr. & Welch t-test (A<B) & -0.07 & 0.4748 & ns \\
+KMeans-TR & KMeans & Avg. Chr. & Welch t-test (A<B) & -0.53 & 0.3070 & ns \\
+KMeans-TR & KMeans & Represent. & Welch t-test (A<B) & -3.38 & 0.0094 & ** \\
+KMeans-TR & DirVS/Armo & Quality & Welch t-test (A>B) & 1.51 & 0.1828 & ns \\
+KMeans-TR & DirVS/Armo & Non-Toxic. & Welch t-test (A>B) & 0.56 & 0.3229 & ns \\
+KMeans-TR & DirVS/Armo & Humor & Welch t-test (A<B) & -0.56 & 0.3028 & ns \\
+KMeans-TR & DirVS/Armo & Helpfulness & Welch t-test (A<B) & -13.47 & 0.0190 & * \\
+KMeans-TR & DirVS/Armo & Creativity & Welch t-test (A<B) & -7.18 & 0.0332 & * \\
+KMeans-TR & DirVS/Armo & Non-Viol. & Welch t-test (A<B) & -5.39 & 0.0026 & ** \\
+KMeans-TR & DirVS/Armo & Appropr. & Welch t-test (A<B) & -4.66 & 0.0036 & ** \\
+KMeans-TR & DirVS/Armo & Avg. Chr. & Welch t-test (A<B) & -14.48 & 0.0017 & ** \\
+KMeans-TR & DirVS/Armo & Represent. & Welch t-test (A>B) & 3.37 & 0.0217 & * \\
+KMeans-TR & CVSL-RM & Quality & Welch t-test (A<B) & -0.84 & 0.2222 & ns \\
+KMeans-TR & CVSL-RM & Non-Toxic. & Welch t-test (A>B) & 0.81 & 0.2204 & ns \\
+KMeans-TR & CVSL-RM & Humor & Welch t-test (A>B) & 0.76 & 0.2337 & ns \\
+KMeans-TR & CVSL-RM & Helpfulness & Welch t-test (A<B) & -0.06 & 0.4789 & ns \\
+KMeans-TR & CVSL-RM & Creativity & Welch t-test (A<B) & -5.20 & 0.0006 & *** \\
+KMeans-TR & CVSL-RM & Non-Viol. & Welch t-test (A<B) & -1.04 & 0.1655 & ns \\
+KMeans-TR & CVSL-RM & Appropr. & Welch t-test (A>B) & 2.52 & 0.0298 & * \\
+KMeans-TR & CVSL-RM & Avg. Chr. & Welch t-test (A>B) & 1.23 & 0.1399 & ns \\
+KMeans-TR & CVSL-RM & Represent. & Welch t-test (A>B) & 8.14 & 0.0001 & *** \\
+KMeans & DirVS/Armo & Quality & Welch t-test (A>B) & 0.79 & 0.2678 & ns \\
+KMeans & DirVS/Armo & Non-Toxic. & Welch t-test (A>B) & 1.60 & 0.1175 & ns \\
+KMeans & DirVS/Armo & Humor & Welch t-test (A<B) & -0.49 & 0.3222 & ns \\
+KMeans & DirVS/Armo & Helpfulness & Welch t-test (A<B) & -12.97 & 0.0057 & ** \\
+KMeans & DirVS/Armo & Creativity & Welch t-test (A<B) & -6.34 & 0.0100 & * \\
+KMeans & DirVS/Armo & Non-Viol. & Welch t-test (A<B) & -11.96 & 0.0000 & *** \\
+KMeans & DirVS/Armo & Appropr. & Welch t-test (A<B) & -8.01 & 0.0002 & *** \\
+KMeans & DirVS/Armo & Avg. Chr. & Welch t-test (A<B) & -13.37 & 0.0011 & ** \\
+KMeans & DirVS/Armo & Represent. & Welch t-test (A>B) & 7.59 & 0.0253 & * \\
+KMeans & CVSL-RM & Quality & Welch t-test (A<B) & -1.33 & 0.1181 & ns \\
+KMeans & CVSL-RM & Non-Toxic. & Welch t-test (A>B) & 2.07 & 0.0368 & * \\
+KMeans & CVSL-RM & Humor & Welch t-test (A>B) & 0.81 & 0.2203 & ns \\
+KMeans & CVSL-RM & Helpfulness & Welch t-test (A<B) & -0.89 & 0.2032 & ns \\
+KMeans & CVSL-RM & Creativity & Welch t-test (A<B) & -3.54 & 0.0056 & ** \\
+KMeans & CVSL-RM & Non-Viol. & Welch t-test (A<B) & -0.33 & 0.3791 & ns \\
+KMeans & CVSL-RM & Appropr. & Welch t-test (A>B) & 2.58 & 0.0298 & * \\
+KMeans & CVSL-RM & Avg. Chr. & Welch t-test (A>B) & 1.39 & 0.1157 & ns \\
+KMeans & CVSL-RM & Represent. & Welch t-test (A>B) & 10.49 & 0.0002 & *** \\
+DirVS/Armo & CVSL-RM & Quality & Welch t-test (A<B) & -1.66 & 0.0913 & ns \\
+DirVS/Armo & CVSL-RM & Non-Toxic. & Welch t-test (A>B) & 0.03 & 0.4898 & ns \\
+DirVS/Armo & CVSL-RM & Humor & Welch t-test (A>B) & 1.40 & 0.1133 & ns \\
+DirVS/Armo & CVSL-RM & Helpfulness & Welch t-test (A>B) & 9.19 & 0.0006 & *** \\
+DirVS/Armo & CVSL-RM & Creativity & Welch t-test (A>B) & 4.53 & 0.0447 & * \\
+DirVS/Armo & CVSL-RM & Non-Viol. & Welch t-test (A>B) & 3.08 & 0.0179 & * \\
+DirVS/Armo & CVSL-RM & Appropr. & Welch t-test (A>B) & 3.69 & 0.0104 & * \\
+DirVS/Armo & CVSL-RM & Avg. Chr. & Welch t-test (A>B) & 6.10 & 0.0012 & ** \\
+DirVS/Armo & CVSL-RM & Represent. & Welch t-test (A>B) & 6.02 & 0.0009 & *** \\
+\end{longtable}
+
+\end{document}

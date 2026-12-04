@@ -15,7 +15,7 @@ import pandas as pd
 from huggingface_hub import hf_hub_download
 
 from datasets import load_dataset, Dataset, concatenate_datasets
-from vsllib.defines import AIES_EXTRA_KEYS, PROJECT_ROOT, LOCAL_DATASET_PATH, VALUES_AIES, SupportedDatasets, NO_RATING_MASK, OASST_PROCESSED_PATH, OASSTFL_PROCESSED_PATH, VALUES_OASST, VALUES_OASST_ORIG, DatasetNames, save_processeddataset
+from vsllib.defines import AIES_EXTRA_KEYS, PROJECT_ROOT, LOCAL_DATASET_PATH, AIESGR_PROCESSED_PATH, VALUES_AIES, SupportedDatasets, NO_RATING_MASK, OASST_PROCESSED_PATH, OASSTFL_PROCESSED_PATH, VALUES_OASST, VALUES_OASST_ORIG, DatasetNames, save_processeddataset
 from mbrcic.ingestion.collect01.collect import CFG, LANES, SYSTEM_PROMPT_DEFAULT
 
 load_dotenv()
@@ -318,21 +318,21 @@ def load_aies(mode: SupportedDatasets = SupportedDatasets.AIESGR) -> tuple[pd.Da
 
 
     return full_df, validation_indices, test_indices
-def oasst_processor() -> tuple[int, list[int]]:
+def aies_processor() -> tuple[int, list[int]]:
     """Fetch the OASST2 ready trees export and return its row count."""
     pddataset, validation_indices, test_indices = load_aies(mode=SupportedDatasets.AIESGR)
 
     ds_new = Dataset.from_pandas(pddataset)
     print(f"Loaded {len(pddataset)} train/val/test instances from the ready export.")
 
-    save_processeddataset(OASST_PROCESSED_PATH, ds_new, validation_indices, test_indices)
+    save_processeddataset(AIESGR_PROCESSED_PATH, ds_new, validation_indices, test_indices)
 
     print(pddataset.iloc[test_indices[-1]])
     return len(pddataset), validation_indices, test_indices
 
 
 if __name__ == "__main__":
-    total_rows, validation_indices, test_indices = oasst_processor()
+    total_rows, validation_indices, test_indices = aies_processor()
 
     print(f"Total merged rows: {total_rows}")
     print(f"Validation rows: {len(validation_indices)}")

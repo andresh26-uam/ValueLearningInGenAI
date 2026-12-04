@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 from dataclasses import dataclass, field
 from datetime import datetime
 from itertools import combinations
@@ -71,6 +72,24 @@ def _resolve_metrics_folder(path: Path) -> Optional[Path]:
         if len(matches) == 1:
             return matches[0]
     return None
+
+
+def _run_evaluation(raw_folder: str, comparing_folders: object) -> None:
+    project_root = Path(__file__).resolve().parents[1]
+    raw_folder_parts = Path(raw_folder).expanduser().parts
+    checkpoint_path = Path(*raw_folder_parts[1:-1])
+    command = [
+        "bash",
+        str(project_root / "run_eval.sh"),
+        f"--checkpoint_path={checkpoint_path}",
+        "--skip_compare_checkpoints=False",
+    ]
+    if comparing_folders is not None:
+        if not isinstance(comparing_folders, dict):
+            raise ValueError("'comparing_folders' must be an object mapping names to checkpoint paths")
+        command.extend(["--compare_checkpoint_paths", *(str(path) for path in comparing_folders.values())])
+    
+    subprocess.run(command, cwd=project_root, check=True)
 
 
 def _load_metrics_frame(folder: Path) -> pd.DataFrame:
@@ -143,6 +162,7 @@ def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDef
             candidate = Path(raw_folder).expanduser()
             if not candidate.is_absolute():
                 candidate = (results_root / candidate).resolve()
+            print(f"Resolving metrics folder for group {index}, candidate: {candidate}")
             resolved = _resolve_metrics_folder(candidate)
             if resolved is None:
                 matching_checkpoints = [
@@ -153,9 +173,21 @@ def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDef
                 if len(matching_checkpoints) == 1:
                     resolved = matching_checkpoints[0]
                 else:
-                    raise FileNotFoundError(
-                        f"Could not resolve a metrics folder for '{raw_folder}' in group {index}"
-                    )
+                    _run_evaluation(str(raw_folder), item.get("comparing_folders"))
+                    resolved = _resolve_metrics_folder(candidate)
+                    if resolved is None:
+                        matching_checkpoints = [
+                            folder.parent
+                            for folder in results_root.rglob("test_metrics.csv")
+                            if raw_folder.casefold() in folder.parent.as_posix().casefold()
+                        ]
+                        if len(matching_checkpoints) == 1:
+                            resolved = matching_checkpoints[0]
+                    if resolved is None:
+                        raise FileNotFoundError(
+                            f"Could not resolve a metrics folder for '{raw_folder}' in group {index} "
+                            "after running evaluation"
+                        )
             resolved_folders.append(resolved)
 
         metric_sources: dict[str, str] = {}
@@ -437,6 +469,10 @@ def _pairwise_table(groups: list[GroupMetrics], metric_definitions: list[MetricD
     for left, right in combinations(groups, 2):
         for metric in metric_definitions:
             if metric.label in left.frame.columns and metric.label in right.frame.columns:
+                print("LABEL", metric.label , left.definition.label, right.definition.label)
+                print("Metrics", left.frame[metric.label], right.frame[metric.label])
+                print("FRAMES\n", left.frame, right.frame)
+                input()
                 statistic, p_value, alternative = _welch_test_adaptive(
                     left.frame[metric.label], right.frame[metric.label]
                 )

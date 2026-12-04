@@ -2,20 +2,16 @@
 set -euo pipefail
 
 # DEFAULTS
-MODEL_ALIAS="smol"
-DATASET_ALIAS="pku"
+MODEL_ALIAS="llama"
+DATASET_ALIAS="oasst"
 GPUS="L40S:1"
 USE_CPU="True"
-#TASK_TYPE="nlp_based"
-TASK_TYPE="feature_based" # This one for apollo
+TASK_TYPE="nlp_based"
+#TASK_TYPE="feature_based" # This one for apollo
 
 SKIP_COMPARE_CHECKPOINTS=True
-KNLPMEANS_BASELINE="pku_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_0917_155257_epo100_s42"
 DIRECT_VS_BASELINE="pku_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_0916_165014_epo100_s42"
-#KNLPMEANS_BASELINE="oasst_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_1002_170032_epo25_s42"
-#DIRECT_VS_BASELINE="oasst_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_1001_154922_epo10_s42"
-
-
+KNLPMEANS_BASELINE="pku_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_0917_155257_epo100_s42"
 EXTRA_ARGS=()
 
 resolve_model_name() {
@@ -94,10 +90,19 @@ fi
 if [[ $MODEL_ALIAS == "llama" ]]; then
     TASK_TYPE="nlp_based"
 fi
+
 if [[ $DATASET_ALIAS == "pku" ]]; then
-    TASK_TYPE="nlp_based"
+# TODO 
+    DIRECT_VS_BASELINE="pku_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_0916_165014_epo100_s42"
+    KNLPMEANS_BASELINE="pku_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_0917_155257_epo100_s42"
+fi
+if [[ $DATASET_ALIAS == "oasst" ]]; then
+    KNLPMEANS_BASELINE="oasst_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_4_1201_144719_epo40_s1900"
+    DIRECT_VS_BASELINE="oasst_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1203_153930_epo40_s280"
 fi
 EXTRA_ARGS+=("--task_type=$TASK_TYPE")
+
+
 
 # Add defaults for checkpoint comparison only if not already in EXTRA_ARGS
 if ! printf '%s\n' "${EXTRA_ARGS[@]}" | grep -q "^--skip_compare_checkpoints"; then

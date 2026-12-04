@@ -113,13 +113,13 @@ def load_ready_trees_dataset() -> tuple[pd.DataFrame, Path]:
     random.shuffle(validation_indices)
     validation_indices = validation_indices[:len(test_indices)]
 
-
-
     assert max(validation_indices) < len(pdrows), "Validation indices should be within the range of the dataset."
     assert max(test_indices) < len(pdrows), "Test indices should be within the range of the dataset."
     
     assert set(validation_indices).isdisjoint(set(test_indices)), "Validation and test indices should be disjoint."
     pdrows.loc[validation_indices, "split"] = "validation"
+    train_indices = pdrows[pdrows["split"] == "train"].index.tolist()
+    assert set(validation_indices).isdisjoint(set(train_indices))
     print("----")
     print(f"Total rows after removing missing ranks and scores: {len(pdrows)}") 
     print(f"Total train rows: {len(pdrows[pdrows['split'] == 'train'])}")
