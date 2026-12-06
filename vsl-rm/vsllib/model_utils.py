@@ -1493,6 +1493,10 @@ class CustomVAE(VAE):
         
         w = th.is_grad_enabled()
         assert w
+        
+        if "oasst" in args.run_name:
+            epoch_multiplier = epoch_multiplier * 2.5
+        
         train_config = BaseTrainerConfig(
             output_dir='my_model',
             learning_rate=config.lr_context,

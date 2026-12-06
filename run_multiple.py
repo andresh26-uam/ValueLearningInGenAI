@@ -16,13 +16,13 @@ from pathlib import Path
 WANDB_PROJECT = "ValueLearningInGenAI-vsl-rm"
 GPUS=""
 USE_CPU = True
-USE_SBATCH = True
+USE_SBATCH = False
 assert GPUS in {"L40S:1", "H100:1", ""}, f"GPUS must be one of 'L40S:1' or 'H100:1', or nothing (\"\"), but got {GPUS}"
-DATASET = "aiesgr"
-BASE_CONFIG = "run_configs/llama_ctx_linear_kmeans.json"
-MAX_SIMULTANEOUS_RUNS = 2
-N_SEEDS_PER_RUN = 5
-MODEL_ALIAS = "llama"
+DATASET = "oasst"
+BASE_CONFIG = "run_configs/smol_ctx_linear_ae_kmeans.json"
+MAX_SIMULTANEOUS_RUNS = 4
+N_SEEDS_PER_RUN = 3
+MODEL_ALIAS = "smol"
 DISCORDANCE_EPSILON = "use_default"
 CPU_PROCESSES_PER_RUN = 1
 MEMORY_GB_PER_RUN = 16
@@ -111,21 +111,21 @@ ARGS_TO_CHANGE = {
     "C1_learning_rate": [0.0003],
     "C1_grounding_learning_rate": [0.0003],
     "C1_context_learning_rate": [0.0003],
-    "weight_decay": [0.001],
+    "weight_decay": [0.001,0.0],
     "vae_type": ["ae"],
     "vae_dropout": [0.0],
     "max_grad_norm": [10.0],
-    "ctx_coefficient": [0.0],
+    "ctx_coefficient": [1.0,10.0],
     "ctx_chr_coefficient": [0.0],
     "do_initialization": [True],
-    "do_vs_initialization": [False],
-    "vae_orthogonality_coefficient": [0.0],
+    "do_vs_initialization": [False,True],
+    "vae_orthogonality_coefficient": [1.0],
     "detach_context_selection_for_value_system_selection": [True],
-    "layer_normalization": ["BatchNorm", "none"],
+    "layer_normalization": ["BatchNorm"],
     #"clustering_algorithm": ["kNLPmeans_textrank", "kmeans"],
     "final_layer_activation": ["none"],
     "vs_weight_initialization": ["equal"],
-    #"grounding_loss_tendency_update_ratio": [0.01],
+    "grounding_loss_tendency_update_ratio": [0.01],
     "vae_latent_dim": [128],
     "C2_max_contexts": [10],
     "C2_max_value_systems": [10]

@@ -1474,7 +1474,7 @@ class CtxMORewardTrainer(MORewardTrainer):
 
                 cluster_metrics_by_clustering = {}
                 for label_array, clustering_name in zip(labels, clustering_names_used):
-                    print("HERE", label_array[0:5], pairwise_predictions[0:5])
+                    #print("HERE", label_array[0:5], pairwise_predictions[0:5])
                     assert len(label_array) == len(pairwise_predictions), (
                         f"{clustering_name} labels ({len(label_array)}) and pairwise predictions "
                         f"({len(pairwise_predictions)}) must be aligned one-per-pair."
