@@ -857,8 +857,12 @@ def main() -> None:
             trainer: CtxMORewardTrainer
 
             value_names = list(dataset.value_keys)
-            eval_response_lengths = compute_response_token_lengths(dataset.eval_dataset)
-            test_response_lengths = compute_response_token_lengths(dataset.test_dataset)
+            if script_args.task_type == "nlp_based":
+                eval_response_lengths = compute_response_token_lengths(dataset.eval_dataset)
+                test_response_lengths = compute_response_token_lengths(dataset.test_dataset)
+            else:
+                eval_response_lengths = None
+                test_response_lengths = None
             for split_name, others_split, split_dataset in (
                 ("eval", others_eval, dataset.eval_dataset),
                 ("test", others_test, dataset.test_dataset),

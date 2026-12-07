@@ -897,7 +897,7 @@ def kmeans_clustering(dataset_ctxs: np.ndarray, K=None, max_iter=10000)-> KMeans
         
         return kmeans
 
-def auto_tsne(full_dataset: np.array, n_random_seeds=3, example_perps=(5, 30, 50), tsne_perplexity=-1, tsne_seed=-1, **kwargs) -> tuple[np.array, TSNE, float, float]:
+def auto_tsne(full_dataset: np.array, n_random_seeds=2, example_perps=(5, 30, 50), tsne_perplexity=-1, tsne_seed=-1, **kwargs) -> tuple[np.array, TSNE, float, float]:
         best_metric = None
         best_reducer = None
         best_perp = None

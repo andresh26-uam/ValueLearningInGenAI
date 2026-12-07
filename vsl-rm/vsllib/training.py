@@ -1461,20 +1461,16 @@ class CtxMORewardTrainer(MORewardTrainer):
                     "value-system reward for the length-correlation analysis."
                 )
                 value_system_reward_per_sample = np.sum(groundings_per_sample * vs_predicted_per_sample, axis=1)
-                assert response_lengths is not None, (
-                    f"{otype}: response_lengths was not provided -- required for the "
-                    "length-vs-reward correlation metrics. Pass eval_response_lengths/"
-                    "test_response_lengths (computed via compute_response_token_lengths, "
-                    "which requires the nlp_based input_ids_1/input_ids_2 dataset columns)."
-                )
-                assert len(response_lengths) == len(groundings_per_sample), (
-                    f"response_lengths ({len(response_lengths)}) and groundings "
-                    f"({len(groundings_per_sample)}) must be aligned one-per-sample."
-                )
+                
+                if response_lengths is not None:
+                    assert len(response_lengths) == len(groundings_per_sample), (
+                        f"response_lengths ({len(response_lengths)}) and groundings "
+                        f"({len(groundings_per_sample)}) must be aligned one-per-sample."
+                    )
 
                 cluster_metrics_by_clustering = {}
                 for label_array, clustering_name in zip(labels, clustering_names_used):
-                    print("HERE", label_array[0:5], pairwise_predictions[0:5])
+                    #print("HERE", label_array[0:5], pairwise_predictions[0:5])
                     assert len(label_array) == len(pairwise_predictions), (
                         f"{clustering_name} labels ({len(label_array)}) and pairwise predictions "
                         f"({len(pairwise_predictions)}) must be aligned one-per-pair."
@@ -1487,16 +1483,17 @@ class CtxMORewardTrainer(MORewardTrainer):
                     # samples (option1, option2 always share a cluster -- both derive
                     # from the same prompt's context) to mask per-sample data.
                     sample_label_array = np.repeat(_to_numpy(label_array), 2)
-                    length_metrics = compute_length_correlations_per_cluster(
-                        groundings_per_sample, value_system_reward_per_sample, response_lengths,
-                        sample_label_array,
-                    )
-                    for cluster_label, metrics in cluster_metrics_by_clustering[clustering_name].items():
-                        assert cluster_label in length_metrics, (
-                            f"{clustering_name} cluster {cluster_label}: no length-correlation "
-                            "metrics were computed for this cluster."
+                    if response_lengths is not None:
+                        length_metrics = compute_length_correlations_per_cluster(
+                            groundings_per_sample, value_system_reward_per_sample, response_lengths,
+                            sample_label_array,
                         )
-                        metrics.update(length_metrics[cluster_label])
+                        for cluster_label, metrics in cluster_metrics_by_clustering[clustering_name].items():
+                            assert cluster_label in length_metrics, (
+                                f"{clustering_name} cluster {cluster_label}: no length-correlation "
+                                "metrics were computed for this cluster."
+                            )
+                            metrics.update(length_metrics[cluster_label])
                     plot_cluster_metrics_bars(
                         cluster_metrics_by_clustering[clustering_name],
                         value_names if value_names is not None else [],
@@ -1513,8 +1510,9 @@ class CtxMORewardTrainer(MORewardTrainer):
                     pairwise_predictions, pairwise_labels, pairwise_labels_quantitative, self.model.config)
                 overall_metrics.pop("coherences", None)
                 overall_metrics["size"] = n_pairs
-                overall_metrics.update(_length_correlation_metrics(
-                    groundings_per_sample, value_system_reward_per_sample, response_lengths))
+                if response_lengths is not None:
+                    overall_metrics.update(_length_correlation_metrics(
+                        groundings_per_sample, value_system_reward_per_sample, response_lengths))
                 cluster_metrics_by_clustering["overall"] = {"all": overall_metrics}
                 plot_cluster_metrics_bars(
                     cluster_metrics_by_clustering["overall"],

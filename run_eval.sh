@@ -90,6 +90,9 @@ fi
 if [[ $MODEL_ALIAS == "llama" ]]; then
     TASK_TYPE="nlp_based"
 fi
+if [[ $MODEL_ALIAS == "mlp" ]]; then
+    TASK_TYPE="feature_based"
+fi
 
 if [[ $DATASET_ALIAS == "pku" ]]; then
 # TODO 

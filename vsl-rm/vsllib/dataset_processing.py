@@ -215,8 +215,7 @@ class BasePairwisePreferenceDataset():
             loaded_postproc = True
             check_format(self.data) # This might be tricky. Might need code to join the splits, then get the indices.
 
-        
-        if ((self.data[0].get("embedding_1", None) is None) or repostprocess) and use_extracted_features:
+        if ((self.data[0].get("embedding_1", None) is None and self.data[0].get("grounding_features_1", None) is None) or repostprocess) and use_extracted_features:
             print("KEYS?", self.data[0].keys())
             print("RECALCULATING EMBEDDINGS WITH MODEL")
             recalculate_features = True
