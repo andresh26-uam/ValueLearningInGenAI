@@ -326,8 +326,8 @@ if __name__ == "__main__":
     test_indices = np.random.choice(pd_dataset.index.difference(val_indices), len(val_indices)).tolist()
 
     hf_dataset = HFDataset.from_pandas(pd_dataset)
-    SYNTH_PROCESSED_PATH_2 = SYNTH_PROCESSED_PATH.parent / "synthetic_dataset_processed_v2"
-    save_processeddataset(SYNTH_PROCESSED_PATH_2, hf_dataset, val_indices, test_indices)
+    #SYNTH_PROCESSED_PATH_2 = SYNTH_PROCESSED_PATH.parent / "synthetic_dataset_processed_v2"
+    save_processeddataset(SYNTH_PROCESSED_PATH, hf_dataset, val_indices, test_indices)
     total_rows = len(hf_dataset)
     print(f"Total merged rows: {total_rows}")
     print(f"Validation rows: {len(val_indices)}")

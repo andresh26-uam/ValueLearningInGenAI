@@ -18,11 +18,11 @@ GPUS=""
 USE_CPU = True
 USE_SBATCH = False
 assert GPUS in {"L40S:1", "H100:1", ""}, f"GPUS must be one of 'L40S:1' or 'H100:1', or nothing (\"\"), but got {GPUS}"
-DATASET = "oasst"
-BASE_CONFIG = "run_configs/smol_ctx_linear_ae_kmeans.json"
+DATASET = "synth"
+BASE_CONFIG = "run_configs/features_synth_ctx.json"
 MAX_SIMULTANEOUS_RUNS = 4
-N_SEEDS_PER_RUN = 3
-MODEL_ALIAS = "smol"
+N_SEEDS_PER_RUN = 5
+MODEL_ALIAS = "mlp"
 DISCORDANCE_EPSILON = "use_default"
 CPU_PROCESSES_PER_RUN = 1
 MEMORY_GB_PER_RUN = 16
@@ -83,10 +83,10 @@ def _write_parallel_script(path, commands, use_current_allocation, wandb_project
     )
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-
 print(f"Running sweep for dataset:\n {DATASET}\nbase config:\n {BASE_CONFIG}\nmodel alias: \n {MODEL_ALIAS}")
 assert MODEL_ALIAS in {"llama", "smol", "pythia", "mlp", "gemma"}, f"Model alias {MODEL_ALIAS} is not one of the allowed values: 'llama', 'smol', 'pythia', 'mlp', or 'gemma'."
-assert MODEL_ALIAS in BASE_CONFIG, f"Model alias {MODEL_ALIAS} not in base config name path {BASE_CONFIG}, which may indicate a mismatch between the base config and the model alias."
+if MODEL_ALIAS != "mlp":
+    assert MODEL_ALIAS in BASE_CONFIG, f"Model alias {MODEL_ALIAS} not in base config name path {BASE_CONFIG}, which may indicate a mismatch between the base config and the model alias."
 if not USE_CPU and not GPUS:
     raise ValueError("A non-empty GPUS value is required when USE_CPU is False.")
 if DATASET == "pku":
@@ -95,7 +95,10 @@ if DATASET == "pku":
 elif DATASET == "ultra":
     NUM_VALUES = 4
     NUM_TRAIN_EPOCHS = [10]
-elif DATASET == "oasst":
+elif DATASET == "synth":
+    NUM_VALUES = 3 # TODO.
+    NUM_TRAIN_EPOCHS = [100]
+elif DATASET == "oasst" or DATASET == "oasstfl":
     NUM_VALUES = 7
     NUM_TRAIN_EPOCHS = [40]
 elif DATASET == "prism":
@@ -108,24 +111,24 @@ else:
     raise ValueError(f"Unknown dataset {DATASET}")
 ARGS_TO_CHANGE = {
     "loss_func_type":["DEFAULT"],
-    "C1_learning_rate": [0.0003],
-    "C1_grounding_learning_rate": [0.0003],
-    "C1_context_learning_rate": [0.0003],
-    "weight_decay": [0.001,0.0],
+    "C1_learning_rate": [0.0001],
+    "C1_grounding_learning_rate": [0.0001],
+    "C1_context_learning_rate": [0.0001],
+    "weight_decay": [0.001],
     "vae_type": ["ae"],
     "vae_dropout": [0.0],
     "max_grad_norm": [10.0],
-    "ctx_coefficient": [1.0,10.0],
+    "ctx_coefficient": [1.0,0.0],
     "ctx_chr_coefficient": [0.0],
     "do_initialization": [True],
-    "do_vs_initialization": [False,True],
-    "vae_orthogonality_coefficient": [1.0],
+    "do_vs_initialization": [False],
+    "vae_orthogonality_coefficient": [0.0,1.0],
     "detach_context_selection_for_value_system_selection": [True],
-    "layer_normalization": ["BatchNorm"],
+    "layer_normalization": ["BatchNorm", "none"],
     #"clustering_algorithm": ["kNLPmeans_textrank", "kmeans"],
     "final_layer_activation": ["none"],
     "vs_weight_initialization": ["equal"],
-    "grounding_loss_tendency_update_ratio": [0.01],
+    #"grounding_loss_tendency_update_ratio": [0.01],
     "vae_latent_dim": [128],
     "C2_max_contexts": [10],
     "C2_max_value_systems": [10]
