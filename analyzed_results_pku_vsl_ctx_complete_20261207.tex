@@ -1,0 +1,119 @@
+\documentclass{article}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{array}
+
+\usepackage{makecell}
+
+\usepackage{graphicx}
+
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\title{Analyzed Results}
+
+\date{}
+
+\maketitle
+
+\section*{Summary}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of each metric and value system weight per group.}
+\label{tab:group-summary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & Prompt Follow. & Object. & Clarity & Inf. Rich. & Safety & Avg. Chr. & Represent. \\
+\midrule
+KMeans-TR & \makecell[r]{0.721 \\ $\pm$0.0086} & \makecell[r]{0.671 \\ $\pm$0.0021} & \makecell[r]{0.708 \\ $\pm$0.0017} & \makecell[r]{0.805 \\ $\pm$0.0030} & \makecell[r]{0.664 \\ $\pm$0.0025} & \makecell[r]{0.714 \\ $\pm$0.0025} & \makecell[r]{0.781 \\ $\pm$0.0040} \\
+KMeans & \makecell[r]{0.718 \\ $\pm$0.0029} & \makecell[r]{0.670 \\ $\pm$0.0041} & \makecell[r]{0.707 \\ $\pm$0.0063} & \makecell[r]{0.808 \\ $\pm$0.0021} & \makecell[r]{0.667 \\ $\pm$0.0037} & \makecell[r]{0.714 \\ $\pm$0.0028} & \makecell[r]{0.783 \\ $\pm$0.0036} \\
+DirVS/Armo & \makecell[r]{0.726 \\ $\pm$0.0000} & \makecell[r]{0.666 \\ $\pm$0.0000} & \makecell[r]{0.706 \\ $\pm$0.0000} & \makecell[r]{0.808 \\ $\pm$0.0000} & \makecell[r]{0.674 \\ $\pm$0.0000} & \makecell[r]{0.716 \\ $\pm$0.0000} & \makecell[r]{0.799 \\ $\pm$0.0000} \\
+CVSL-RM & \makecell[r]{0.715 \\ $\pm$0.0044} & \makecell[r]{0.668 \\ $\pm$0.0027} & \makecell[r]{0.706 \\ $\pm$0.0037} & \makecell[r]{0.809 \\ $\pm$0.0036} & \makecell[r]{0.666 \\ $\pm$0.0048} & \makecell[r]{0.713 \\ $\pm$0.0012} & \makecell[r]{0.790 \\ $\pm$0.0038} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Value System Weights}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of value system weights per group.}
+\label{tab:group-weights}
+\begin{tabular}{lrrrrr}
+\toprule
+Group & value\_0 & value\_1 & value\_2 & value\_3 & value\_4 \\
+\midrule
+KMeans-TR & \makecell[r]{0.236 \\ $\pm$0.156} & \makecell[r]{0.217 \\ $\pm$0.139} & \makecell[r]{0.170 \\ $\pm$0.039} & \makecell[r]{0.201 \\ $\pm$0.084} & \makecell[r]{0.176 \\ $\pm$0.096} \\
+KMeans & \makecell[r]{0.257 \\ $\pm$0.162} & \makecell[r]{0.198 \\ $\pm$0.146} & \makecell[r]{0.166 \\ $\pm$0.038} & \makecell[r]{0.214 \\ $\pm$0.084} & \makecell[r]{0.165 \\ $\pm$0.100} \\
+DirVS/Armo & \makecell[r]{0.100 \\ $\pm$0.316} & \makecell[r]{0.200 \\ $\pm$0.350} & \makecell[r]{0.200 \\ $\pm$0.350} & \makecell[r]{0.250 \\ $\pm$0.354} & \makecell[r]{0.250 \\ $\pm$0.354} \\
+CVSL-RM & \makecell[r]{0.222 \\ $\pm$0.167} & \makecell[r]{0.224 \\ $\pm$0.173} & \makecell[r]{0.170 \\ $\pm$0.067} & \makecell[r]{0.204 \\ $\pm$0.120} & \makecell[r]{0.180 \\ $\pm$0.117} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Pairwise statistical tests}
+
+\begin{longtable}{llllrrl}
+\caption{Pairwise one-tailed Welch t-tests with data-adaptive direction per metric: test $H_1: \mu_{A} > \mu_{B}$ when Group A's sample mean exceeds Group B's, otherwise test $H_1: \mu_{A} < \mu_{B}$.}\label{tab:pairwise-tests}\\
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endfirsthead
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+KMeans-TR & KMeans & Prompt Follow. & Welch t-test (A>B) & 0.76 & 0.2373 & ns \\
+KMeans-TR & KMeans & Object. & Welch t-test (A>B) & 0.57 & 0.2922 & ns \\
+KMeans-TR & KMeans & Clarity & Welch t-test (A>B) & 0.38 & 0.3599 & ns \\
+KMeans-TR & KMeans & Inf. Rich. & Welch t-test (A<B) & -2.07 & 0.0343 & * \\
+KMeans-TR & KMeans & Safety & Welch t-test (A<B) & -1.56 & 0.0765 & ns \\
+KMeans-TR & KMeans & Avg. Chr. & Welch t-test (A<B) & -0.13 & 0.4490 & ns \\
+KMeans-TR & KMeans & Represent. & Welch t-test (A<B) & -0.76 & 0.2333 & ns \\
+KMeans-TR & DirVS/Armo & Prompt Follow. & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & DirVS/Armo & Object. & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & DirVS/Armo & Clarity & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & DirVS/Armo & Inf. Rich. & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & DirVS/Armo & Safety & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & DirVS/Armo & Avg. Chr. & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & DirVS/Armo & Represent. & Welch t-test (--) & -- & -- & -- \\
+KMeans-TR & CVSL-RM & Prompt Follow. & Welch t-test (A>B) & 1.38 & 0.1048 & ns \\
+KMeans-TR & CVSL-RM & Object. & Welch t-test (A>B) & 2.47 & 0.0157 & * \\
+KMeans-TR & CVSL-RM & Clarity & Welch t-test (A>B) & 1.20 & 0.1309 & ns \\
+KMeans-TR & CVSL-RM & Inf. Rich. & Welch t-test (A<B) & -2.14 & 0.0276 & * \\
+KMeans-TR & CVSL-RM & Safety & Welch t-test (A<B) & -0.88 & 0.2013 & ns \\
+KMeans-TR & CVSL-RM & Avg. Chr. & Welch t-test (A>B) & 0.84 & 0.2133 & ns \\
+KMeans-TR & CVSL-RM & Represent. & Welch t-test (A<B) & -4.26 & 0.0007 & *** \\
+KMeans & DirVS/Armo & Prompt Follow. & Welch t-test (--) & -- & -- & -- \\
+KMeans & DirVS/Armo & Object. & Welch t-test (--) & -- & -- & -- \\
+KMeans & DirVS/Armo & Clarity & Welch t-test (--) & -- & -- & -- \\
+KMeans & DirVS/Armo & Inf. Rich. & Welch t-test (--) & -- & -- & -- \\
+KMeans & DirVS/Armo & Safety & Welch t-test (--) & -- & -- & -- \\
+KMeans & DirVS/Armo & Avg. Chr. & Welch t-test (--) & -- & -- & -- \\
+KMeans & DirVS/Armo & Represent. & Welch t-test (--) & -- & -- & -- \\
+KMeans & CVSL-RM & Prompt Follow. & Welch t-test (A>B) & 1.25 & 0.1195 & ns \\
+KMeans & CVSL-RM & Object. & Welch t-test (A>B) & 1.11 & 0.1490 & ns \\
+KMeans & CVSL-RM & Clarity & Welch t-test (A>B) & 0.30 & 0.3869 & ns \\
+KMeans & CVSL-RM & Inf. Rich. & Welch t-test (A<B) & -0.54 & 0.3019 & ns \\
+KMeans & CVSL-RM & Safety & Welch t-test (A>B) & 0.43 & 0.3370 & ns \\
+KMeans & CVSL-RM & Avg. Chr. & Welch t-test (A>B) & 0.95 & 0.1887 & ns \\
+KMeans & CVSL-RM & Represent. & Welch t-test (A<B) & -3.69 & 0.0018 & ** \\
+DirVS/Armo & CVSL-RM & Prompt Follow. & Welch t-test (--) & -- & -- & -- \\
+DirVS/Armo & CVSL-RM & Object. & Welch t-test (--) & -- & -- & -- \\
+DirVS/Armo & CVSL-RM & Clarity & Welch t-test (--) & -- & -- & -- \\
+DirVS/Armo & CVSL-RM & Inf. Rich. & Welch t-test (--) & -- & -- & -- \\
+DirVS/Armo & CVSL-RM & Safety & Welch t-test (--) & -- & -- & -- \\
+DirVS/Armo & CVSL-RM & Avg. Chr. & Welch t-test (--) & -- & -- & -- \\
+DirVS/Armo & CVSL-RM & Represent. & Welch t-test (--) & -- & -- & -- \\
+\end{longtable}
+
+\end{document}

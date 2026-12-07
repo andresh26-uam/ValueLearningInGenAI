@@ -31,6 +31,7 @@ class GroupMetrics:
     definition: GroupDefinition
     frame: pd.DataFrame
     weights_frame: pd.DataFrame = field(default_factory=pd.DataFrame)
+    metrics_files: list[Path] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -83,6 +84,8 @@ def _run_evaluation(raw_folder: str, comparing_folders: object) -> None:
         str(project_root / "run_eval.sh"),
         f"--checkpoint_path={checkpoint_path}",
         "--skip_compare_checkpoints=False",
+        "--model=llama", # TODO!!!!
+        f"--dataset={str(checkpoint_path).split('_')[0]}",
     ]
     if comparing_folders is not None:
         if not isinstance(comparing_folders, dict):
@@ -123,11 +126,13 @@ def _load_value_system_weights_frame(folder: Path) -> pd.DataFrame:
 def _load_group_from_folders(group: GroupDefinition) -> GroupMetrics:
     frames = []
     weight_frames = []
+    metrics_files = []
     for folder in group.folders:
         resolved_folder = _resolve_metrics_folder(folder)
         if resolved_folder is None:
             raise FileNotFoundError(f"Could not locate test_metrics.csv for folder: {folder}")
         frames.append(_load_metrics_frame(resolved_folder))
+        metrics_files.append((resolved_folder / "test_metrics.csv").resolve())
         weights_frame = _load_value_system_weights_frame(resolved_folder)
         if not weights_frame.empty:
             weight_frames.append(weights_frame)
@@ -136,7 +141,7 @@ def _load_group_from_folders(group: GroupDefinition) -> GroupMetrics:
     combined = combined.select_dtypes(include=[np.number])
     combined_weights = pd.concat(weight_frames, ignore_index=True, sort=True) if weight_frames else pd.DataFrame()
     combined_weights = combined_weights.select_dtypes(include=[np.number]) if not combined_weights.empty else combined_weights
-    return GroupMetrics(group, combined, combined_weights)
+    return GroupMetrics(group, combined, combined_weights, metrics_files)
 
 
 def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDefinition]:
@@ -294,7 +299,26 @@ def _normalize_group_metrics(group: GroupMetrics, metric_definitions: list[Metri
             normalized_columns[metric.label] = column
 
     normalized_frame = pd.DataFrame(normalized_columns)
-    return GroupMetrics(group.definition, normalized_frame, group.weights_frame)
+    return GroupMetrics(group.definition, normalized_frame, group.weights_frame, group.metrics_files)
+
+
+def _write_metrics_file_list(groups: list[GroupMetrics], json_file: Path) -> None:
+    metrics_files = [
+        (group.definition.label, metrics_file)
+        for group in groups
+        for metrics_file in group.metrics_files
+    ]
+
+    print("\nMetrics files used for each checkpoint:")
+    for group_label, metrics_file in metrics_files:
+        print(f"{group_label}: {metrics_file}")
+
+    output_path = Path.cwd() / f"___last_analye_{json_file.stem}.txt"
+    output_path.write_text(
+        "".join(f"{metrics_file}\n" for _, metrics_file in metrics_files),
+        encoding="utf-8",
+    )
+    print(f"Metrics file paths written to: {output_path.resolve()}")
 
 
 def _format_mean_std(values: pd.Series) -> str:
@@ -469,10 +493,7 @@ def _pairwise_table(groups: list[GroupMetrics], metric_definitions: list[MetricD
     for left, right in combinations(groups, 2):
         for metric in metric_definitions:
             if metric.label in left.frame.columns and metric.label in right.frame.columns:
-                print("LABEL", metric.label , left.definition.label, right.definition.label)
-                print("Metrics", left.frame[metric.label], right.frame[metric.label])
-                print("FRAMES\n", left.frame, right.frame)
-                input()
+                
                 statistic, p_value, alternative = _welch_test_adaptive(
                     left.frame[metric.label], right.frame[metric.label]
                 )
@@ -589,6 +610,7 @@ def main() -> None:
     if output_path is None:
         output_path = Path.cwd() / f"analyzed_results_{json_file.stem}_{datetime.now().strftime('%Y%m%d')}.tex"
     _write_output(document, output_path)
+    _write_metrics_file_list(raw_group_metrics, json_file)
 
 
 if __name__ == "__main__":
