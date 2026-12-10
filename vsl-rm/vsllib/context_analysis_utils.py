@@ -95,7 +95,7 @@ def _multilingual_word_frequencies(text: str) -> Dict[str, int]:
     return dict(frequencies)
 
 
-def plot_cluster_word_clouds(texts, labels, output_path: str, clustering_name: str, vs_predicted=None, label_names=None, descriptions=None, cluster_metrics=None, value_names=None, value_outcome_agreements=None, use_llm_categories: bool = False) -> None:
+def plot_cluster_word_clouds(texts, labels, output_path: str, clustering_name: str, vs_predicted=None, label_names=None, descriptions=None, cluster_metrics=None, value_names=None, value_outcome_agreements=None, use_llm_categories: bool = False, clean_output_path: Optional[str] = None) -> None:
     texts = np.asarray(texts, dtype=object)
     if isinstance(labels, th.Tensor):
         labels = labels.detach().cpu().numpy()
@@ -140,6 +140,7 @@ def plot_cluster_word_clouds(texts, labels, output_path: str, clustering_name: s
         figsize=(5 * columns, 4.5 * rows),
         squeeze=False,
     )
+    clean_titles = []
     for axis, (cluster_label, cluster_size, text, average_vs) in zip(axes.flat, panels):
         word_frequencies = _multilingual_word_frequencies(text)
         if word_frequencies:
@@ -170,6 +171,7 @@ def plot_cluster_word_clouds(texts, labels, output_path: str, clustering_name: s
             average_vs_text = ", ".join(
                 f"{weight:.3f}" for weight in np.ravel(average_vs))
             title += f"\nmean predicted VS: [{average_vs_text}]"
+        clean_titles.append(title)
         if cluster_metrics is not None and cluster_label in cluster_metrics:
             for line in _coherence_and_representativeness_title_lines(cluster_metrics[cluster_label]):
                 title += f"\n{line}"
@@ -183,13 +185,23 @@ def plot_cluster_word_clouds(texts, labels, output_path: str, clustering_name: s
     figure.tight_layout(pad=2.5, h_pad=4.0, w_pad=3.0)
     figure.subplots_adjust(hspace=0.65, wspace=0.35,
                            top=0.86 if suptitle else None)
+    suptitle_artist = None
     if suptitle is not None:
-        figure.suptitle(suptitle, fontsize=11, y=0.99)
+        suptitle_artist = figure.suptitle(suptitle, fontsize=11, y=0.99)
     figure.savefig(output_path, dpi=150, bbox_inches="tight")
+    if clean_output_path is not None:
+        for axis, title in zip(axes.flat, clean_titles):
+            axis.set_title(title)
+        if suptitle_artist is not None:
+            suptitle_artist.remove()
+        figure.subplots_adjust(hspace=0.65, wspace=0.35, top=0.95)
+        clean_path = Path(clean_output_path)
+        clean_path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(clean_path, dpi=150, bbox_inches="tight")
     plt.close(figure)
 
 
-def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], value_names, output_path: str, clustering_name: str, value_outcome_agreements=None) -> None:
+def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], value_names, output_path: str, clustering_name: str, value_outcome_agreements=None, clean_output_path: Optional[str] = None, cluster_value_systems: Optional[Dict[Any, np.ndarray]] = None) -> None:
     """Bar-plot grid (one subplot per cluster) of per-value grounding accuracy
     (`coherence_{i}`) and value-system accuracy (`representativeness`) for a single
     clustering (as produced by `compute_metrics_per_cluster`).
@@ -207,6 +219,7 @@ def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], valu
     rows = (len(panels) + columns - 1) // columns
     figure, axes = plt.subplots(rows, columns, figsize=(
         4.5 * columns, 5.5 * rows), squeeze=False)
+    clean_titles = []
     for axis, (cluster_label, metrics) in zip(axes.flat, panels):
         values = [metrics.get(f"coherence_{i}", np.nan) for i in range(
             len(value_names))] + [metrics.get("representativeness", np.nan)]
@@ -220,6 +233,14 @@ def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], valu
         label_text = f"Cluster {cluster_label}" if isinstance(
             cluster_label, (int, np.integer)) else str(cluster_label)
         title = f"{clustering_name}, {label_text} (n={metrics.get('size', 0)})"
+        if clean_output_path is not None:
+            if cluster_value_systems is None or cluster_label not in cluster_value_systems:
+                raise ValueError(
+                    f"Missing value-system weights for {clustering_name} cluster {cluster_label}"
+                )
+            value_system_text = ", ".join(
+                f"{weight:.3f}" for weight in np.ravel(cluster_value_systems[cluster_label]))
+            clean_titles.append(f"{title}\nmean predicted VS: [{value_system_text}]")
         for line in _coherence_and_representativeness_title_lines(metrics):
             if not line.startswith("coherence:") and not line.startswith("representativeness:"):
                 title += f"\n{line}"
@@ -230,11 +251,21 @@ def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], valu
     figure.tight_layout(pad=2.5, h_pad=5.0, w_pad=3.0)
     figure.subplots_adjust(hspace=1.0, wspace=0.4,
                            top=0.86 if suptitle else None)
+    suptitle_artist = None
     if suptitle is not None:
-        figure.suptitle(suptitle, fontsize=11, y=0.99)
+        suptitle_artist = figure.suptitle(suptitle, fontsize=11, y=0.99)
     path = Path(output_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150, bbox_inches="tight")
+    if clean_output_path is not None:
+        for axis, title in zip(axes.flat, clean_titles):
+            axis.set_title(title)
+        if suptitle_artist is not None:
+            suptitle_artist.remove()
+        figure.subplots_adjust(hspace=1.0, wspace=0.4, top=0.95)
+        clean_path = Path(clean_output_path)
+        clean_path.parent.mkdir(parents=True, exist_ok=True)
+        figure.savefig(clean_path, dpi=150, bbox_inches="tight")
     plt.close(figure)
 
 

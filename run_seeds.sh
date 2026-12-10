@@ -183,7 +183,7 @@ elif [[ "$DATASET" == "prism" ]]; then
   #DIRECT_VS_BASELINE="oasst_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1016_162211_epo75_s102"
   NUM_TRAIN_EPOCHS=50
 elif [[ "$DATASET" == "aiesgr" ]]; then
-  [[ -n "$DISCORDANCE_EPSILON" ]] || DISCORDANCE_EPSILON=-1
+  [[ -n "$DISCORDANCE_EPSILON" ]] || DISCORDANCE_EPSILON=0.2
   training_initialization_data_size="all"
   #KNLPMEANS_BASELINE="oasst_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1017_162413_epo75_s1730"
   #DIRECT_VS_BASELINE="oasst_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1016_162211_epo75_s102"
@@ -321,6 +321,7 @@ for seed in "${SEEDS[@]}"; do
         exit 1
     fi
 done
+
 if [[ "$DO_TRAIN" == "True" ]]; then
     if [[ -z "$CHECKPOINT_NAME" || "$CHECKPOINT_NAME" == "wait" ]]; then
         echo "Error: Checkpoint name was not set by training script. Omitting eval" >&2

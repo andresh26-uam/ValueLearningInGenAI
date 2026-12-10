@@ -231,6 +231,27 @@ def _to_numpy(x) -> Optional[np.ndarray]:
     return np.asarray(x)
 
 
+def _mean_value_systems_by_cluster(value_systems, labels) -> Dict[Any, np.ndarray]:
+    values = _to_numpy(value_systems)
+    label_array = _to_numpy(labels)
+    if values is None or label_array is None:
+        raise ValueError("Value-system weights and cluster labels are required.")
+    if len(values) != len(label_array):
+        raise ValueError(
+            f"Value-system weights ({len(values)}) and cluster labels "
+            f"({len(label_array)}) must be aligned."
+        )
+    return {
+        cluster_label: np.mean(values[label_array == cluster_label], axis=0)
+        for cluster_label in np.unique(label_array)
+    }
+
+
+def _clean_chart_path(output_path: str) -> str:
+    path = Path(output_path)
+    return str(path.with_name(f"{path.stem}_clean{path.suffix}"))
+
+
 def _safe_corr(x: np.ndarray, y: np.ndarray) -> tuple[float, float]:
     """Pearson/Spearman correlation, returning NaN instead of raising on degenerate
     input (fewer than 2 samples, or a constant array -- both make correlation undefined).
@@ -1461,6 +1482,10 @@ class CtxMORewardTrainer(MORewardTrainer):
                     "value-system reward for the length-correlation analysis."
                 )
                 value_system_reward_per_sample = np.sum(groundings_per_sample * vs_predicted_per_sample, axis=1)
+                vs_predicted_per_pair = _to_numpy(self.remove_duplicates(ctxdata.vs_predicted))
+                assert vs_predicted_per_pair is not None, (
+                    f"{otype}: vs_predicted is required for the clean chart copies."
+                )
                 
                 if response_lengths is not None:
                     assert len(response_lengths) == len(groundings_per_sample), (
@@ -1494,12 +1519,20 @@ class CtxMORewardTrainer(MORewardTrainer):
                                 "metrics were computed for this cluster."
                             )
                             metrics.update(length_metrics[cluster_label])
+                    cluster_value_systems = _mean_value_systems_by_cluster(
+                        vs_predicted_per_pair, label_array
+                    )
+                    bars_path = os.path.join(
+                        output_dir, f"{otype}_{clustering_name}_cluster_metrics_bars.png"
+                    )
                     plot_cluster_metrics_bars(
                         cluster_metrics_by_clustering[clustering_name],
                         value_names if value_names is not None else [],
-                        os.path.join(output_dir, f"{otype}_{clustering_name}_cluster_metrics_bars.png"),
+                        bars_path,
                         clustering_name,
                         value_outcome_agreements=value_outcome_agreements,
+                        clean_output_path=_clean_chart_path(bars_path),
+                        cluster_value_systems=cluster_value_systems,
                     )
 
                 # Same accuracy + length-correlation metrics, but over the whole split
@@ -1514,12 +1547,19 @@ class CtxMORewardTrainer(MORewardTrainer):
                     overall_metrics.update(_length_correlation_metrics(
                         groundings_per_sample, value_system_reward_per_sample, response_lengths))
                 cluster_metrics_by_clustering["overall"] = {"all": overall_metrics}
+                overall_bars_path = os.path.join(
+                    output_dir, f"{otype}_overall_cluster_metrics_bars.png"
+                )
                 plot_cluster_metrics_bars(
                     cluster_metrics_by_clustering["overall"],
                     value_names if value_names is not None else [],
-                    os.path.join(output_dir, f"{otype}_overall_cluster_metrics_bars.png"),
+                    overall_bars_path,
                     "overall",
                     value_outcome_agreements=value_outcome_agreements,
+                    clean_output_path=_clean_chart_path(overall_bars_path),
+                    cluster_value_systems={
+                        "all": np.mean(vs_predicted_per_pair, axis=0)
+                    },
                 )
 
                 save_cluster_metrics(
@@ -1546,45 +1586,57 @@ class CtxMORewardTrainer(MORewardTrainer):
                         for clustering_name in clustering_names_used:
                             subset = descriptions[descriptions["clustering"] == clustering_name]
                             description_text_maps[clustering_name] = dict(zip(subset["cluster"], subset["description"]))
+                kmeans_word_cloud_path = os.path.join(
+                    output_dir, f"{otype}_kmeans_word_clouds.png"
+                )
                 plot_cluster_word_clouds(
                     texts=original_context,
                     labels=labels_1,
-                    output_path=os.path.join(output_dir, f"{otype}_kmeans_word_clouds.png"),
+                    output_path=kmeans_word_cloud_path,
                     clustering_name="kmeans",
-                    vs_predicted=self.remove_duplicates(ctxdata.vs_predicted),
+                    vs_predicted=vs_predicted_per_pair,
                     label_names=category_maps[0],
                     descriptions=description_text_maps.get("kmeans"),
                     cluster_metrics=cluster_metrics_by_clustering.get("kmeans"),
                     value_names=value_names,
                     value_outcome_agreements=value_outcome_agreements,
                     use_llm_categories=llm_categories_available,
+                    clean_output_path=_clean_chart_path(kmeans_word_cloud_path),
+                )
+                value_system_word_cloud_path = os.path.join(
+                    output_dir, f"{otype}_value_system_word_clouds.png"
                 )
                 plot_cluster_word_clouds(
                     texts=original_context,
                     labels=labels_2,
-                    output_path=os.path.join(output_dir, f"{otype}_value_system_word_clouds.png"),
+                    output_path=value_system_word_cloud_path,
                     clustering_name="value_system",
-                    vs_predicted=self.remove_duplicates(ctxdata.vs_predicted),
+                    vs_predicted=vs_predicted_per_pair,
                     label_names=category_maps[1],
                     descriptions=description_text_maps.get("value_system"),
                     cluster_metrics=cluster_metrics_by_clustering.get("value_system"),
                     value_names=value_names,
                     value_outcome_agreements=value_outcome_agreements,
                     use_llm_categories=llm_categories_available,
+                    clean_output_path=_clean_chart_path(value_system_word_cloud_path),
                 )
                 if len(labels) == 3:
+                    context_word_cloud_path = os.path.join(
+                        output_dir, f"{otype}_context_word_clouds.png"
+                    )
                     plot_cluster_word_clouds(
                         texts=original_context,
                         labels=labels_3,
-                        output_path=os.path.join(output_dir, f"{otype}_context_word_clouds.png"),
+                        output_path=context_word_cloud_path,
                         clustering_name="context",
-                        vs_predicted=self.remove_duplicates(ctxdata.vs_predicted),
+                        vs_predicted=vs_predicted_per_pair,
                         label_names=category_maps[2],
                         descriptions=description_text_maps.get("context"),
                         cluster_metrics=cluster_metrics_by_clustering.get("context"),
                         value_names=value_names,
                         value_outcome_agreements=value_outcome_agreements,
                         use_llm_categories=llm_categories_available,
+                        clean_output_path=_clean_chart_path(context_word_cloud_path),
                     )
                 if needs_reduction and reducer_pca is None:
                     reducer_pca: PCA = PCA(n_components=2, svd_solver= "full", whiten= True,)

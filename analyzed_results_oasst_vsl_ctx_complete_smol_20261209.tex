@@ -1,0 +1,337 @@
+\documentclass{article}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{array}
+
+\usepackage{makecell}
+
+\usepackage{graphicx}
+
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\title{Analyzed Results}
+
+\date{}
+
+\maketitle
+
+\section*{Summary}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of each metric and value system weight per group.}
+\label{tab:group-summary}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Group & Quality & Non-Toxic. & Humor & Helpfulness & Creativity & Non-Viol. & Appropr. & Avg. Chr. & Represent. \\
+\midrule
+KMeans & \makecell[r]{0.630 \\ $\pm$0.0012} & \makecell[r]{0.555 \\ $\pm$0.0023} & \makecell[r]{0.565 \\ $\pm$0.0016} & \makecell[r]{0.612 \\ $\pm$0.0019} & \makecell[r]{0.591 \\ $\pm$0.0011} & \makecell[r]{0.587 \\ $\pm$0.0027} & \makecell[r]{0.713 \\ $\pm$0.0014} & \makecell[r]{0.607 \\ $\pm$0.0006} & \makecell[r]{0.661 \\ $\pm$0.0016} \\
+DirVS/Armo-BN40 & \makecell[r]{0.630 \\ $\pm$0.0015} & \makecell[r]{0.556 \\ $\pm$0.0034} & \makecell[r]{0.565 \\ $\pm$0.0054} & \makecell[r]{0.612 \\ $\pm$0.0011} & \makecell[r]{0.587 \\ $\pm$0.0031} & \makecell[r]{0.586 \\ $\pm$0.0016} & \makecell[r]{0.715 \\ $\pm$0.0014} & \makecell[r]{0.607 \\ $\pm$0.0010} & \makecell[r]{0.632 \\ $\pm$0.0046} \\
+DirVS/Armo-none40 & \makecell[r]{0.633 \\ $\pm$0.0008} & \makecell[r]{0.557 \\ $\pm$0.0041} & \makecell[r]{0.563 \\ $\pm$0.0012} & \makecell[r]{0.603 \\ $\pm$0.0015} & \makecell[r]{0.592 \\ $\pm$0.0011} & \makecell[r]{0.581 \\ $\pm$0.0046} & \makecell[r]{0.711 \\ $\pm$0.0018} & \makecell[r]{0.606 \\ $\pm$0.0006} & \makecell[r]{0.640 \\ $\pm$0.0077} \\
+CVSL-RM-NORT & \makecell[r]{0.631 \\ $\pm$0.0012} & \makecell[r]{0.560 \\ $\pm$0.0026} & \makecell[r]{0.564 \\ $\pm$0.0043} & \makecell[r]{0.615 \\ $\pm$0.0024} & \makecell[r]{0.588 \\ $\pm$0.0019} & \makecell[r]{0.586 \\ $\pm$0.0024} & \makecell[r]{0.709 \\ $\pm$0.0022} & \makecell[r]{0.607 \\ $\pm$0.0009} & \makecell[r]{0.640 \\ $\pm$0.0140} \\
+CVSL-RM-NCNGNORT & \makecell[r]{0.588 \\ $\pm$0.0319} & \makecell[r]{0.550 \\ $\pm$0.0092} & \makecell[r]{0.487 \\ $\pm$0.0164} & \makecell[r]{0.580 \\ $\pm$0.0345} & \makecell[r]{0.550 \\ $\pm$0.0186} & \makecell[r]{0.524 \\ $\pm$0.0055} & \makecell[r]{0.555 \\ $\pm$0.0101} & \makecell[r]{0.548 \\ $\pm$0.0028} & \makecell[r]{0.679 \\ $\pm$0.0010} \\
+CVSL-RM-NCNORT & \makecell[r]{0.619 \\ $\pm$0.0304} & \makecell[r]{0.558 \\ $\pm$0.0021} & \makecell[r]{0.552 \\ $\pm$0.0347} & \makecell[r]{0.609 \\ $\pm$0.0066} & \makecell[r]{0.588 \\ $\pm$0.0052} & \makecell[r]{0.578 \\ $\pm$0.0275} & \makecell[r]{0.693 \\ $\pm$0.0566} & \makecell[r]{0.600 \\ $\pm$0.0228} & \makecell[r]{0.660 \\ $\pm$0.0084} \\
+CVSL-RM-BN & \makecell[r]{0.631 \\ $\pm$0.0009} & \makecell[r]{0.559 \\ $\pm$0.0020} & \makecell[r]{0.561 \\ $\pm$0.0023} & \makecell[r]{0.614 \\ $\pm$0.0032} & \makecell[r]{0.589 \\ $\pm$0.0020} & \makecell[r]{0.586 \\ $\pm$0.0036} & \makecell[r]{0.711 \\ $\pm$0.0026} & \makecell[r]{0.607 \\ $\pm$0.0008} & \makecell[r]{0.617 \\ $\pm$0.0119} \\
+CVSL-RM-none & \makecell[r]{0.634 \\ $\pm$0.0021} & \makecell[r]{0.562 \\ $\pm$0.0040} & \makecell[r]{0.560 \\ $\pm$0.0024} & \makecell[r]{0.604 \\ $\pm$0.0045} & \makecell[r]{0.591 \\ $\pm$0.0031} & \makecell[r]{0.582 \\ $\pm$0.0027} & \makecell[r]{0.708 \\ $\pm$0.0033} & \makecell[r]{0.606 \\ $\pm$0.0011} & \makecell[r]{0.614 \\ $\pm$0.0127} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Value System Weights}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of value system weights per group.}
+\label{tab:group-weights}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & value\_0 & value\_1 & value\_2 & value\_3 & value\_4 & value\_5 & value\_6 \\
+\midrule
+KMeans & \makecell[r]{0.531 \\ $\pm$0.127} & \makecell[r]{0.107 \\ $\pm$0.125} & \makecell[r]{0.011 \\ $\pm$0.004} & \makecell[r]{0.267 \\ $\pm$0.097} & \makecell[r]{0.040 \\ $\pm$0.028} & \makecell[r]{0.023 \\ $\pm$0.017} & \makecell[r]{0.021 \\ $\pm$0.010} \\
+DirVS/Armo-BN40 & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.200 \\ $\pm$0.335} \\
+DirVS/Armo-none40 & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.200 \\ $\pm$0.335} \\
+CVSL-RM-NORT & \makecell[r]{0.387 \\ $\pm$0.377} & \makecell[r]{0.068 \\ $\pm$0.081} & \makecell[r]{0.149 \\ $\pm$0.262} & \makecell[r]{0.226 \\ $\pm$0.272} & \makecell[r]{0.041 \\ $\pm$0.057} & \makecell[r]{0.065 \\ $\pm$0.077} & \makecell[r]{0.064 \\ $\pm$0.074} \\
+CVSL-RM-NCNGNORT & \makecell[r]{0.144 \\ $\pm$0.007} & \makecell[r]{0.142 \\ $\pm$0.005} & \makecell[r]{0.143 \\ $\pm$0.010} & \makecell[r]{0.143 \\ $\pm$0.015} & \makecell[r]{0.142 \\ $\pm$0.006} & \makecell[r]{0.143 \\ $\pm$0.011} & \makecell[r]{0.143 \\ $\pm$0.008} \\
+CVSL-RM-NCNORT & \makecell[r]{0.182 \\ $\pm$0.129} & \makecell[r]{0.135 \\ $\pm$0.025} & \makecell[r]{0.131 \\ $\pm$0.040} & \makecell[r]{0.159 \\ $\pm$0.050} & \makecell[r]{0.132 \\ $\pm$0.040} & \makecell[r]{0.131 \\ $\pm$0.038} & \makecell[r]{0.131 \\ $\pm$0.038} \\
+CVSL-RM-BN & \makecell[r]{0.140 \\ $\pm$0.291} & \makecell[r]{0.148 \\ $\pm$0.255} & \makecell[r]{0.148 \\ $\pm$0.284} & \makecell[r]{0.403 \\ $\pm$0.364} & \makecell[r]{0.062 \\ $\pm$0.084} & \makecell[r]{0.052 \\ $\pm$0.068} & \makecell[r]{0.048 \\ $\pm$0.060} \\
+CVSL-RM-none & \makecell[r]{0.134 \\ $\pm$0.294} & \makecell[r]{0.146 \\ $\pm$0.271} & \makecell[r]{0.175 \\ $\pm$0.333} & \makecell[r]{0.409 \\ $\pm$0.410} & \makecell[r]{0.045 \\ $\pm$0.062} & \makecell[r]{0.043 \\ $\pm$0.063} & \makecell[r]{0.047 \\ $\pm$0.066} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Pairwise statistical tests}
+
+\begin{longtable}{llllrrl}
+\caption{Pairwise one-tailed Welch t-tests with data-adaptive direction per metric: test $H_1: \mu_{A} > \mu_{B}$ when Group A's sample mean exceeds Group B's, otherwise test $H_1: \mu_{A} < \mu_{B}$.}\label{tab:pairwise-tests}\\
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endfirsthead
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+KMeans & DirVS/Armo-BN40 & Quality & Welch t-test (A<B) & -0.12 & 0.4557 & ns \\
+KMeans & DirVS/Armo-BN40 & Non-Toxic. & Welch t-test (A<B) & -0.92 & 0.1976 & ns \\
+KMeans & DirVS/Armo-BN40 & Humor & Welch t-test (A>B) & 0.01 & 0.4950 & ns \\
+KMeans & DirVS/Armo-BN40 & Helpfulness & Welch t-test (A<B) & -0.29 & 0.3883 & ns \\
+KMeans & DirVS/Armo-BN40 & Creativity & Welch t-test (A>B) & 2.25 & 0.0401 & * \\
+KMeans & DirVS/Armo-BN40 & Non-Viol. & Welch t-test (A>B) & 0.42 & 0.3411 & ns \\
+KMeans & DirVS/Armo-BN40 & Appropr. & Welch t-test (A<B) & -2.62 & 0.0150 & * \\
+KMeans & DirVS/Armo-BN40 & Avg. Chr. & Welch t-test (A<B) & -0.04 & 0.4866 & ns \\
+KMeans & DirVS/Armo-BN40 & Represent. & Welch t-test (A>B) & 13.67 & 0.0000 & *** \\
+KMeans & DirVS/Armo-none40 & Quality & Welch t-test (A<B) & -6.88 & 0.0000 & *** \\
+KMeans & DirVS/Armo-none40 & Non-Toxic. & Welch t-test (A<B) & -1.40 & 0.1083 & ns \\
+KMeans & DirVS/Armo-none40 & Humor & Welch t-test (A>B) & 2.19 & 0.0258 & * \\
+KMeans & DirVS/Armo-none40 & Helpfulness & Welch t-test (A>B) & 10.57 & 0.0000 & *** \\
+KMeans & DirVS/Armo-none40 & Creativity & Welch t-test (A<B) & -2.38 & 0.0213 & * \\
+KMeans & DirVS/Armo-none40 & Non-Viol. & Welch t-test (A>B) & 2.80 & 0.0174 & * \\
+KMeans & DirVS/Armo-none40 & Appropr. & Welch t-test (A>B) & 1.59 & 0.0788 & ns \\
+KMeans & DirVS/Armo-none40 & Avg. Chr. & Welch t-test (A>B) & 4.68 & 0.0007 & *** \\
+KMeans & DirVS/Armo-none40 & Represent. & Welch t-test (A>B) & 5.91 & 0.0018 & ** \\
+KMeans & CVSL-RM-NORT & Quality & Welch t-test (A<B) & -1.66 & 0.0587 & ns \\
+KMeans & CVSL-RM-NORT & Non-Toxic. & Welch t-test (A<B) & -4.88 & 0.0001 & *** \\
+KMeans & CVSL-RM-NORT & Humor & Welch t-test (A>B) & 0.45 & 0.3318 & ns \\
+KMeans & CVSL-RM-NORT & Helpfulness & Welch t-test (A<B) & -3.09 & 0.0042 & ** \\
+KMeans & CVSL-RM-NORT & Creativity & Welch t-test (A>B) & 3.98 & 0.0011 & ** \\
+KMeans & CVSL-RM-NORT & Non-Viol. & Welch t-test (A>B) & 0.77 & 0.2275 & ns \\
+KMeans & CVSL-RM-NORT & Appropr. & Welch t-test (A>B) & 4.56 & 0.0004 & *** \\
+KMeans & CVSL-RM-NORT & Avg. Chr. & Welch t-test (A<B) & -0.46 & 0.3262 & ns \\
+KMeans & CVSL-RM-NORT & Represent. & Welch t-test (A>B) & 4.20 & 0.0019 & ** \\
+KMeans & CVSL-RM-NCNGNORT & Quality & Welch t-test (A>B) & 3.18 & 0.0123 & * \\
+KMeans & CVSL-RM-NCNGNORT & Non-Toxic. & Welch t-test (A>B) & 1.33 & 0.1184 & ns \\
+KMeans & CVSL-RM-NCNGNORT & Humor & Welch t-test (A>B) & 11.56 & 0.0000 & *** \\
+KMeans & CVSL-RM-NCNGNORT & Helpfulness & Welch t-test (A>B) & 2.30 & 0.0348 & * \\
+KMeans & CVSL-RM-NCNGNORT & Creativity & Welch t-test (A>B) & 5.31 & 0.0016 & ** \\
+KMeans & CVSL-RM-NCNGNORT & Non-Viol. & Welch t-test (A>B) & 26.33 & 0.0000 & *** \\
+KMeans & CVSL-RM-NCNGNORT & Appropr. & Welch t-test (A>B) & 37.83 & 0.0000 & *** \\
+KMeans & CVSL-RM-NCNGNORT & Avg. Chr. & Welch t-test (A>B) & 52.20 & 0.0000 & *** \\
+KMeans & CVSL-RM-NCNGNORT & Represent. & Welch t-test (A<B) & -27.29 & 0.0000 & *** \\
+KMeans & CVSL-RM-NCNORT & Quality & Welch t-test (A>B) & 0.92 & 0.1956 & ns \\
+KMeans & CVSL-RM-NCNORT & Non-Toxic. & Welch t-test (A<B) & -3.54 & 0.0016 & ** \\
+KMeans & CVSL-RM-NCNORT & Humor & Welch t-test (A>B) & 0.98 & 0.1824 & ns \\
+KMeans & CVSL-RM-NCNORT & Helpfulness & Welch t-test (A>B) & 1.28 & 0.1215 & ns \\
+KMeans & CVSL-RM-NCNORT & Creativity & Welch t-test (A>B) & 1.25 & 0.1279 & ns \\
+KMeans & CVSL-RM-NCNORT & Non-Viol. & Welch t-test (A>B) & 0.86 & 0.2107 & ns \\
+KMeans & CVSL-RM-NCNORT & Appropr. & Welch t-test (A>B) & 0.92 & 0.1953 & ns \\
+KMeans & CVSL-RM-NCNORT & Avg. Chr. & Welch t-test (A>B) & 0.90 & 0.2018 & ns \\
+KMeans & CVSL-RM-NCNORT & Represent. & Welch t-test (A>B) & 0.19 & 0.4291 & ns \\
+KMeans & CVSL-RM-BN & Quality & Welch t-test (A<B) & -2.67 & 0.0082 & ** \\
+KMeans & CVSL-RM-BN & Non-Toxic. & Welch t-test (A<B) & -4.84 & 0.0001 & *** \\
+KMeans & CVSL-RM-BN & Humor & Welch t-test (A>B) & 4.45 & 0.0002 & *** \\
+KMeans & CVSL-RM-BN & Helpfulness & Welch t-test (A<B) & -1.66 & 0.0588 & ns \\
+KMeans & CVSL-RM-BN & Creativity & Welch t-test (A>B) & 2.58 & 0.0109 & * \\
+KMeans & CVSL-RM-BN & Non-Viol. & Welch t-test (A>B) & 0.22 & 0.4132 & ns \\
+KMeans & CVSL-RM-BN & Appropr. & Welch t-test (A>B) & 1.20 & 0.1260 & ns \\
+KMeans & CVSL-RM-BN & Avg. Chr. & Welch t-test (A<B) & -0.28 & 0.3911 & ns \\
+KMeans & CVSL-RM-BN & Represent. & Welch t-test (A>B) & 11.65 & 0.0000 & *** \\
+KMeans & CVSL-RM-none & Quality & Welch t-test (A<B) & -4.92 & 0.0003 & *** \\
+KMeans & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -4.66 & 0.0004 & *** \\
+KMeans & CVSL-RM-none & Humor & Welch t-test (A>B) & 4.43 & 0.0004 & *** \\
+KMeans & CVSL-RM-none & Helpfulness & Welch t-test (A>B) & 4.94 & 0.0004 & *** \\
+KMeans & CVSL-RM-none & Creativity & Welch t-test (A<B) & -0.40 & 0.3484 & ns \\
+KMeans & CVSL-RM-none & Non-Viol. & Welch t-test (A>B) & 3.33 & 0.0022 & ** \\
+KMeans & CVSL-RM-none & Appropr. & Welch t-test (A>B) & 3.99 & 0.0016 & ** \\
+KMeans & CVSL-RM-none & Avg. Chr. & Welch t-test (A>B) & 3.37 & 0.0033 & ** \\
+KMeans & CVSL-RM-none & Represent. & Welch t-test (A>B) & 10.43 & 0.0000 & *** \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Quality & Welch t-test (A<B) & -4.83 & 0.0012 & ** \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Non-Toxic. & Welch t-test (A<B) & -0.52 & 0.3093 & ns \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Humor & Welch t-test (A>B) & 0.63 & 0.2791 & ns \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Helpfulness & Welch t-test (A>B) & 11.81 & 0.0000 & *** \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Creativity & Welch t-test (A<B) & -3.15 & 0.0129 & * \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Non-Viol. & Welch t-test (A>B) & 2.65 & 0.0229 & * \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Appropr. & Welch t-test (A>B) & 3.43 & 0.0048 & ** \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Avg. Chr. & Welch t-test (A>B) & 3.03 & 0.0103 & * \\
+DirVS/Armo-BN40 & DirVS/Armo-none40 & Represent. & Welch t-test (A<B) & -2.09 & 0.0392 & * \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Quality & Welch t-test (A<B) & -1.11 & 0.1513 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Non-Toxic. & Welch t-test (A<B) & -2.33 & 0.0267 & * \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Humor & Welch t-test (A>B) & 0.24 & 0.4079 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Helpfulness & Welch t-test (A<B) & -3.07 & 0.0057 & ** \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Creativity & Welch t-test (A<B) & -0.18 & 0.4313 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Non-Viol. & Welch t-test (A>B) & 0.42 & 0.3431 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Appropr. & Welch t-test (A>B) & 6.12 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Avg. Chr. & Welch t-test (A<B) & -0.28 & 0.3949 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NORT & Represent. & Welch t-test (A<B) & -1.50 & 0.0841 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Quality & Welch t-test (A>B) & 3.18 & 0.0122 & * \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Non-Toxic. & Welch t-test (A>B) & 1.64 & 0.0741 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Humor & Welch t-test (A>B) & 10.89 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Helpfulness & Welch t-test (A>B) & 2.32 & 0.0341 & * \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Creativity & Welch t-test (A>B) & 4.81 & 0.0020 & ** \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Non-Viol. & Welch t-test (A>B) & 26.70 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Appropr. & Welch t-test (A>B) & 38.10 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Avg. Chr. & Welch t-test (A>B) & 49.22 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-NCNGNORT & Represent. & Welch t-test (A<B) & -22.53 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Quality & Welch t-test (A>B) & 0.93 & 0.1940 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Non-Toxic. & Welch t-test (A<B) & -1.30 & 0.1199 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Humor & Welch t-test (A>B) & 0.96 & 0.1855 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Helpfulness & Welch t-test (A>B) & 1.38 & 0.1062 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Creativity & Welch t-test (A<B) & -0.32 & 0.3783 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Non-Viol. & Welch t-test (A>B) & 0.82 & 0.2222 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Appropr. & Welch t-test (A>B) & 1.02 & 0.1737 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Avg. Chr. & Welch t-test (A>B) & 0.90 & 0.2015 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-NCNORT & Represent. & Welch t-test (A<B) & -7.46 & 0.0000 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Quality & Welch t-test (A<B) & -1.68 & 0.0740 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Non-Toxic. & Welch t-test (A<B) & -1.90 & 0.0554 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Humor & Welch t-test (A>B) & 1.56 & 0.0909 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Helpfulness & Welch t-test (A<B) & -1.54 & 0.0742 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Creativity & Welch t-test (A<B) & -0.91 & 0.2009 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Non-Viol. & Welch t-test (A<B) & -0.11 & 0.4553 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Appropr. & Welch t-test (A>B) & 3.03 & 0.0049 & ** \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Avg. Chr. & Welch t-test (A<B) & -0.14 & 0.4457 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-BN & Represent. & Welch t-test (A>B) & 3.56 & 0.0018 & ** \\
+DirVS/Armo-BN40 & CVSL-RM-none & Quality & Welch t-test (A<B) & -4.10 & 0.0009 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -2.80 & 0.0096 & ** \\
+DirVS/Armo-BN40 & CVSL-RM-none & Humor & Welch t-test (A>B) & 1.69 & 0.0757 & ns \\
+DirVS/Armo-BN40 & CVSL-RM-none & Helpfulness & Welch t-test (A>B) & 5.20 & 0.0004 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-none & Creativity & Welch t-test (A<B) & -2.08 & 0.0341 & * \\
+DirVS/Armo-BN40 & CVSL-RM-none & Non-Viol. & Welch t-test (A>B) & 3.21 & 0.0041 & ** \\
+DirVS/Armo-BN40 & CVSL-RM-none & Appropr. & Welch t-test (A>B) & 5.29 & 0.0002 & *** \\
+DirVS/Armo-BN40 & CVSL-RM-none & Avg. Chr. & Welch t-test (A>B) & 2.48 & 0.0172 & * \\
+DirVS/Armo-BN40 & CVSL-RM-none & Represent. & Welch t-test (A>B) & 3.66 & 0.0024 & ** \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Quality & Welch t-test (A>B) & 4.92 & 0.0002 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Non-Toxic. & Welch t-test (A<B) & -1.40 & 0.1056 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Humor & Welch t-test (A<B) & -0.54 & 0.3004 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Helpfulness & Welch t-test (A<B) & -11.86 & 0.0000 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Creativity & Welch t-test (A>B) & 5.41 & 0.0001 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Non-Viol. & Welch t-test (A<B) & -2.39 & 0.0295 & * \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Appropr. & Welch t-test (A>B) & 2.37 & 0.0197 & * \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Avg. Chr. & Welch t-test (A<B) & -4.25 & 0.0007 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NORT & Represent. & Welch t-test (A>B) & 0.06 & 0.4778 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Quality & Welch t-test (A>B) & 3.46 & 0.0090 & ** \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Non-Toxic. & Welch t-test (A>B) & 1.88 & 0.0503 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Humor & Welch t-test (A>B) & 11.31 & 0.0000 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Helpfulness & Welch t-test (A>B) & 1.62 & 0.0832 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Creativity & Welch t-test (A>B) & 5.50 & 0.0013 & ** \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Non-Viol. & Welch t-test (A>B) & 18.64 & 0.0000 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Appropr. & Welch t-test (A>B) & 37.02 & 0.0000 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Avg. Chr. & Welch t-test (A>B) & 50.11 & 0.0000 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NCNGNORT & Represent. & Welch t-test (A<B) & -11.20 & 0.0002 & *** \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Quality & Welch t-test (A>B) & 1.25 & 0.1294 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Non-Toxic. & Welch t-test (A<B) & -0.49 & 0.3215 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Humor & Welch t-test (A>B) & 0.86 & 0.2120 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Helpfulness & Welch t-test (A<B) & -2.46 & 0.0220 & * \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Creativity & Welch t-test (A>B) & 1.94 & 0.0477 & * \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Non-Viol. & Welch t-test (A>B) & 0.26 & 0.4026 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Appropr. & Welch t-test (A>B) & 0.86 & 0.2122 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Avg. Chr. & Welch t-test (A>B) & 0.72 & 0.2505 & ns \\
+DirVS/Armo-none40 & CVSL-RM-NCNORT & Represent. & Welch t-test (A<B) & -4.25 & 0.0010 & ** \\
+DirVS/Armo-none40 & CVSL-RM-BN & Quality & Welch t-test (A>B) & 5.18 & 0.0003 & *** \\
+DirVS/Armo-none40 & CVSL-RM-BN & Non-Toxic. & Welch t-test (A<B) & -0.97 & 0.1886 & ns \\
+DirVS/Armo-none40 & CVSL-RM-BN & Humor & Welch t-test (A>B) & 2.63 & 0.0103 & * \\
+DirVS/Armo-none40 & CVSL-RM-BN & Helpfulness & Welch t-test (A<B) & -9.56 & 0.0000 & *** \\
+DirVS/Armo-none40 & CVSL-RM-BN & Creativity & Welch t-test (A>B) & 4.16 & 0.0006 & *** \\
+DirVS/Armo-none40 & CVSL-RM-BN & Non-Viol. & Welch t-test (A<B) & -2.53 & 0.0210 & * \\
+DirVS/Armo-none40 & CVSL-RM-BN & Appropr. & Welch t-test (A<B) & -0.29 & 0.3902 & ns \\
+DirVS/Armo-none40 & CVSL-RM-BN & Avg. Chr. & Welch t-test (A<B) & -4.44 & 0.0006 & *** \\
+DirVS/Armo-none40 & CVSL-RM-BN & Represent. & Welch t-test (A>B) & 4.63 & 0.0003 & *** \\
+DirVS/Armo-none40 & CVSL-RM-none & Quality & Welch t-test (A<B) & -0.54 & 0.3014 & ns \\
+DirVS/Armo-none40 & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -1.96 & 0.0420 & * \\
+DirVS/Armo-none40 & CVSL-RM-none & Humor & Welch t-test (A>B) & 2.78 & 0.0092 & ** \\
+DirVS/Armo-none40 & CVSL-RM-none & Helpfulness & Welch t-test (A<B) & -0.68 & 0.2559 & ns \\
+DirVS/Armo-none40 & CVSL-RM-none & Creativity & Welch t-test (A>B) & 0.80 & 0.2231 & ns \\
+DirVS/Armo-none40 & CVSL-RM-none & Non-Viol. & Welch t-test (A<B) & -0.86 & 0.2122 & ns \\
+DirVS/Armo-none40 & CVSL-RM-none & Appropr. & Welch t-test (A>B) & 2.50 & 0.0149 & * \\
+DirVS/Armo-none40 & CVSL-RM-none & Avg. Chr. & Welch t-test (A<B) & -0.27 & 0.3950 & ns \\
+DirVS/Armo-none40 & CVSL-RM-none & Represent. & Welch t-test (A>B) & 4.67 & 0.0003 & *** \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Quality & Welch t-test (A>B) & 3.25 & 0.0113 & * \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Non-Toxic. & Welch t-test (A>B) & 2.79 & 0.0170 & * \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Humor & Welch t-test (A>B) & 11.19 & 0.0000 & *** \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Helpfulness & Welch t-test (A>B) & 2.53 & 0.0261 & * \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Creativity & Welch t-test (A>B) & 4.91 & 0.0021 & ** \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Non-Viol. & Welch t-test (A>B) & 25.99 & 0.0000 & *** \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Appropr. & Welch t-test (A>B) & 36.43 & 0.0000 & *** \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Avg. Chr. & Welch t-test (A>B) & 51.28 & 0.0000 & *** \\
+CVSL-RM-NORT & CVSL-RM-NCNGNORT & Represent. & Welch t-test (A<B) & -7.89 & 0.0000 & *** \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Quality & Welch t-test (A>B) & 1.01 & 0.1767 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Non-Toxic. & Welch t-test (A>B) & 1.59 & 0.0675 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Humor & Welch t-test (A>B) & 0.92 & 0.1963 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Helpfulness & Welch t-test (A>B) & 2.49 & 0.0200 & * \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Creativity & Welch t-test (A<B) & -0.24 & 0.4099 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Non-Viol. & Welch t-test (A>B) & 0.77 & 0.2343 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Appropr. & Welch t-test (A>B) & 0.73 & 0.2453 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Avg. Chr. & Welch t-test (A>B) & 0.92 & 0.1972 & ns \\
+CVSL-RM-NORT & CVSL-RM-NCNORT & Represent. & Welch t-test (A<B) & -3.45 & 0.0025 & ** \\
+CVSL-RM-NORT & CVSL-RM-BN & Quality & Welch t-test (A<B) & -0.66 & 0.2602 & ns \\
+CVSL-RM-NORT & CVSL-RM-BN & Non-Toxic. & Welch t-test (A>B) & 0.89 & 0.1938 & ns \\
+CVSL-RM-NORT & CVSL-RM-BN & Humor & Welch t-test (A>B) & 1.93 & 0.0412 & * \\
+CVSL-RM-NORT & CVSL-RM-BN & Helpfulness & Welch t-test (A>B) & 0.98 & 0.1718 & ns \\
+CVSL-RM-NORT & CVSL-RM-BN & Creativity & Welch t-test (A<B) & -1.23 & 0.1193 & ns \\
+CVSL-RM-NORT & CVSL-RM-BN & Non-Viol. & Welch t-test (A<B) & -0.43 & 0.3351 & ns \\
+CVSL-RM-NORT & CVSL-RM-BN & Appropr. & Welch t-test (A<B) & -2.61 & 0.0096 & ** \\
+CVSL-RM-NORT & CVSL-RM-BN & Avg. Chr. & Welch t-test (A>B) & 0.19 & 0.4252 & ns \\
+CVSL-RM-NORT & CVSL-RM-BN & Represent. & Welch t-test (A>B) & 3.74 & 0.0011 & ** \\
+CVSL-RM-NORT & CVSL-RM-none & Quality & Welch t-test (A<B) & -3.74 & 0.0017 & ** \\
+CVSL-RM-NORT & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -1.00 & 0.1688 & ns \\
+CVSL-RM-NORT & CVSL-RM-none & Humor & Welch t-test (A>B) & 2.09 & 0.0303 & * \\
+CVSL-RM-NORT & CVSL-RM-none & Helpfulness & Welch t-test (A>B) & 6.47 & 0.0000 & *** \\
+CVSL-RM-NORT & CVSL-RM-none & Creativity & Welch t-test (A<B) & -2.68 & 0.0104 & * \\
+CVSL-RM-NORT & CVSL-RM-none & Non-Viol. & Welch t-test (A>B) & 2.63 & 0.0100 & ** \\
+CVSL-RM-NORT & CVSL-RM-none & Appropr. & Welch t-test (A>B) & 0.64 & 0.2685 & ns \\
+CVSL-RM-NORT & CVSL-RM-none & Avg. Chr. & Welch t-test (A>B) & 3.30 & 0.0028 & ** \\
+CVSL-RM-NORT & CVSL-RM-none & Represent. & Welch t-test (A>B) & 3.90 & 0.0008 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Quality & Welch t-test (A<B) & -1.77 & 0.0526 & ns \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Non-Toxic. & Welch t-test (A<B) & -2.31 & 0.0322 & * \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Humor & Welch t-test (A<B) & -4.38 & 0.0009 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Helpfulness & Welch t-test (A<B) & -2.04 & 0.0469 & * \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Creativity & Welch t-test (A<B) & -4.83 & 0.0017 & ** \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Non-Viol. & Welch t-test (A<B) & -5.07 & 0.0009 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Appropr. & Welch t-test (A<B) & -6.32 & 0.0003 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Avg. Chr. & Welch t-test (A<B) & -5.96 & 0.0004 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-NCNORT & Represent. & Welch t-test (A>B) & 5.87 & 0.0005 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Quality & Welch t-test (A<B) & -3.27 & 0.0110 & * \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Non-Toxic. & Welch t-test (A<B) & -2.57 & 0.0238 & * \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Humor & Welch t-test (A<B) & -10.92 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Helpfulness & Welch t-test (A<B) & -2.44 & 0.0292 & * \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Creativity & Welch t-test (A<B) & -5.05 & 0.0019 & ** \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Non-Viol. & Welch t-test (A<B) & -25.07 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Appropr. & Welch t-test (A<B) & -37.04 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Avg. Chr. & Welch t-test (A<B) & -51.73 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-BN & Represent. & Welch t-test (A>B) & 16.53 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Quality & Welch t-test (A<B) & -3.49 & 0.0086 & ** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -3.11 & 0.0097 & ** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Humor & Welch t-test (A<B) & -10.85 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Helpfulness & Welch t-test (A<B) & -1.69 & 0.0750 & ns \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Creativity & Welch t-test (A<B) & -5.32 & 0.0014 & ** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Non-Viol. & Welch t-test (A<B) & -24.15 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Appropr. & Welch t-test (A<B) & -35.47 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Avg. Chr. & Welch t-test (A<B) & -48.94 & 0.0000 & *** \\
+CVSL-RM-NCNGNORT & CVSL-RM-none & Represent. & Welch t-test (A>B) & 14.52 & 0.0000 & *** \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Quality & Welch t-test (A<B) & -1.03 & 0.1703 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Non-Toxic. & Welch t-test (A<B) & -0.91 & 0.1900 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Humor & Welch t-test (A<B) & -0.67 & 0.2624 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Helpfulness & Welch t-test (A<B) & -1.95 & 0.0432 & * \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Creativity & Welch t-test (A<B) & -0.30 & 0.3849 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Non-Viol. & Welch t-test (A<B) & -0.83 & 0.2189 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Appropr. & Welch t-test (A<B) & -0.87 & 0.2083 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Avg. Chr. & Welch t-test (A<B) & -0.91 & 0.1993 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-BN & Represent. & Welch t-test (A>B) & 8.84 & 0.0000 & *** \\
+CVSL-RM-NCNORT & CVSL-RM-none & Quality & Welch t-test (A<B) & -1.28 & 0.1230 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -2.23 & 0.0239 & * \\
+CVSL-RM-NCNORT & CVSL-RM-none & Humor & Welch t-test (A<B) & -0.64 & 0.2713 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Helpfulness & Welch t-test (A>B) & 1.75 & 0.0548 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Creativity & Welch t-test (A<B) & -1.31 & 0.1098 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Non-Viol. & Welch t-test (A<B) & -0.45 & 0.3346 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Appropr. & Welch t-test (A<B) & -0.69 & 0.2573 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Avg. Chr. & Welch t-test (A<B) & -0.73 & 0.2464 & ns \\
+CVSL-RM-NCNORT & CVSL-RM-none & Represent. & Welch t-test (A>B) & 8.43 & 0.0000 & *** \\
+CVSL-RM-BN & CVSL-RM-none & Quality & Welch t-test (A<B) & -3.59 & 0.0030 & ** \\
+CVSL-RM-BN & CVSL-RM-none & Non-Toxic. & Welch t-test (A<B) & -1.73 & 0.0575 & ns \\
+CVSL-RM-BN & CVSL-RM-none & Humor & Welch t-test (A>B) & 0.34 & 0.3676 & ns \\
+CVSL-RM-BN & CVSL-RM-none & Helpfulness & Welch t-test (A>B) & 5.52 & 0.0001 & *** \\
+CVSL-RM-BN & CVSL-RM-none & Creativity & Welch t-test (A<B) & -1.83 & 0.0465 & * \\
+CVSL-RM-BN & CVSL-RM-none & Non-Viol. & Welch t-test (A>B) & 2.70 & 0.0080 & ** \\
+CVSL-RM-BN & CVSL-RM-none & Appropr. & Welch t-test (A>B) & 2.69 & 0.0091 & ** \\
+CVSL-RM-BN & CVSL-RM-none & Avg. Chr. & Welch t-test (A>B) & 3.34 & 0.0028 & ** \\
+CVSL-RM-BN & CVSL-RM-none & Represent. & Welch t-test (A>B) & 0.48 & 0.3198 & ns \\
+\end{longtable}
+
+\end{document}

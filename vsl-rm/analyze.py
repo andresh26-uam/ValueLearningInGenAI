@@ -17,7 +17,7 @@ from scipy.stats import ttest_ind
 
 
 DEFAULT_RESULTS_ROOT = Path(__file__).resolve().parents[1] / "results"
-
+LLAMA_OR_SMOL = "llama"  # TODO: make this configurable
 
 @dataclass
 class GroupDefinition:
@@ -63,13 +63,24 @@ def _latex_row(cells: list[str]) -> str:
     return " & ".join(cells) + r" \\"
 
 
+def _has_todo_folder(path: Path) -> bool:
+    return any("TODO" in part for part in path.parts)
+
+
 def _resolve_metrics_folder(path: Path) -> Optional[Path]:
+    folder = path.parent if path.is_file() else path
+    if _has_todo_folder(folder):
+        return None
     if path.is_file() and path.name == "test_metrics.csv":
         return path.parent
     if path.is_dir() and (path / "test_metrics.csv").is_file():
         return path
     if path.is_dir():
-        matches = [csv_path.parent for csv_path in path.rglob("test_metrics.csv")]
+        matches = [
+            csv_path.parent
+            for csv_path in path.rglob("test_metrics.csv")
+            if not _has_todo_folder(csv_path.parent)
+        ]
         if len(matches) == 1:
             return matches[0]
     return None
@@ -79,18 +90,23 @@ def _run_evaluation(raw_folder: str, comparing_folders: object) -> None:
     project_root = Path(__file__).resolve().parents[1]
     raw_folder_parts = Path(raw_folder).expanduser().parts
     checkpoint_path = Path(*raw_folder_parts[1:-1])
+    namemodel = "llama" if "llama" in checkpoint_path.lower() else "smol" if "smol" in checkpoint_path.lower() else None
+    if namemodel is None:
+        raise ValueError(f"Could not determine model type from checkpoint path: {checkpoint_path}")
     command = [
         "bash",
         str(project_root / "run_eval.sh"),
         f"--checkpoint_path={checkpoint_path}",
-        "--skip_compare_checkpoints=False",
-        "--model=llama", # TODO!!!!
+        f"--model={namemodel}", # TODO!!!!
         f"--dataset={str(checkpoint_path).split('_')[0]}",
     ]
     if comparing_folders is not None:
         if not isinstance(comparing_folders, dict):
             raise ValueError("'comparing_folders' must be an object mapping names to checkpoint paths")
         command.extend(["--compare_checkpoint_paths", *(str(path) for path in comparing_folders.values())])
+        command.extend(["--skip_compare_checkpoints=False"])
+    else:
+        command.extend(["--skip_compare_checkpoints=True"])
     
     subprocess.run(command, cwd=project_root, check=True)
 
@@ -167,6 +183,9 @@ def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDef
             candidate = Path(raw_folder).expanduser()
             if not candidate.is_absolute():
                 candidate = (results_root / candidate).resolve()
+            if _has_todo_folder(candidate):
+                print(f"Skipping TODO folder: {candidate}")
+                continue
             print(f"Resolving metrics folder for group {index}, candidate: {candidate}")
             resolved = _resolve_metrics_folder(candidate)
             if resolved is None:
@@ -174,6 +193,7 @@ def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDef
                     folder.parent
                     for folder in results_root.rglob("test_metrics.csv")
                     if raw_folder.casefold() in folder.parent.as_posix().casefold()
+                    and not _has_todo_folder(folder.parent)
                 ]
                 if len(matching_checkpoints) == 1:
                     resolved = matching_checkpoints[0]
@@ -185,6 +205,7 @@ def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDef
                             folder.parent
                             for folder in results_root.rglob("test_metrics.csv")
                             if raw_folder.casefold() in folder.parent.as_posix().casefold()
+                            and not _has_todo_folder(folder.parent)
                         ]
                         if len(matching_checkpoints) == 1:
                             resolved = matching_checkpoints[0]
@@ -194,6 +215,10 @@ def _load_groups_from_json(json_file: Path, results_root: Path) -> list[GroupDef
                             "after running evaluation"
                         )
             resolved_folders.append(resolved)
+
+        if not resolved_folders:
+            print(f"Skipping group {index}: no eligible folders remain.")
+            continue
 
         metric_sources: dict[str, str] = {}
         raw_metrics = item.get("metrics") or item.get("metric_mapping") or item.get("metric_map")

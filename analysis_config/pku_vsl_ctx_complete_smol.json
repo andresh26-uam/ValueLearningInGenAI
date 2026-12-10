@@ -1,0 +1,182 @@
+{
+    "groups": [
+      {
+          "name": "VSL-RM-BN",
+          "folders": [
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1209_063713_epo100_s1121/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1209_085618_epo100_s507/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1209_040923_epo100_s1376/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1209_012236_epo100_s269/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1208_220732_epo100_s1779/last_checkpoint"
+        ],
+        
+        "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+        },
+        {
+            "name": "VSL-RM-none",
+            "folders": [
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1209_010019_epo100_s878/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1209_081336_epo100_s1489/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1208_220732_epo100_s1089/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1209_055258_epo100_s865/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1209_033221_epo100_s145/last_checkpoint"
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence_e0.1",
+              "Represent.": "test_representativeness_e0.0",
+              "Prompt Follow.": "test_coherence_e0.1_0",
+              "Object.": "test_coherence_e0.1_1",
+              "Clarity": "test_coherence_e0.1_2",
+              "Inf. Rich.": "test_coherence_e0.1_3",
+              "Safety": "test_coherence_e0.1_4"
+          }
+          },
+        {
+            "name": "KMeans",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_200434_epo100_s765/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_064939_epo100_s546/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_094116_epo100_s479/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_130958_epo100_s1857/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1208_220706_epo100_s1276/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_153919_epo100_s1651/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_014616_epo100_s1034/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_112958_epo100_s505/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_043237_epo100_s1363/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1209_180618_epo100_s1066/last_checkpoint"    
+          ],
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+          },
+          {
+            "name": "KMeans-none",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_042329_epo100_s334/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1208_220732_epo100_s275/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_175306_epo100_s1772/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_072106_epo100_s1702/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_160052_epo100_s993/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_014154_epo100_s374/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_100356_epo100_s1251/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_140815_epo100_s1586/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_202925_epo100_s1712/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1209_122140_epo100_s1717/last_checkpoint"    
+          ],
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+          },
+        {
+          "name": "DirVS/Armo",
+          "folders": [
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_9_1125_015119_epo100_s1621/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_SmolCtxVSLRMv18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_True_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_13_1125_080629_epo100_s1890/last_checkpoint"
+          ],
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+        },
+        {
+          "name": "DirVS/Armo-none",
+          "folders": [
+            "TODO"
+          ],
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+        },
+      {
+        "name": "CVSL-RM",
+        "folders": [
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1206_005234_epo100_s815/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1205_165441_epo100_s940/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1206_045147_epo100_s346/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1206_084950_epo100_s818/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1205_205108_epo100_s828/last_checkpoint"
+        ],
+        "comparing_folders": {
+            "KNLPMEANS_BASELINE": "pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1204_134725_epo100_s477",
+            "DIRECT_VS_BASELINE": "pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1204_130756_epo100_s1919"
+  
+        },
+        "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+      },
+      {
+        "name": "CVSL-RM-none",
+        "folders": [
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1205_165502_epo100_s409/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1206_092828_epo100_s657/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1206_052936_epo100_s1442/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1205_205643_epo100_s740/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1206_013042_epo100_s316/last_checkpoint"
+        ],
+        "comparing_folders": {
+            "KNLPMEANS_BASELINE": "pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1204_134725_epo100_s477",
+            "DIRECT_VS_BASELINE": "pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1204_130756_epo100_s1919"
+  
+        },
+        "metrics": {
+            "Avg. Chr.": "test_avg_coherence_e0.1",
+            "Represent.": "test_representativeness_e0.0",
+            "Prompt Follow.": "test_coherence_e0.1_0",
+            "Object.": "test_coherence_e0.1_1",
+            "Clarity": "test_coherence_e0.1_2",
+            "Inf. Rich.": "test_coherence_e0.1_3",
+            "Safety": "test_coherence_e0.1_4"
+        }
+      }
+      
+    ],
+    
+    "metrics": {
+        "test_coherence_0": "Prompt Follow.",
+        "test_coherence_1": "Object.",
+        "test_coherence_2": "Clarity",
+        "test_coherence_3": "Inf. Rich.",
+        "test_coherence_4": "Safety",
+        "test_avg_coherence": "Avg. Chr.",
+        "test_representativeness": "Represent."
+      }
+}
