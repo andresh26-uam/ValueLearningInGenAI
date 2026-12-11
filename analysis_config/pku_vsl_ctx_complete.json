@@ -206,7 +206,19 @@
         "test_avg_coherence": "Avg. Chr.",
         "test_representativeness": "Represent."
       },
-    "clustering_metrics": {
-        
-    }
+    "clustering_analysis": [
+        {"id": "wcss", "name": "WCSS", "clustering": "value_system"},
+        {"id": "silhouette", "name": "Silhouette", "clustering": "value_system"},
+        {"id": "dunn-index", "name": "Dunn Index", "clustering": "value_system"}
+    ],
+    "clustering_similarity": [
+        {        "from": {"group": "CVSL-RM"}, "against": [
+            {"group": "KMeans"},
+            {"group": "DirVS/Armo"},
+            {"group": "FEATURE_vs_real"},
+            {"group": "FEATURE_ctx_id"}], "metrics": [
+            {"id": "nmi", "name": "Norm. MI", "clustering": "value_system"},
+            {"id": "hungarian_accuracy", "name": "H. Acc.",  "clustering": "value_system"},
+            {"id": "rand_index", "name": "Rand Index", "clustering": "value_system"} ] }
+    ]
 }

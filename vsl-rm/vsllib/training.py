@@ -1378,7 +1378,7 @@ class CtxMORewardTrainer(MORewardTrainer):
 
    
     
-    def evaluate_contexts(self, eval_dataset, test_dataset, train_dataset, validation_output: Dict = None, test_output: Dict =None, output_dir: str = "", reducer_kwargs: dict = {}, value_names=None, eval_response_lengths=None, test_response_lengths=None, do_llm_summarization: bool = True, llm_provider: str = LLMProvider.GROQ.value) -> None:
+    def evaluate_contexts(self, eval_dataset, test_dataset, train_dataset, validation_output: Dict = None, test_output: Dict =None, output_dir: str = "", reducer_kwargs: dict = {}, value_names=None, eval_response_lengths=None, test_response_lengths=None, do_llm_summarization: bool = True, llm_provider: str = LLMProvider.GROQ.value, plot_results: bool = True, compute_cluster_metrics: bool = True) -> None:
         
         train_set_contexts = np.array(train_dataset.select_columns([self.model.vs_features_name])[self.model.vs_features_name])
         train_set_contexts = self.remove_duplicates(train_set_contexts)
@@ -1395,7 +1395,7 @@ class CtxMORewardTrainer(MORewardTrainer):
         X = train_set_contexts
         X_EVAL_TEST = np.concatenate([train_set_contexts, validation_data, test_data], axis=0)
         assert X_EVAL_TEST.shape == (len(train_set_contexts) + len(validation_data) + len(test_data), train_set_contexts.shape[1])
-        needs_reduction = X.shape[1] > 2
+        needs_reduction = plot_results and X.shape[1] > 2
         
         
         reducer_pca = None
@@ -1406,7 +1406,11 @@ class CtxMORewardTrainer(MORewardTrainer):
         ):
             if output_per_type is not None:
                 ctxdata: CtxData = CtxData.from_dict(output_per_type["ctx"], to_tensor=True)
-                stats = self.model.value_system_layer.calculate_statistics(ctxdata)
+                stats = (
+                    self.model.value_system_layer.calculate_statistics(ctxdata)
+                    if compute_cluster_metrics
+                    else None
+                )
                 
                 #dataset_ctxs = np.array(val_dataset.select_columns([self.model.vs_features_name])[self.model.vs_features_name])
                 original_context = np.array(eval_dataset.select_columns(["context"])["context"] if otype == "validation" else test_dataset.select_columns(["context"])["context"])
@@ -1452,21 +1456,24 @@ class CtxMORewardTrainer(MORewardTrainer):
                 pairwise_predictions = output_per_type.get("pairwise_predictions")
                 pairwise_labels = output_per_type.get("pairwise_labels")
                 pairwise_labels_quantitative = output_per_type.get("target_probs_quantitative")
-                assert pairwise_predictions is not None and pairwise_labels is not None, (
-                    f"{otype}: CtxMORewardTrainer.evaluate() did not expose "
-                    "pairwise_predictions/pairwise_labels in its \"others\" output -- "
-                    "per-cluster accuracy metrics cannot be computed."
-                )
+                if compute_cluster_metrics:
+                    assert pairwise_predictions is not None and pairwise_labels is not None, (
+                        f"{otype}: CtxMORewardTrainer.evaluate() did not expose "
+                        "pairwise_predictions/pairwise_labels in its \"others\" output -- "
+                        "per-cluster accuracy metrics cannot be computed."
+                    )
 
                 # Grounding-to-outcome sign-agreement diagnostics (see
                 # `_pairwise_accuracy_metrics` for the per-cluster equivalents),
                 # computed once over the whole split and shown above every
                 # bar-plot/word-cloud figure below.
-                value_outcome_agreements = {
-                    "GTGR-To-GTVS": compute_value_outcome_agreement(pairwise_labels),
-                    "LRGR-To-GTVS": compute_lrgr_to_gtvs_agreement(pairwise_predictions, pairwise_labels),
-                    "LRGR-To-LRVS": compute_lrgr_to_lrvs_agreement(pairwise_predictions),
-                }
+                value_outcome_agreements = {}
+                if compute_cluster_metrics:
+                    value_outcome_agreements = {
+                        "GTGR-To-GTVS": compute_value_outcome_agreement(pairwise_labels),
+                        "LRGR-To-GTVS": compute_lrgr_to_gtvs_agreement(pairwise_predictions, pairwise_labels),
+                        "LRGR-To-LRVS": compute_lrgr_to_lrvs_agreement(pairwise_predictions),
+                    }
 
                 # Per-sample (interleaved option1/option2) grounding rewards and the
                 # model's predicted overall value-system reward for that same sample,
@@ -1475,19 +1482,26 @@ class CtxMORewardTrainer(MORewardTrainer):
                 # also per-sample here (only `remove_duplicates`d elsewhere in this method
                 # when a per-*pair* quantity is needed) -- both come from the same "ctx"
                 # others dict, so they're aligned row-for-row by construction.
-                groundings_per_sample = _to_numpy(output_per_type.get("groundings"))
-                vs_predicted_per_sample = _to_numpy(ctxdata.vs_predicted)
-                assert groundings_per_sample is not None and vs_predicted_per_sample is not None, (
-                    f"{otype}: groundings/vs_predicted are required to compute the "
-                    "value-system reward for the length-correlation analysis."
-                )
-                value_system_reward_per_sample = np.sum(groundings_per_sample * vs_predicted_per_sample, axis=1)
-                vs_predicted_per_pair = _to_numpy(self.remove_duplicates(ctxdata.vs_predicted))
-                assert vs_predicted_per_pair is not None, (
-                    f"{otype}: vs_predicted is required for the clean chart copies."
-                )
+                groundings_per_sample = None
+                value_system_reward_per_sample = None
+                if compute_cluster_metrics:
+                    groundings_per_sample = _to_numpy(output_per_type.get("groundings"))
+                    vs_predicted_per_sample = _to_numpy(ctxdata.vs_predicted)
+                    assert groundings_per_sample is not None and vs_predicted_per_sample is not None, (
+                        f"{otype}: groundings/vs_predicted are required to compute the "
+                        "value-system reward for the length-correlation analysis."
+                    )
+                    value_system_reward_per_sample = np.sum(
+                        groundings_per_sample * vs_predicted_per_sample, axis=1
+                    )
+                vs_predicted_per_pair = None
+                if plot_results or compute_cluster_metrics or do_llm_summarization:
+                    vs_predicted_per_pair = _to_numpy(self.remove_duplicates(ctxdata.vs_predicted))
+                    assert vs_predicted_per_pair is not None, (
+                        f"{otype}: vs_predicted is required for cluster summaries."
+                    )
                 
-                if response_lengths is not None:
+                if compute_cluster_metrics and response_lengths is not None:
                     assert len(response_lengths) == len(groundings_per_sample), (
                         f"response_lengths ({len(response_lengths)}) and groundings "
                         f"({len(groundings_per_sample)}) must be aligned one-per-sample."
@@ -1495,6 +1509,8 @@ class CtxMORewardTrainer(MORewardTrainer):
 
                 cluster_metrics_by_clustering = {}
                 for label_array, clustering_name in zip(labels, clustering_names_used):
+                    if not compute_cluster_metrics:
+                        continue
                     #print("HERE", label_array[0:5], pairwise_predictions[0:5])
                     assert len(label_array) == len(pairwise_predictions), (
                         f"{clustering_name} labels ({len(label_array)}) and pairwise predictions "
@@ -1519,6 +1535,8 @@ class CtxMORewardTrainer(MORewardTrainer):
                                 "metrics were computed for this cluster."
                             )
                             metrics.update(length_metrics[cluster_label])
+                    if not plot_results:
+                        continue
                     cluster_value_systems = _mean_value_systems_by_cluster(
                         vs_predicted_per_pair, label_array
                     )
@@ -1535,37 +1553,37 @@ class CtxMORewardTrainer(MORewardTrainer):
                         cluster_value_systems=cluster_value_systems,
                     )
 
-                # Same accuracy + length-correlation metrics, but over the whole split
-                # at once (no clustering) -- one extra "overall" bar-plot panel per
-                # split, in addition to (not instead of) the per-cluster ones above.
-                n_pairs = len(pairwise_predictions)
-                overall_metrics = _pairwise_accuracy_metrics(
-                    pairwise_predictions, pairwise_labels, pairwise_labels_quantitative, self.model.config)
-                overall_metrics.pop("coherences", None)
-                overall_metrics["size"] = n_pairs
-                if response_lengths is not None:
-                    overall_metrics.update(_length_correlation_metrics(
-                        groundings_per_sample, value_system_reward_per_sample, response_lengths))
-                cluster_metrics_by_clustering["overall"] = {"all": overall_metrics}
-                overall_bars_path = os.path.join(
-                    output_dir, f"{otype}_overall_cluster_metrics_bars.png"
-                )
-                plot_cluster_metrics_bars(
-                    cluster_metrics_by_clustering["overall"],
-                    value_names if value_names is not None else [],
-                    overall_bars_path,
-                    "overall",
-                    value_outcome_agreements=value_outcome_agreements,
-                    clean_output_path=_clean_chart_path(overall_bars_path),
-                    cluster_value_systems={
-                        "all": np.mean(vs_predicted_per_pair, axis=0)
-                    },
-                )
+                if compute_cluster_metrics:
+                    # Same accuracy + length-correlation metrics over the whole split.
+                    n_pairs = len(pairwise_predictions)
+                    overall_metrics = _pairwise_accuracy_metrics(
+                        pairwise_predictions, pairwise_labels, pairwise_labels_quantitative, self.model.config)
+                    overall_metrics.pop("coherences", None)
+                    overall_metrics["size"] = n_pairs
+                    if response_lengths is not None:
+                        overall_metrics.update(_length_correlation_metrics(
+                            groundings_per_sample, value_system_reward_per_sample, response_lengths))
+                    cluster_metrics_by_clustering["overall"] = {"all": overall_metrics}
+                    if plot_results:
+                        overall_bars_path = os.path.join(
+                            output_dir, f"{otype}_overall_cluster_metrics_bars.png"
+                        )
+                        plot_cluster_metrics_bars(
+                            cluster_metrics_by_clustering["overall"],
+                            value_names if value_names is not None else [],
+                            overall_bars_path,
+                            "overall",
+                            value_outcome_agreements=value_outcome_agreements,
+                            clean_output_path=_clean_chart_path(overall_bars_path),
+                            cluster_value_systems={
+                                "all": np.mean(vs_predicted_per_pair, axis=0)
+                            },
+                        )
 
-                save_cluster_metrics(
-                    cluster_metrics_by_clustering,
-                    os.path.join(output_dir, f"{otype}_cluster_metrics"),
-                )
+                    save_cluster_metrics(
+                        cluster_metrics_by_clustering,
+                        os.path.join(output_dir, f"{otype}_cluster_metrics"),
+                    )
 
                 llm_categories_available = False
                 if do_llm_summarization and isinstance(original_context[0], str):
@@ -1589,66 +1607,69 @@ class CtxMORewardTrainer(MORewardTrainer):
                 kmeans_word_cloud_path = os.path.join(
                     output_dir, f"{otype}_kmeans_word_clouds.png"
                 )
-                plot_cluster_word_clouds(
-                    texts=original_context,
-                    labels=labels_1,
-                    output_path=kmeans_word_cloud_path,
-                    clustering_name="kmeans",
-                    vs_predicted=vs_predicted_per_pair,
-                    label_names=category_maps[0],
-                    descriptions=description_text_maps.get("kmeans"),
-                    cluster_metrics=cluster_metrics_by_clustering.get("kmeans"),
-                    value_names=value_names,
-                    value_outcome_agreements=value_outcome_agreements,
-                    use_llm_categories=llm_categories_available,
-                    clean_output_path=_clean_chart_path(kmeans_word_cloud_path),
-                )
+                if plot_results or do_llm_summarization:
+                    plot_cluster_word_clouds(
+                        texts=original_context,
+                        labels=labels_1,
+                        output_path=kmeans_word_cloud_path,
+                        clustering_name="kmeans",
+                        vs_predicted=vs_predicted_per_pair,
+                        label_names=category_maps[0],
+                        descriptions=description_text_maps.get("kmeans"),
+                        cluster_metrics=cluster_metrics_by_clustering.get("kmeans"),
+                        value_names=value_names,
+                        value_outcome_agreements=value_outcome_agreements,
+                        use_llm_categories=llm_categories_available,
+                        clean_output_path=_clean_chart_path(kmeans_word_cloud_path),
+                    )
                 value_system_word_cloud_path = os.path.join(
                     output_dir, f"{otype}_value_system_word_clouds.png"
                 )
-                plot_cluster_word_clouds(
-                    texts=original_context,
-                    labels=labels_2,
-                    output_path=value_system_word_cloud_path,
-                    clustering_name="value_system",
-                    vs_predicted=vs_predicted_per_pair,
-                    label_names=category_maps[1],
-                    descriptions=description_text_maps.get("value_system"),
-                    cluster_metrics=cluster_metrics_by_clustering.get("value_system"),
-                    value_names=value_names,
-                    value_outcome_agreements=value_outcome_agreements,
-                    use_llm_categories=llm_categories_available,
-                    clean_output_path=_clean_chart_path(value_system_word_cloud_path),
-                )
+                if plot_results or do_llm_summarization:
+                    plot_cluster_word_clouds(
+                        texts=original_context,
+                        labels=labels_2,
+                        output_path=value_system_word_cloud_path,
+                        clustering_name="value_system",
+                        vs_predicted=vs_predicted_per_pair,
+                        label_names=category_maps[1],
+                        descriptions=description_text_maps.get("value_system"),
+                        cluster_metrics=cluster_metrics_by_clustering.get("value_system"),
+                        value_names=value_names,
+                        value_outcome_agreements=value_outcome_agreements,
+                        use_llm_categories=llm_categories_available,
+                        clean_output_path=_clean_chart_path(value_system_word_cloud_path),
+                    )
                 if len(labels) == 3:
                     context_word_cloud_path = os.path.join(
                         output_dir, f"{otype}_context_word_clouds.png"
                     )
-                    plot_cluster_word_clouds(
-                        texts=original_context,
-                        labels=labels_3,
-                        output_path=context_word_cloud_path,
-                        clustering_name="context",
-                        vs_predicted=vs_predicted_per_pair,
-                        label_names=category_maps[2],
-                        descriptions=description_text_maps.get("context"),
-                        cluster_metrics=cluster_metrics_by_clustering.get("context"),
-                        value_names=value_names,
-                        value_outcome_agreements=value_outcome_agreements,
-                        use_llm_categories=llm_categories_available,
-                        clean_output_path=_clean_chart_path(context_word_cloud_path),
-                    )
+                    if plot_results or do_llm_summarization:
+                        plot_cluster_word_clouds(
+                            texts=original_context,
+                            labels=labels_3,
+                            output_path=context_word_cloud_path,
+                            clustering_name="context",
+                            vs_predicted=vs_predicted_per_pair,
+                            label_names=category_maps[2],
+                            descriptions=description_text_maps.get("context"),
+                            cluster_metrics=cluster_metrics_by_clustering.get("context"),
+                            value_names=value_names,
+                            value_outcome_agreements=value_outcome_agreements,
+                            use_llm_categories=llm_categories_available,
+                            clean_output_path=_clean_chart_path(context_word_cloud_path),
+                        )
                 if needs_reduction and reducer_pca is None:
                     reducer_pca: PCA = PCA(n_components=2, svd_solver= "full", whiten= True,)
                     reducer_pca.fit(X)
                     reduction_tsne, reducer_tsne, best_perp, best_metric = auto_tsne(X_EVAL_TEST, **reducer_kwargs)
                 
-                plot_alternative_clusterings(reducer_pca.transform(features) if needs_reduction else features, labels, 
-                                             dim_reduction="pca", 
-                                             #reduction_kwargs={"svd_solver": "full", "whiten": True},
-                                             label_set_names=labels_set_names,
-                                             label_display_sets=category_maps,
-                                             output_path=os.path.join(output_dir, f"{otype}_PCA_context_clustering.pdf"))
+                if plot_results:
+                    plot_alternative_clusterings(reducer_pca.transform(features) if needs_reduction else features, labels,
+                                                 dim_reduction="pca",
+                                                 label_set_names=labels_set_names,
+                                                 label_display_sets=category_maps,
+                                                 output_path=os.path.join(output_dir, f"{otype}_PCA_context_clustering.pdf"))
 
                 if needs_reduction:
                     eval_reduction = reduction_tsne[len(train_set_contexts):len(train_set_contexts)+len(validation_data)]
@@ -1662,20 +1683,21 @@ class CtxMORewardTrainer(MORewardTrainer):
                 else:
                     tsne_features = features
                     
-                plot_alternative_clusterings(tsne_features if needs_reduction else features, 
-                                             labels,
-                                             dim_reduction=f"tsne_p{best_perp}",
-                                             label_set_names=labels_set_names,
-                                             label_display_sets=category_maps,
-                                             output_path=os.path.join(output_dir, f"{otype}_TSNE_context_clustering.pdf"))
+                if plot_results:
+                    plot_alternative_clusterings(tsne_features if needs_reduction else features,
+                                                 labels,
+                                                 dim_reduction=f"tsne_p{best_perp}",
+                                                 label_set_names=labels_set_names,
+                                                 label_display_sets=category_maps,
+                                                 output_path=os.path.join(output_dir, f"{otype}_TSNE_context_clustering.pdf"))
 
                 # If using VAE_KMEANS, now plot the latent space, the centroids, and the vs assignments. 
-                if ContextImplementations(self.model.config.context_implementation) in [ContextImplementations.VAE_AND_KMEANS]:
+                if plot_results and ContextImplementations(self.model.config.context_implementation) in [ContextImplementations.VAE_AND_KMEANS]:
                     vae_or_ae = self.model.value_system_layer.context_logits
                     vae_or_ae: CustomVAE
                     vae_or_ae.plot_embedding_space(sample_data=features, sample_labels=self.remove_duplicates(ctxdata.ctx_assignments), sample_label_names=category_maps[2], original_space_centroids=th.as_tensor(kmeans_clusters, dtype=features.dtype, device=features.device), save_path=os.path.join(output_dir, f"{otype}_VAE_latent_space"), low_res=False)
-                output[otype] = stats.to_dict()
-                if ContextImplementations(self.model.config.context_implementation) not in [ContextImplementations.DIRECT_VS]:
+                output[otype] = stats.to_dict() if stats is not None else {}
+                if plot_results and ContextImplementations(self.model.config.context_implementation) not in [ContextImplementations.DIRECT_VS]:
                     self.model.plot_matrices(t=0, filename=os.path.join(output_dir, f"{otype}_context_matrices"), low_res=False, ctx_data=ctxdata)
         return output
 

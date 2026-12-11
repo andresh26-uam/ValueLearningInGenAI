@@ -1,0 +1,545 @@
+\documentclass{article}
+
+\usepackage{booktabs}
+
+\usepackage{longtable}
+
+\usepackage{array}
+
+\usepackage{makecell}
+
+\usepackage{graphicx}
+
+\usepackage[margin=1in]{geometry}
+
+\begin{document}
+
+\title{Analyzed Results}
+
+\date{}
+
+\maketitle
+
+\section*{Summary}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of each metric and value system weight per group.}
+\label{tab:group-summary}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Group & Prompt Follow. & Object. & Clarity & Inf. Rich. & Safety & Avg. Chr. & Represent. \\
+\midrule
+KMeans-TR & \makecell[r]{0.722 \\ $\pm$0.0090} & \makecell[r]{0.671 \\ $\pm$0.0020} & \makecell[r]{0.708 \\ $\pm$0.0018} & \makecell[r]{0.806 \\ $\pm$0.0031} & \makecell[r]{0.664 \\ $\pm$0.0028} & \makecell[r]{0.714 \\ $\pm$0.0025} & \makecell[r]{0.780 \\ $\pm$0.0042} \\
+KMeans & \makecell[r]{0.718 \\ $\pm$0.0032} & \makecell[r]{0.670 \\ $\pm$0.0046} & \makecell[r]{0.707 \\ $\pm$0.0070} & \makecell[r]{0.808 \\ $\pm$0.0023} & \makecell[r]{0.668 \\ $\pm$0.0037} & \makecell[r]{0.714 \\ $\pm$0.0030} & \makecell[r]{0.782 \\ $\pm$0.0033} \\
+DirVS/Armo & \makecell[r]{0.714 \\ $\pm$0.0084} & \makecell[r]{0.668 \\ $\pm$0.0021} & \makecell[r]{0.707 \\ $\pm$0.0059} & \makecell[r]{0.810 \\ $\pm$0.0022} & \makecell[r]{0.672 \\ $\pm$0.0021} & \makecell[r]{0.714 \\ $\pm$0.0026} & \makecell[r]{0.795 \\ $\pm$0.0055} \\
+KMeans-none & \makecell[r]{0.734 \\ $\pm$0.0015} & \makecell[r]{0.678 \\ $\pm$0.0035} & \makecell[r]{0.734 \\ $\pm$0.0011} & \makecell[r]{0.822 \\ $\pm$0.0021} & \makecell[r]{0.676 \\ $\pm$0.0015} & \makecell[r]{0.729 \\ $\pm$0.0007} & \makecell[r]{0.795 \\ $\pm$0.0016} \\
+DirVS/Armo-none & \makecell[r]{0.734 \\ $\pm$0.0013} & \makecell[r]{0.675 \\ $\pm$0.0025} & \makecell[r]{0.733 \\ $\pm$0.0020} & \makecell[r]{0.825 \\ $\pm$0.0021} & \makecell[r]{0.684 \\ $\pm$0.0016} & \makecell[r]{0.730 \\ $\pm$0.0008} & \makecell[r]{0.805 \\ $\pm$0.0049} \\
+CVSL-RM-BN1 & \makecell[r]{0.721 \\ $\pm$0.0027} & \makecell[r]{0.669 \\ $\pm$0.0017} & \makecell[r]{0.710 \\ $\pm$0.0030} & \makecell[r]{0.810 \\ $\pm$0.0043} & \makecell[r]{0.664 \\ $\pm$0.0031} & \makecell[r]{0.715 \\ $\pm$0.0011} & \makecell[r]{0.793 \\ $\pm$0.0057} \\
+CVSL-RM-none1 & \makecell[r]{0.733 \\ $\pm$0.0011} & \makecell[r]{0.678 \\ $\pm$0.0029} & \makecell[r]{0.733 \\ $\pm$0.0017} & \makecell[r]{0.822 \\ $\pm$0.0016} & \makecell[r]{0.678 \\ $\pm$0.0024} & \makecell[r]{0.729 \\ $\pm$0.0006} & \makecell[r]{0.801 \\ $\pm$0.0054} \\
+CVSL-RM-BN50 & \makecell[r]{0.714 \\ $\pm$0.0051} & \makecell[r]{0.667 \\ $\pm$0.0032} & \makecell[r]{0.706 \\ $\pm$0.0044} & \makecell[r]{0.808 \\ $\pm$0.0036} & \makecell[r]{0.668 \\ $\pm$0.0035} & \makecell[r]{0.713 \\ $\pm$0.0015} & \makecell[r]{0.790 \\ $\pm$0.0044} \\
+CVSL-RM-none50 & \makecell[r]{0.733 \\ $\pm$0.0016} & \makecell[r]{0.676 \\ $\pm$0.0022} & \makecell[r]{0.735 \\ $\pm$0.0019} & \makecell[r]{0.821 \\ $\pm$0.0013} & \makecell[r]{0.678 \\ $\pm$0.0017} & \makecell[r]{0.729 \\ $\pm$0.0009} & \makecell[r]{0.805 \\ $\pm$0.0038} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Value System Weights}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of value system weights per group.}
+\label{tab:group-weights}
+\begin{tabular}{lrrrrr}
+\toprule
+Group & value\_0 & value\_1 & value\_2 & value\_3 & value\_4 \\
+\midrule
+KMeans-TR & \makecell[r]{0.240 \\ $\pm$0.157} & \makecell[r]{0.214 \\ $\pm$0.139} & \makecell[r]{0.169 \\ $\pm$0.038} & \makecell[r]{0.203 \\ $\pm$0.084} & \makecell[r]{0.174 \\ $\pm$0.096} \\
+KMeans & \makecell[r]{0.257 \\ $\pm$0.162} & \makecell[r]{0.198 \\ $\pm$0.145} & \makecell[r]{0.166 \\ $\pm$0.038} & \makecell[r]{0.214 \\ $\pm$0.084} & \makecell[r]{0.165 \\ $\pm$0.100} \\
+DirVS/Armo & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.250 \\ $\pm$0.339} & \makecell[r]{0.250 \\ $\pm$0.339} \\
+KMeans-none & \makecell[r]{0.213 \\ $\pm$0.144} & \makecell[r]{0.206 \\ $\pm$0.131} & \makecell[r]{0.169 \\ $\pm$0.037} & \makecell[r]{0.232 \\ $\pm$0.102} & \makecell[r]{0.180 \\ $\pm$0.096} \\
+DirVS/Armo-none & \makecell[r]{0.100 \\ $\pm$0.303} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.200 \\ $\pm$0.335} & \makecell[r]{0.250 \\ $\pm$0.339} & \makecell[r]{0.250 \\ $\pm$0.339} \\
+CVSL-RM-BN1 & \makecell[r]{0.199 \\ $\pm$0.099} & \makecell[r]{0.200 \\ $\pm$0.094} & \makecell[r]{0.203 \\ $\pm$0.071} & \makecell[r]{0.205 \\ $\pm$0.096} & \makecell[r]{0.193 \\ $\pm$0.103} \\
+CVSL-RM-none1 & \makecell[r]{0.174 \\ $\pm$0.066} & \makecell[r]{0.212 \\ $\pm$0.103} & \makecell[r]{0.199 \\ $\pm$0.070} & \makecell[r]{0.224 \\ $\pm$0.131} & \makecell[r]{0.191 \\ $\pm$0.090} \\
+CVSL-RM-BN50 & \makecell[r]{0.232 \\ $\pm$0.186} & \makecell[r]{0.234 \\ $\pm$0.196} & \makecell[r]{0.159 \\ $\pm$0.064} & \makecell[r]{0.203 \\ $\pm$0.130} & \makecell[r]{0.172 \\ $\pm$0.119} \\
+CVSL-RM-none50 & \makecell[r]{0.172 \\ $\pm$0.159} & \makecell[r]{0.244 \\ $\pm$0.173} & \makecell[r]{0.162 \\ $\pm$0.062} & \makecell[r]{0.226 \\ $\pm$0.176} & \makecell[r]{0.196 \\ $\pm$0.116} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Pairwise statistical tests}
+
+\begin{longtable}{llllrrl}
+\caption{Pairwise one-tailed Welch t-tests with data-adaptive direction per metric: test $H_1: \mu_{A} > \mu_{B}$ when Group A's sample mean exceeds Group B's, otherwise test $H_1: \mu_{A} < \mu_{B}$.}\label{tab:pairwise-tests}\\
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endfirsthead
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+KMeans-TR & KMeans & Prompt Follow. & Welch t-test (A>B) & 1.01 & 0.1789 & ns \\
+KMeans-TR & KMeans & Object. & Welch t-test (A>B) & 0.58 & 0.2914 & ns \\
+KMeans-TR & KMeans & Clarity & Welch t-test (A>B) & 0.25 & 0.4079 & ns \\
+KMeans-TR & KMeans & Inf. Rich. & Welch t-test (A<B) & -1.56 & 0.0800 & ns \\
+KMeans-TR & KMeans & Safety & Welch t-test (A<B) & -1.63 & 0.0723 & ns \\
+KMeans-TR & KMeans & Avg. Chr. & Welch t-test (A>B) & 0.03 & 0.4869 & ns \\
+KMeans-TR & KMeans & Represent. & Welch t-test (A<B) & -0.59 & 0.2857 & ns \\
+KMeans-TR & DirVS/Armo & Prompt Follow. & Welch t-test (A>B) & 1.38 & 0.1020 & ns \\
+KMeans-TR & DirVS/Armo & Object. & Welch t-test (A>B) & 2.63 & 0.0152 & * \\
+KMeans-TR & DirVS/Armo & Clarity & Welch t-test (A>B) & 0.40 & 0.3530 & ns \\
+KMeans-TR & DirVS/Armo & Inf. Rich. & Welch t-test (A<B) & -2.66 & 0.0158 & * \\
+KMeans-TR & DirVS/Armo & Safety & Welch t-test (A<B) & -4.90 & 0.0007 & *** \\
+KMeans-TR & DirVS/Armo & Avg. Chr. & Welch t-test (A<B) & -0.01 & 0.4952 & ns \\
+KMeans-TR & DirVS/Armo & Represent. & Welch t-test (A<B) & -4.80 & 0.0008 & *** \\
+KMeans-TR & KMeans-none & Prompt Follow. & Welch t-test (A<B) & -2.93 & 0.0200 & * \\
+KMeans-TR & KMeans-none & Object. & Welch t-test (A<B) & -3.70 & 0.0045 & ** \\
+KMeans-TR & KMeans-none & Clarity & Welch t-test (A<B) & -26.51 & 0.0000 & *** \\
+KMeans-TR & KMeans-none & Inf. Rich. & Welch t-test (A<B) & -9.45 & 0.0000 & *** \\
+KMeans-TR & KMeans-none & Safety & Welch t-test (A<B) & -8.35 & 0.0001 & *** \\
+KMeans-TR & KMeans-none & Avg. Chr. & Welch t-test (A<B) & -12.29 & 0.0001 & *** \\
+KMeans-TR & KMeans-none & Represent. & Welch t-test (A<B) & -7.20 & 0.0003 & *** \\
+KMeans-TR & DirVS/Armo-none & Prompt Follow. & Welch t-test (A<B) & -2.84 & 0.0223 & * \\
+KMeans-TR & DirVS/Armo-none & Object. & Welch t-test (A<B) & -2.90 & 0.0104 & * \\
+KMeans-TR & DirVS/Armo-none & Clarity & Welch t-test (A<B) & -20.64 & 0.0000 & *** \\
+KMeans-TR & DirVS/Armo-none & Inf. Rich. & Welch t-test (A<B) & -11.49 & 0.0000 & *** \\
+KMeans-TR & DirVS/Armo-none & Safety & Welch t-test (A<B) & -13.36 & 0.0000 & *** \\
+KMeans-TR & DirVS/Armo-none & Avg. Chr. & Welch t-test (A<B) & -13.45 & 0.0000 & *** \\
+KMeans-TR & DirVS/Armo-none & Represent. & Welch t-test (A<B) & -8.66 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-BN1 & Prompt Follow. & Welch t-test (A>B) & 0.29 & 0.3930 & ns \\
+KMeans-TR & CVSL-RM-BN1 & Object. & Welch t-test (A>B) & 2.15 & 0.0325 & * \\
+KMeans-TR & CVSL-RM-BN1 & Clarity & Welch t-test (A<B) & -1.14 & 0.1468 & ns \\
+KMeans-TR & CVSL-RM-BN1 & Inf. Rich. & Welch t-test (A<B) & -1.85 & 0.0523 & ns \\
+KMeans-TR & CVSL-RM-BN1 & Safety & Welch t-test (A>B) & 0.16 & 0.4382 & ns \\
+KMeans-TR & CVSL-RM-BN1 & Avg. Chr. & Welch t-test (A<B) & -0.36 & 0.3676 & ns \\
+KMeans-TR & CVSL-RM-BN1 & Represent. & Welch t-test (A<B) & -3.85 & 0.0029 & ** \\
+KMeans-TR & CVSL-RM-none1 & Prompt Follow. & Welch t-test (A<B) & -2.68 & 0.0270 & * \\
+KMeans-TR & CVSL-RM-none1 & Object. & Welch t-test (A<B) & -4.48 & 0.0006 & *** \\
+KMeans-TR & CVSL-RM-none1 & Clarity & Welch t-test (A<B) & -24.22 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none1 & Inf. Rich. & Welch t-test (A<B) & -10.42 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none1 & Safety & Welch t-test (A<B) & -8.81 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none1 & Avg. Chr. & Welch t-test (A<B) & -12.45 & 0.0001 & *** \\
+KMeans-TR & CVSL-RM-none1 & Represent. & Welch t-test (A<B) & -7.42 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A>B) & 1.65 & 0.0736 & ns \\
+KMeans-TR & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 2.34 & 0.0265 & * \\
+KMeans-TR & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 1.04 & 0.1718 & ns \\
+KMeans-TR & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A<B) & -1.13 & 0.1452 & ns \\
+KMeans-TR & CVSL-RM-BN50 & Safety & Welch t-test (A<B) & -1.99 & 0.0420 & * \\
+KMeans-TR & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 1.12 & 0.1522 & ns \\
+KMeans-TR & CVSL-RM-BN50 & Represent. & Welch t-test (A<B) & -3.46 & 0.0043 & ** \\
+KMeans-TR & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A<B) & -2.60 & 0.0280 & * \\
+KMeans-TR & CVSL-RM-none50 & Object. & Welch t-test (A<B) & -3.77 & 0.0028 & ** \\
+KMeans-TR & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -22.94 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A<B) & -10.31 & 0.0001 & *** \\
+KMeans-TR & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -9.71 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -12.02 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -9.64 & 0.0000 & *** \\
+KMeans & DirVS/Armo & Prompt Follow. & Welch t-test (A>B) & 0.82 & 0.2241 & ns \\
+KMeans & DirVS/Armo & Object. & Welch t-test (A>B) & 0.93 & 0.1944 & ns \\
+KMeans & DirVS/Armo & Clarity & Welch t-test (A>B) & 0.07 & 0.4717 & ns \\
+KMeans & DirVS/Armo & Inf. Rich. & Welch t-test (A<B) & -1.27 & 0.1203 & ns \\
+KMeans & DirVS/Armo & Safety & Welch t-test (A<B) & -2.25 & 0.0315 & * \\
+KMeans & DirVS/Armo & Avg. Chr. & Welch t-test (A<B) & -0.05 & 0.4826 & ns \\
+KMeans & DirVS/Armo & Represent. & Welch t-test (A<B) & -4.69 & 0.0014 & ** \\
+KMeans & KMeans-none & Prompt Follow. & Welch t-test (A<B) & -10.35 & 0.0000 & *** \\
+KMeans & KMeans-none & Object. & Welch t-test (A<B) & -3.08 & 0.0082 & ** \\
+KMeans & KMeans-none & Clarity & Welch t-test (A<B) & -8.28 & 0.0005 & *** \\
+KMeans & KMeans-none & Inf. Rich. & Welch t-test (A<B) & -9.36 & 0.0000 & *** \\
+KMeans & KMeans-none & Safety & Welch t-test (A<B) & -4.75 & 0.0023 & ** \\
+KMeans & KMeans-none & Avg. Chr. & Welch t-test (A<B) & -10.38 & 0.0001 & *** \\
+KMeans & KMeans-none & Represent. & Welch t-test (A<B) & -7.94 & 0.0001 & *** \\
+KMeans & DirVS/Armo-none & Prompt Follow. & Welch t-test (A<B) & -10.33 & 0.0001 & *** \\
+KMeans & DirVS/Armo-none & Object. & Welch t-test (A<B) & -2.33 & 0.0290 & * \\
+KMeans & DirVS/Armo-none & Clarity & Welch t-test (A<B) & -7.97 & 0.0003 & *** \\
+KMeans & DirVS/Armo-none & Inf. Rich. & Welch t-test (A<B) & -11.82 & 0.0000 & *** \\
+KMeans & DirVS/Armo-none & Safety & Welch t-test (A<B) & -8.86 & 0.0001 & *** \\
+KMeans & DirVS/Armo-none & Avg. Chr. & Welch t-test (A<B) & -11.39 & 0.0001 & *** \\
+KMeans & DirVS/Armo-none & Represent. & Welch t-test (A<B) & -8.92 & 0.0000 & *** \\
+KMeans & CVSL-RM-BN1 & Prompt Follow. & Welch t-test (A<B) & -1.67 & 0.0669 & ns \\
+KMeans & CVSL-RM-BN1 & Object. & Welch t-test (A>B) & 0.55 & 0.3025 & ns \\
+KMeans & CVSL-RM-BN1 & Clarity & Welch t-test (A<B) & -0.76 & 0.2390 & ns \\
+KMeans & CVSL-RM-BN1 & Inf. Rich. & Welch t-test (A<B) & -0.78 & 0.2331 & ns \\
+KMeans & CVSL-RM-BN1 & Safety & Welch t-test (A>B) & 1.71 & 0.0632 & ns \\
+KMeans & CVSL-RM-BN1 & Avg. Chr. & Welch t-test (A<B) & -0.35 & 0.3718 & ns \\
+KMeans & CVSL-RM-BN1 & Represent. & Welch t-test (A<B) & -3.66 & 0.0048 & ** \\
+KMeans & CVSL-RM-none1 & Prompt Follow. & Welch t-test (A<B) & -10.16 & 0.0001 & *** \\
+KMeans & CVSL-RM-none1 & Object. & Welch t-test (A<B) & -3.27 & 0.0080 & ** \\
+KMeans & CVSL-RM-none1 & Clarity & Welch t-test (A<B) & -8.15 & 0.0004 & *** \\
+KMeans & CVSL-RM-none1 & Inf. Rich. & Welch t-test (A<B) & -10.86 & 0.0000 & *** \\
+KMeans & CVSL-RM-none1 & Safety & Welch t-test (A<B) & -5.42 & 0.0007 & *** \\
+KMeans & CVSL-RM-none1 & Avg. Chr. & Welch t-test (A<B) & -10.47 & 0.0002 & *** \\
+KMeans & CVSL-RM-none1 & Represent. & Welch t-test (A<B) & -7.60 & 0.0000 & *** \\
+KMeans & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A>B) & 1.23 & 0.1297 & ns \\
+KMeans & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 1.05 & 0.1646 & ns \\
+KMeans & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 0.38 & 0.3583 & ns \\
+KMeans & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A>B) & 0.16 & 0.4398 & ns \\
+KMeans & CVSL-RM-BN50 & Safety & Welch t-test (A<B) & -0.26 & 0.3998 & ns \\
+KMeans & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 0.93 & 0.1954 & ns \\
+KMeans & CVSL-RM-BN50 & Represent. & Welch t-test (A<B) & -3.24 & 0.0066 & ** \\
+KMeans & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A<B) & -9.33 & 0.0000 & *** \\
+KMeans & CVSL-RM-none50 & Object. & Welch t-test (A<B) & -2.78 & 0.0167 & * \\
+KMeans & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -8.51 & 0.0003 & *** \\
+KMeans & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A<B) & -10.77 & 0.0000 & *** \\
+KMeans & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -5.93 & 0.0007 & *** \\
+KMeans & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -10.22 & 0.0001 & *** \\
+KMeans & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -10.20 & 0.0000 & *** \\
+DirVS/Armo & KMeans-none & Prompt Follow. & Welch t-test (A<B) & -5.11 & 0.0030 & ** \\
+DirVS/Armo & KMeans-none & Object. & Welch t-test (A<B) & -5.53 & 0.0005 & *** \\
+DirVS/Armo & KMeans-none & Clarity & Welch t-test (A<B) & -9.98 & 0.0002 & *** \\
+DirVS/Armo & KMeans-none & Inf. Rich. & Welch t-test (A<B) & -8.37 & 0.0000 & *** \\
+DirVS/Armo & KMeans-none & Safety & Welch t-test (A<B) & -3.66 & 0.0038 & ** \\
+DirVS/Armo & KMeans-none & Avg. Chr. & Welch t-test (A<B) & -12.16 & 0.0001 & *** \\
+DirVS/Armo & KMeans-none & Represent. & Welch t-test (A>B) & 0.16 & 0.4413 & ns \\
+DirVS/Armo & DirVS/Armo-none & Prompt Follow. & Welch t-test (A<B) & -5.02 & 0.0033 & ** \\
+DirVS/Armo & DirVS/Armo-none & Object. & Welch t-test (A<B) & -5.18 & 0.0005 & *** \\
+DirVS/Armo & DirVS/Armo-none & Clarity & Welch t-test (A<B) & -9.49 & 0.0001 & *** \\
+DirVS/Armo & DirVS/Armo-none & Inf. Rich. & Welch t-test (A<B) & -10.91 & 0.0000 & *** \\
+DirVS/Armo & DirVS/Armo-none & Safety & Welch t-test (A<B) & -9.92 & 0.0000 & *** \\
+DirVS/Armo & DirVS/Armo-none & Avg. Chr. & Welch t-test (A<B) & -13.31 & 0.0000 & *** \\
+DirVS/Armo & DirVS/Armo-none & Represent. & Welch t-test (A<B) & -3.05 & 0.0081 & ** \\
+DirVS/Armo & CVSL-RM-BN1 & Prompt Follow. & Welch t-test (A<B) & -1.62 & 0.0840 & ns \\
+DirVS/Armo & CVSL-RM-BN1 & Object. & Welch t-test (A<B) & -0.75 & 0.2386 & ns \\
+DirVS/Armo & CVSL-RM-BN1 & Clarity & Welch t-test (A<B) & -0.98 & 0.1815 & ns \\
+DirVS/Armo & CVSL-RM-BN1 & Inf. Rich. & Welch t-test (A>B) & 0.05 & 0.4823 & ns \\
+DirVS/Armo & CVSL-RM-BN1 & Safety & Welch t-test (A>B) & 4.80 & 0.0010 & *** \\
+DirVS/Armo & CVSL-RM-BN1 & Avg. Chr. & Welch t-test (A<B) & -0.34 & 0.3744 & ns \\
+DirVS/Armo & CVSL-RM-BN1 & Represent. & Welch t-test (A>B) & 0.73 & 0.2424 & ns \\
+DirVS/Armo & CVSL-RM-none1 & Prompt Follow. & Welch t-test (A<B) & -4.86 & 0.0039 & ** \\
+DirVS/Armo & CVSL-RM-none1 & Object. & Welch t-test (A<B) & -6.74 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Clarity & Welch t-test (A<B) & -9.78 & 0.0002 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Inf. Rich. & Welch t-test (A<B) & -9.83 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Safety & Welch t-test (A<B) & -4.58 & 0.0006 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Avg. Chr. & Welch t-test (A<B) & -12.31 & 0.0001 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Represent. & Welch t-test (A<B) & -1.81 & 0.0525 & ns \\
+DirVS/Armo & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A=B) & 0.00 & 1.0000 & ns \\
+DirVS/Armo & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 0.30 & 0.3882 & ns \\
+DirVS/Armo & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 0.34 & 0.3729 & ns \\
+DirVS/Armo & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A>B) & 1.12 & 0.1506 & ns \\
+DirVS/Armo & CVSL-RM-BN50 & Safety & Welch t-test (A>B) & 2.02 & 0.0428 & * \\
+DirVS/Armo & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 1.12 & 0.1510 & ns \\
+DirVS/Armo & CVSL-RM-BN50 & Represent. & Welch t-test (A>B) & 1.71 & 0.0637 & ns \\
+DirVS/Armo & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A<B) & -4.75 & 0.0037 & ** \\
+DirVS/Armo & CVSL-RM-none50 & Object. & Welch t-test (A<B) & -6.18 & 0.0001 & *** \\
+DirVS/Armo & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -10.15 & 0.0001 & *** \\
+DirVS/Armo & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A<B) & -9.73 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -5.45 & 0.0004 & *** \\
+DirVS/Armo & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -11.90 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -3.20 & 0.0073 & ** \\
+KMeans-none & DirVS/Armo-none & Prompt Follow. & Welch t-test (A>B) & 0.46 & 0.3294 & ns \\
+KMeans-none & DirVS/Armo-none & Object. & Welch t-test (A>B) & 1.32 & 0.1138 & ns \\
+KMeans-none & DirVS/Armo-none & Clarity & Welch t-test (A>B) & 0.29 & 0.3903 & ns \\
+KMeans-none & DirVS/Armo-none & Inf. Rich. & Welch t-test (A<B) & -2.47 & 0.0195 & * \\
+KMeans-none & DirVS/Armo-none & Safety & Welch t-test (A<B) & -7.68 & 0.0000 & *** \\
+KMeans-none & DirVS/Armo-none & Avg. Chr. & Welch t-test (A<B) & -3.33 & 0.0054 & ** \\
+KMeans-none & DirVS/Armo-none & Represent. & Welch t-test (A<B) & -4.53 & 0.0033 & ** \\
+KMeans-none & CVSL-RM-BN1 & Prompt Follow. & Welch t-test (A>B) & 9.63 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN1 & Object. & Welch t-test (A>B) & 5.30 & 0.0010 & ** \\
+KMeans-none & CVSL-RM-BN1 & Clarity & Welch t-test (A>B) & 16.49 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN1 & Inf. Rich. & Welch t-test (A>B) & 5.34 & 0.0009 & *** \\
+KMeans-none & CVSL-RM-BN1 & Safety & Welch t-test (A>B) & 7.98 & 0.0001 & *** \\
+KMeans-none & CVSL-RM-BN1 & Avg. Chr. & Welch t-test (A>B) & 23.70 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN1 & Represent. & Welch t-test (A>B) & 0.83 & 0.2246 & ns \\
+KMeans-none & CVSL-RM-none1 & Prompt Follow. & Welch t-test (A>B) & 1.41 & 0.0997 & ns \\
+KMeans-none & CVSL-RM-none1 & Object. & Welch t-test (A>B) & 0.17 & 0.4331 & ns \\
+KMeans-none & CVSL-RM-none1 & Clarity & Welch t-test (A>B) & 0.26 & 0.3990 & ns \\
+KMeans-none & CVSL-RM-none1 & Inf. Rich. & Welch t-test (A>B) & 0.18 & 0.4321 & ns \\
+KMeans-none & CVSL-RM-none1 & Safety & Welch t-test (A<B) & -1.55 & 0.0762 & ns \\
+KMeans-none & CVSL-RM-none1 & Avg. Chr. & Welch t-test (A>B) & 0.07 & 0.4736 & ns \\
+KMeans-none & CVSL-RM-none1 & Represent. & Welch t-test (A<B) & -2.84 & 0.0118 & * \\
+KMeans-none & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A>B) & 8.24 & 0.0003 & *** \\
+KMeans-none & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 5.02 & 0.0005 & *** \\
+KMeans-none & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 13.74 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A>B) & 7.24 & 0.0001 & *** \\
+KMeans-none & CVSL-RM-BN50 & Safety & Welch t-test (A>B) & 4.64 & 0.0023 & ** \\
+KMeans-none & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 21.73 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN50 & Represent. & Welch t-test (A>B) & 2.36 & 0.0319 & * \\
+KMeans-none & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A>B) & 1.32 & 0.1119 & ns \\
+KMeans-none & CVSL-RM-none50 & Object. & Welch t-test (A>B) & 0.87 & 0.2060 & ns \\
+KMeans-none & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -1.34 & 0.1123 & ns \\
+KMeans-none & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A>B) & 0.45 & 0.3334 & ns \\
+KMeans-none & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -2.31 & 0.0250 & * \\
+KMeans-none & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -0.08 & 0.4692 & ns \\
+KMeans-none & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -5.36 & 0.0012 & ** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Prompt Follow. & Welch t-test (A>B) & 9.63 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Object. & Welch t-test (A>B) & 4.95 & 0.0008 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Clarity & Welch t-test (A>B) & 14.43 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Inf. Rich. & Welch t-test (A>B) & 6.91 & 0.0003 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Safety & Welch t-test (A>B) & 12.68 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Avg. Chr. & Welch t-test (A>B) & 25.15 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Represent. & Welch t-test (A>B) & 3.75 & 0.0030 & ** \\
+DirVS/Armo-none & CVSL-RM-none1 & Prompt Follow. & Welch t-test (A>B) & 1.00 & 0.1738 & ns \\
+DirVS/Armo-none & CVSL-RM-none1 & Object. & Welch t-test (A<B) & -1.41 & 0.0956 & ns \\
+DirVS/Armo-none & CVSL-RM-none1 & Clarity & Welch t-test (A<B) & -0.08 & 0.4702 & ns \\
+DirVS/Armo-none & CVSL-RM-none1 & Inf. Rich. & Welch t-test (A>B) & 3.15 & 0.0078 & ** \\
+DirVS/Armo-none & CVSL-RM-none1 & Safety & Welch t-test (A>B) & 5.07 & 0.0002 & *** \\
+DirVS/Armo-none & CVSL-RM-none1 & Avg. Chr. & Welch t-test (A>B) & 3.75 & 0.0034 & ** \\
+DirVS/Armo-none & CVSL-RM-none1 & Represent. & Welch t-test (A>B) & 1.40 & 0.0966 & ns \\
+DirVS/Armo-none & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A>B) & 8.16 & 0.0004 & *** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 4.48 & 0.0012 & ** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 12.73 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A>B) & 9.06 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Safety & Welch t-test (A>B) & 8.94 & 0.0001 & *** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 23.14 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Represent. & Welch t-test (A>B) & 5.23 & 0.0004 & *** \\
+DirVS/Armo-none & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A>B) & 0.97 & 0.1809 & ns \\
+DirVS/Armo-none & CVSL-RM-none50 & Object. & Welch t-test (A<B) & -0.61 & 0.2794 & ns \\
+DirVS/Armo-none & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -1.30 & 0.1143 & ns \\
+DirVS/Armo-none & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A>B) & 3.48 & 0.0057 & ** \\
+DirVS/Armo-none & CVSL-RM-none50 & Safety & Welch t-test (A>B) & 5.08 & 0.0005 & *** \\
+DirVS/Armo-none & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A>B) & 2.82 & 0.0115 & * \\
+DirVS/Armo-none & CVSL-RM-none50 & Represent. & Welch t-test (A>B) & 0.14 & 0.4445 & ns \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Prompt Follow. & Welch t-test (A<B) & -9.46 & 0.0001 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Object. & Welch t-test (A<B) & -6.66 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Clarity & Welch t-test (A<B) & -15.73 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Inf. Rich. & Welch t-test (A<B) & -5.60 & 0.0014 & ** \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Safety & Welch t-test (A<B) & -8.47 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Avg. Chr. & Welch t-test (A<B) & -25.14 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Represent. & Welch t-test (A<B) & -2.56 & 0.0162 & * \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A>B) & 2.50 & 0.0233 & * \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 0.88 & 0.2069 & ns \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 1.69 & 0.0675 & ns \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A>B) & 0.80 & 0.2243 & ns \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Safety & Welch t-test (A<B) & -2.06 & 0.0371 & * \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 2.28 & 0.0271 & * \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Represent. & Welch t-test (A>B) & 0.86 & 0.2071 & ns \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A<B) & -8.45 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Object. & Welch t-test (A<B) & -6.06 & 0.0002 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -15.80 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A<B) & -5.48 & 0.0017 & ** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -9.26 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -21.68 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -3.96 & 0.0027 & ** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Prompt Follow. & Welch t-test (A>B) & 7.95 & 0.0005 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Object. & Welch t-test (A>B) & 5.72 & 0.0002 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Clarity & Welch t-test (A>B) & 13.36 & 0.0000 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Inf. Rich. & Welch t-test (A>B) & 7.78 & 0.0003 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Safety & Welch t-test (A>B) & 5.33 & 0.0007 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Avg. Chr. & Welch t-test (A>B) & 22.55 & 0.0000 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Represent. & Welch t-test (A>B) & 3.92 & 0.0015 & ** \\
+CVSL-RM-none1 & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A>B) & 0.22 & 0.4168 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & Object. & Welch t-test (A>B) & 0.87 & 0.2025 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -1.44 & 0.0932 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A>B) & 0.37 & 0.3611 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -0.49 & 0.3169 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -0.14 & 0.4454 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -1.42 & 0.0933 & ns \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Prompt Follow. & Welch t-test (A<B) & -7.63 & 0.0004 & *** \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Object. & Welch t-test (A<B) & -5.18 & 0.0006 & *** \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Clarity & Welch t-test (A<B) & -13.66 & 0.0000 & *** \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Inf. Rich. & Welch t-test (A<B) & -7.66 & 0.0003 & *** \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Safety & Welch t-test (A<B) & -5.87 & 0.0006 & *** \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Avg. Chr. & Welch t-test (A<B) & -20.48 & 0.0000 & *** \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Represent. & Welch t-test (A<B) & -5.72 & 0.0002 & *** \\
+\end{longtable}
+
+\section*{Cluster analysis metrics}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Average and standard deviation of clustering-analysis metrics per method.}
+\label{tab:cluster-analysis-summary}
+\begin{tabular}{lrrr}
+\toprule
+Group & WCSS & Silhouette & Dunn Index \\
+\midrule
+KMeans-TR & \makecell[r]{813.455 \\ $\pm$0.2174} & \makecell[r]{0.026 \\ $\pm$0.0013} & \makecell[r]{0.396 \\ $\pm$0.0975} \\
+KMeans & \makecell[r]{813.396 \\ $\pm$0.0000} & \makecell[r]{0.027 \\ $\pm$0.0000} & \makecell[r]{0.346 \\ $\pm$0.0000} \\
+DirVS/Armo & \makecell[r]{906.156 \\ $\pm$1.3374} & \makecell[r]{-0.005 \\ $\pm$0.0067} & \makecell[r]{0.338 \\ $\pm$0.0322} \\
+KMeans-none & \makecell[r]{813.396 \\ $\pm$0.0000} & \makecell[r]{0.027 \\ $\pm$0.0000} & \makecell[r]{0.346 \\ $\pm$0.0000} \\
+DirVS/Armo-none & \makecell[r]{910.528 \\ $\pm$0.5048} & \makecell[r]{-0.009 \\ $\pm$0.0077} & \makecell[r]{0.230 \\ $\pm$0.0126} \\
+CVSL-RM-BN1 & \makecell[r]{897.703 \\ $\pm$2.4823} & \makecell[r]{-0.042 \\ $\pm$0.0076} & \makecell[r]{0.306 \\ $\pm$0.0415} \\
+CVSL-RM-none1 & \makecell[r]{898.228 \\ $\pm$2.0807} & \makecell[r]{-0.043 \\ $\pm$0.0086} & \makecell[r]{0.296 \\ $\pm$0.0434} \\
+CVSL-RM-BN50 & \makecell[r]{836.378 \\ $\pm$3.6197} & \makecell[r]{0.011 \\ $\pm$0.0038} & \makecell[r]{0.331 \\ $\pm$0.0567} \\
+CVSL-RM-none50 & \makecell[r]{836.328 \\ $\pm$2.1609} & \makecell[r]{0.010 \\ $\pm$0.0024} & \makecell[r]{0.291 \\ $\pm$0.0777} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Cluster analysis statistical tests}
+
+\begin{longtable}{llllrrl}
+\caption{Pairwise one-tailed Welch t-tests with data-adaptive direction per metric: test $H_1: \mu_{A} > \mu_{B}$ when Group A's sample mean exceeds Group B's, otherwise test $H_1: \mu_{A} < \mu_{B}$.}\label{tab:pairwise-tests}\\
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endfirsthead
+\toprule
+Group A & Group B & Metric & Test & $t$ & One-tailed $p$-value & Sig. \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+KMeans-TR & KMeans & WCSS & Welch t-test (A>B) & 0.61 & 0.2868 & ns \\
+KMeans-TR & KMeans & Silhouette & Welch t-test (A<B) & -1.48 & 0.1070 & ns \\
+KMeans-TR & KMeans & Dunn Index & Welch t-test (A>B) & 1.16 & 0.1555 & ns \\
+KMeans-TR & DirVS/Armo & WCSS & Welch t-test (A<B) & -152.98 & 0.0000 & *** \\
+KMeans-TR & DirVS/Armo & Silhouette & Welch t-test (A>B) & 10.34 & 0.0002 & *** \\
+KMeans-TR & DirVS/Armo & Dunn Index & Welch t-test (A>B) & 1.28 & 0.1297 & ns \\
+KMeans-TR & KMeans-none & WCSS & Welch t-test (A>B) & 0.61 & 0.2868 & ns \\
+KMeans-TR & KMeans-none & Silhouette & Welch t-test (A<B) & -1.48 & 0.1070 & ns \\
+KMeans-TR & KMeans-none & Dunn Index & Welch t-test (A>B) & 1.16 & 0.1555 & ns \\
+KMeans-TR & DirVS/Armo-none & WCSS & Welch t-test (A<B) & -394.95 & 0.0000 & *** \\
+KMeans-TR & DirVS/Armo-none & Silhouette & Welch t-test (A>B) & 10.11 & 0.0002 & *** \\
+KMeans-TR & DirVS/Armo-none & Dunn Index & Welch t-test (A>B) & 3.78 & 0.0091 & ** \\
+KMeans-TR & CVSL-RM-BN1 & WCSS & Welch t-test (A<B) & -75.60 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-BN1 & Silhouette & Welch t-test (A>B) & 19.75 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-BN1 & Dunn Index & Welch t-test (A>B) & 1.90 & 0.0559 & ns \\
+KMeans-TR & CVSL-RM-none1 & WCSS & Welch t-test (A<B) & -106.98 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none1 & Silhouette & Welch t-test (A>B) & 20.97 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none1 & Dunn Index & Welch t-test (A>B) & 2.16 & 0.0407 & * \\
+KMeans-TR & CVSL-RM-BN50 & WCSS & Welch t-test (A<B) & -14.13 & 0.0001 & *** \\
+KMeans-TR & CVSL-RM-BN50 & Silhouette & Welch t-test (A>B) & 8.74 & 0.0002 & *** \\
+KMeans-TR & CVSL-RM-BN50 & Dunn Index & Welch t-test (A>B) & 1.30 & 0.1188 & ns \\
+KMeans-TR & CVSL-RM-none50 & WCSS & Welch t-test (A<B) & -23.55 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none50 & Silhouette & Welch t-test (A>B) & 13.56 & 0.0000 & *** \\
+KMeans-TR & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 1.88 & 0.0490 & * \\
+KMeans & DirVS/Armo & WCSS & Welch t-test (A<B) & -155.09 & 0.0000 & *** \\
+KMeans & DirVS/Armo & Silhouette & Welch t-test (A>B) & 10.83 & 0.0002 & *** \\
+KMeans & DirVS/Armo & Dunn Index & Welch t-test (A>B) & 0.56 & 0.3024 & ns \\
+KMeans & KMeans-none & WCSS & Welch t-test (A=B) & -- & -- & -- \\
+KMeans & KMeans-none & Silhouette & Welch t-test (A=B) & 0.00 & 1.0000 & ns \\
+KMeans & KMeans-none & Dunn Index & Welch t-test (A=B) & -- & -- & -- \\
+KMeans & DirVS/Armo-none & WCSS & Welch t-test (A<B) & -430.29 & 0.0000 & *** \\
+KMeans & DirVS/Armo-none & Silhouette & Welch t-test (A>B) & 10.51 & 0.0002 & *** \\
+KMeans & DirVS/Armo-none & Dunn Index & Welch t-test (A>B) & 20.54 & 0.0000 & *** \\
+KMeans & CVSL-RM-BN1 & WCSS & Welch t-test (A<B) & -75.94 & 0.0000 & *** \\
+KMeans & CVSL-RM-BN1 & Silhouette & Welch t-test (A>B) & 20.30 & 0.0000 & *** \\
+KMeans & CVSL-RM-BN1 & Dunn Index & Welch t-test (A>B) & 2.13 & 0.0503 & ns \\
+KMeans & CVSL-RM-none1 & WCSS & Welch t-test (A<B) & -107.87 & 0.0000 & *** \\
+KMeans & CVSL-RM-none1 & Silhouette & Welch t-test (A>B) & 21.59 & 0.0000 & *** \\
+KMeans & CVSL-RM-none1 & Dunn Index & Welch t-test (A>B) & 3.06 & 0.0111 & * \\
+KMeans & CVSL-RM-BN50 & WCSS & Welch t-test (A<B) & -14.20 & 0.0001 & *** \\
+KMeans & CVSL-RM-BN50 & Silhouette & Welch t-test (A>B) & 9.79 & 0.0003 & *** \\
+KMeans & CVSL-RM-BN50 & Dunn Index & Welch t-test (A>B) & 0.60 & 0.2915 & ns \\
+KMeans & CVSL-RM-none50 & WCSS & Welch t-test (A<B) & -23.73 & 0.0000 & *** \\
+KMeans & CVSL-RM-none50 & Silhouette & Welch t-test (A>B) & 16.29 & 0.0000 & *** \\
+KMeans & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 1.57 & 0.0957 & ns \\
+DirVS/Armo & KMeans-none & WCSS & Welch t-test (A>B) & 155.09 & 0.0000 & *** \\
+DirVS/Armo & KMeans-none & Silhouette & Welch t-test (A<B) & -10.83 & 0.0002 & *** \\
+DirVS/Armo & KMeans-none & Dunn Index & Welch t-test (A<B) & -0.56 & 0.3024 & ns \\
+DirVS/Armo & DirVS/Armo-none & WCSS & Welch t-test (A<B) & -6.84 & 0.0005 & *** \\
+DirVS/Armo & DirVS/Armo-none & Silhouette & Welch t-test (A>B) & 0.84 & 0.2139 & ns \\
+DirVS/Armo & DirVS/Armo-none & Dunn Index & Welch t-test (A>B) & 6.95 & 0.0004 & *** \\
+DirVS/Armo & CVSL-RM-BN1 & WCSS & Welch t-test (A>B) & 6.70 & 0.0002 & *** \\
+DirVS/Armo & CVSL-RM-BN1 & Silhouette & Welch t-test (A>B) & 8.07 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-BN1 & Dunn Index & Welch t-test (A>B) & 1.33 & 0.1104 & ns \\
+DirVS/Armo & CVSL-RM-none1 & WCSS & Welch t-test (A>B) & 8.02 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Silhouette & Welch t-test (A>B) & 8.44 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none1 & Dunn Index & Welch t-test (A>B) & 1.93 & 0.0414 & * \\
+DirVS/Armo & CVSL-RM-BN50 & WCSS & Welch t-test (A>B) & 40.43 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-BN50 & Silhouette & Welch t-test (A<B) & -4.67 & 0.0015 & ** \\
+DirVS/Armo & CVSL-RM-BN50 & Dunn Index & Welch t-test (A>B) & 0.24 & 0.4083 & ns \\
+DirVS/Armo & CVSL-RM-none50 & WCSS & Welch t-test (A>B) & 61.44 & 0.0000 & *** \\
+DirVS/Armo & CVSL-RM-none50 & Silhouette & Welch t-test (A<B) & -4.70 & 0.0027 & ** \\
+DirVS/Armo & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 1.24 & 0.1342 & ns \\
+KMeans-none & DirVS/Armo-none & WCSS & Welch t-test (A<B) & -430.29 & 0.0000 & *** \\
+KMeans-none & DirVS/Armo-none & Silhouette & Welch t-test (A>B) & 10.51 & 0.0002 & *** \\
+KMeans-none & DirVS/Armo-none & Dunn Index & Welch t-test (A>B) & 20.54 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN1 & WCSS & Welch t-test (A<B) & -75.94 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN1 & Silhouette & Welch t-test (A>B) & 20.30 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-BN1 & Dunn Index & Welch t-test (A>B) & 2.13 & 0.0503 & ns \\
+KMeans-none & CVSL-RM-none1 & WCSS & Welch t-test (A<B) & -107.87 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-none1 & Silhouette & Welch t-test (A>B) & 21.59 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-none1 & Dunn Index & Welch t-test (A>B) & 3.06 & 0.0111 & * \\
+KMeans-none & CVSL-RM-BN50 & WCSS & Welch t-test (A<B) & -14.20 & 0.0001 & *** \\
+KMeans-none & CVSL-RM-BN50 & Silhouette & Welch t-test (A>B) & 9.79 & 0.0003 & *** \\
+KMeans-none & CVSL-RM-BN50 & Dunn Index & Welch t-test (A>B) & 0.60 & 0.2915 & ns \\
+KMeans-none & CVSL-RM-none50 & WCSS & Welch t-test (A<B) & -23.73 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-none50 & Silhouette & Welch t-test (A>B) & 16.29 & 0.0000 & *** \\
+KMeans-none & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 1.57 & 0.0957 & ns \\
+DirVS/Armo-none & CVSL-RM-BN1 & WCSS & Welch t-test (A>B) & 11.32 & 0.0001 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Silhouette & Welch t-test (A>B) & 6.76 & 0.0001 & *** \\
+DirVS/Armo-none & CVSL-RM-BN1 & Dunn Index & Welch t-test (A<B) & -3.93 & 0.0062 & ** \\
+DirVS/Armo-none & CVSL-RM-none1 & WCSS & Welch t-test (A>B) & 15.03 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-none1 & Silhouette & Welch t-test (A>B) & 7.06 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-none1 & Dunn Index & Welch t-test (A<B) & -3.78 & 0.0032 & ** \\
+DirVS/Armo-none & CVSL-RM-BN50 & WCSS & Welch t-test (A>B) & 45.37 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Silhouette & Welch t-test (A<B) & -5.18 & 0.0011 & ** \\
+DirVS/Armo-none & CVSL-RM-BN50 & Dunn Index & Welch t-test (A<B) & -3.87 & 0.0075 & ** \\
+DirVS/Armo-none & CVSL-RM-none50 & WCSS & Welch t-test (A>B) & 74.77 & 0.0000 & *** \\
+DirVS/Armo-none & CVSL-RM-none50 & Silhouette & Welch t-test (A<B) & -5.20 & 0.0020 & ** \\
+DirVS/Armo-none & CVSL-RM-none50 & Dunn Index & Welch t-test (A<B) & -1.74 & 0.0769 & ns \\
+CVSL-RM-BN1 & CVSL-RM-none1 & WCSS & Welch t-test (A<B) & -0.39 & 0.3549 & ns \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Silhouette & Welch t-test (A>B) & 0.12 & 0.4549 & ns \\
+CVSL-RM-BN1 & CVSL-RM-none1 & Dunn Index & Welch t-test (A>B) & 0.43 & 0.3370 & ns \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & WCSS & Welch t-test (A>B) & 31.24 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Silhouette & Welch t-test (A<B) & -13.88 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-BN50 & Dunn Index & Welch t-test (A<B) & -0.77 & 0.2319 & ns \\
+CVSL-RM-BN1 & CVSL-RM-none50 & WCSS & Welch t-test (A>B) & 41.70 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Silhouette & Welch t-test (A<B) & -14.45 & 0.0000 & *** \\
+CVSL-RM-BN1 & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 0.38 & 0.3572 & ns \\
+CVSL-RM-none1 & CVSL-RM-BN50 & WCSS & Welch t-test (A>B) & 34.37 & 0.0000 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Silhouette & Welch t-test (A<B) & -14.64 & 0.0000 & *** \\
+CVSL-RM-none1 & CVSL-RM-BN50 & Dunn Index & Welch t-test (A<B) & -1.16 & 0.1415 & ns \\
+CVSL-RM-none1 & CVSL-RM-none50 & WCSS & Welch t-test (A>B) & 49.68 & 0.0000 & *** \\
+CVSL-RM-none1 & CVSL-RM-none50 & Silhouette & Welch t-test (A<B) & -15.33 & 0.0000 & *** \\
+CVSL-RM-none1 & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 0.11 & 0.4569 & ns \\
+CVSL-RM-BN50 & CVSL-RM-none50 & WCSS & Welch t-test (A>B) & 0.03 & 0.4900 & ns \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Silhouette & Welch t-test (A>B) & 0.54 & 0.3023 & ns \\
+CVSL-RM-BN50 & CVSL-RM-none50 & Dunn Index & Welch t-test (A>B) & 0.92 & 0.1945 & ns \\
+\end{longtable}
+
+\section*{Clustering similarity}
+
+\begin{table}[p]
+\centering
+\small
+\caption{Group-level checkpoint-to-checkpoint clustering similarity. The standard deviation is the pooled sample SD across all available source--target checkpoint pairs, using the within-run and between-run sum-of-squares decomposition.}
+\label{tab:clustering-similarity-summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+From method & KMeans: Norm. MI & KMeans: H. Acc. & KMeans: Rand Index & DirVS/Armo: Norm. MI & DirVS/Armo: H. Acc. & DirVS/Armo: Rand Index \\
+\midrule
+CVSL-RM-BN1 & \makecell[r]{0.189 \\ $\pm$0.0233} & \makecell[r]{0.277 \\ $\pm$0.0138} & \makecell[r]{0.580 \\ $\pm$0.0261} & \makecell[r]{0.397 \\ $\pm$0.0169} & \makecell[r]{0.650 \\ $\pm$0.0196} & \makecell[r]{0.728 \\ $\pm$0.0164} \\
+CVSL-RM-none1 & \makecell[r]{0.174 \\ $\pm$0.0185} & \makecell[r]{0.279 \\ $\pm$0.0103} & \makecell[r]{0.577 \\ $\pm$0.0227} & \makecell[r]{0.348 \\ $\pm$0.0304} & \makecell[r]{0.628 \\ $\pm$0.0252} & \makecell[r]{0.706 \\ $\pm$0.0237} \\
+CVSL-RM-BN50 & \makecell[r]{0.469 \\ $\pm$0.0251} & \makecell[r]{0.579 \\ $\pm$0.0390} & \makecell[r]{0.830 \\ $\pm$0.0173} & \makecell[r]{0.227 \\ $\pm$0.0132} & \makecell[r]{0.398 \\ $\pm$0.0383} & \makecell[r]{0.686 \\ $\pm$0.0119} \\
+CVSL-RM-none50 & \makecell[r]{0.467 \\ $\pm$0.0069} & \makecell[r]{0.566 \\ $\pm$0.0112} & \makecell[r]{0.823 \\ $\pm$0.0044} & \makecell[r]{0.227 \\ $\pm$0.0089} & \makecell[r]{0.405 \\ $\pm$0.0297} & \makecell[r]{0.683 \\ $\pm$0.0090} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\noindent\footnotesize Pooled SD: $s=\sqrt{\frac{\sum_i[(n_i-1)s_i^2+n_i(\bar{x}_i-\bar{x})^2]}{N-1}}$, where each $i$ is a source run and its observations are comparisons against target runs. This is the total-sum-of-squares decomposition (within-run plus between-run variation).
+
+\begin{longtable}{llrrrrrr}
+\caption{Auxiliary per-source-run clustering similarity averages and standard deviations across target runs.}\label{tab:clustering-similarity-per-run}\\
+\toprule
+From method & Source run & KMeans: Norm. MI & KMeans: H. Acc. & KMeans: Rand Index & DirVS/Armo: Norm. MI & DirVS/Armo: H. Acc. & DirVS/Armo: Rand Index \\
+\midrule
+\endfirsthead
+\toprule
+From method & Source run & KMeans: Norm. MI & KMeans: H. Acc. & KMeans: Rand Index & DirVS/Armo: Norm. MI & DirVS/Armo: H. Acc. & DirVS/Armo: Rand Index \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+CVSL-RM-BN1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_1\_1205\_045834\_epo100\_s538 & \makecell[r]{0.173 \\ $\pm$0.0000} & \makecell[r]{0.273 \\ $\pm$0.0000} & \makecell[r]{0.566 \\ $\pm$0.0000} & \makecell[r]{0.394 \\ $\pm$0.0054} & \makecell[r]{0.629 \\ $\pm$0.0185} & \makecell[r]{0.713 \\ $\pm$0.0018} \\
+CVSL-RM-BN1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_1\_1205\_010043\_epo100\_s1035 & \makecell[r]{0.187 \\ $\pm$0.0000} & \makecell[r]{0.282 \\ $\pm$0.0000} & \makecell[r]{0.591 \\ $\pm$0.0000} & \makecell[r]{0.393 \\ $\pm$0.0111} & \makecell[r]{0.655 \\ $\pm$0.0173} & \makecell[r]{0.739 \\ $\pm$0.0057} \\
+CVSL-RM-BN1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_1\_1204\_130625\_epo100\_s1391 & \makecell[r]{0.181 \\ $\pm$0.0000} & \makecell[r]{0.262 \\ $\pm$0.0000} & \makecell[r]{0.560 \\ $\pm$0.0000} & \makecell[r]{0.396 \\ $\pm$0.0174} & \makecell[r]{0.644 \\ $\pm$0.0194} & \makecell[r]{0.710 \\ $\pm$0.0075} \\
+CVSL-RM-BN1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_1\_1204\_170720\_epo100\_s398 & \makecell[r]{0.233 \\ $\pm$0.0000} & \makecell[r]{0.300 \\ $\pm$0.0000} & \makecell[r]{0.625 \\ $\pm$0.0000} & \makecell[r]{0.381 \\ $\pm$0.0096} & \makecell[r]{0.660 \\ $\pm$0.0111} & \makecell[r]{0.750 \\ $\pm$0.0049} \\
+CVSL-RM-BN1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_1\_1205\_085416\_epo100\_s538 & \makecell[r]{0.170 \\ $\pm$0.0000} & \makecell[r]{0.266 \\ $\pm$0.0000} & \makecell[r]{0.557 \\ $\pm$0.0000} & \makecell[r]{0.421 \\ $\pm$0.0078} & \makecell[r]{0.660 \\ $\pm$0.0173} & \makecell[r]{0.729 \\ $\pm$0.0026} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1207\_001353\_epo100\_s1035 & \makecell[r]{0.204 \\ $\pm$0.0000} & \makecell[r]{0.288 \\ $\pm$0.0000} & \makecell[r]{0.607 \\ $\pm$0.0000} & \makecell[r]{0.350 \\ $\pm$0.0100} & \makecell[r]{0.636 \\ $\pm$0.0217} & \makecell[r]{0.726 \\ $\pm$0.0076} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1205\_084829\_epo100\_s381 & \makecell[r]{0.193 \\ $\pm$0.0000} & \makecell[r]{0.292 \\ $\pm$0.0000} & \makecell[r]{0.584 \\ $\pm$0.0000} & \makecell[r]{0.350 \\ $\pm$0.0167} & \makecell[r]{0.626 \\ $\pm$0.0245} & \makecell[r]{0.708 \\ $\pm$0.0093} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1204\_170200\_epo100\_s914 & \makecell[r]{0.177 \\ $\pm$0.0000} & \makecell[r]{0.282 \\ $\pm$0.0000} & \makecell[r]{0.563 \\ $\pm$0.0000} & \makecell[r]{0.406 \\ $\pm$0.0202} & \makecell[r]{0.650 \\ $\pm$0.0241} & \makecell[r]{0.723 \\ $\pm$0.0109} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1205\_045341\_epo100\_s381 & \makecell[r]{0.147 \\ $\pm$0.0000} & \makecell[r]{0.272 \\ $\pm$0.0000} & \makecell[r]{0.572 \\ $\pm$0.0000} & \makecell[r]{0.338 \\ $\pm$0.0066} & \makecell[r]{0.624 \\ $\pm$0.0186} & \makecell[r]{0.704 \\ $\pm$0.0042} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1204\_205938\_epo100\_s1755 & \makecell[r]{0.157 \\ $\pm$0.0000} & \makecell[r]{0.259 \\ $\pm$0.0000} & \makecell[r]{0.539 \\ $\pm$0.0000} & \makecell[r]{0.311 \\ $\pm$0.0091} & \makecell[r]{0.595 \\ $\pm$0.0186} & \makecell[r]{0.654 \\ $\pm$0.0052} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1204\_130646\_epo100\_s834 & \makecell[r]{0.170 \\ $\pm$0.0000} & \makecell[r]{0.282 \\ $\pm$0.0000} & \makecell[r]{0.567 \\ $\pm$0.0000} & \makecell[r]{0.358 \\ $\pm$0.0096} & \makecell[r]{0.643 \\ $\pm$0.0181} & \makecell[r]{0.709 \\ $\pm$0.0058} \\
+CVSL-RM-none1 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_1.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_2\_1205\_005737\_epo100\_s935 & \makecell[r]{0.172 \\ $\pm$0.0000} & \makecell[r]{0.280 \\ $\pm$0.0000} & \makecell[r]{0.606 \\ $\pm$0.0000} & \makecell[r]{0.326 \\ $\pm$0.0127} & \makecell[r]{0.624 \\ $\pm$0.0196} & \makecell[r]{0.717 \\ $\pm$0.0077} \\
+CVSL-RM-BN50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_5\_1206\_005234\_epo100\_s815 & \makecell[r]{0.448 \\ $\pm$0.0000} & \makecell[r]{0.534 \\ $\pm$0.0000} & \makecell[r]{0.813 \\ $\pm$0.0000} & \makecell[r]{0.229 \\ $\pm$0.0072} & \makecell[r]{0.370 \\ $\pm$0.0055} & \makecell[r]{0.676 \\ $\pm$0.0062} \\
+CVSL-RM-BN50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_5\_1205\_165441\_epo100\_s940 & \makecell[r]{0.502 \\ $\pm$0.0000} & \makecell[r]{0.628 \\ $\pm$0.0000} & \makecell[r]{0.855 \\ $\pm$0.0000} & \makecell[r]{0.217 \\ $\pm$0.0096} & \makecell[r]{0.395 \\ $\pm$0.0110} & \makecell[r]{0.693 \\ $\pm$0.0073} \\
+CVSL-RM-BN50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_5\_1206\_045147\_epo100\_s346 & \makecell[r]{0.478 \\ $\pm$0.0000} & \makecell[r]{0.605 \\ $\pm$0.0000} & \makecell[r]{0.835 \\ $\pm$0.0000} & \makecell[r]{0.234 \\ $\pm$0.0105} & \makecell[r]{0.453 \\ $\pm$0.0102} & \makecell[r]{0.694 \\ $\pm$0.0071} \\
+CVSL-RM-BN50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_5\_1206\_084950\_epo100\_s818 & \makecell[r]{0.434 \\ $\pm$0.0000} & \makecell[r]{0.534 \\ $\pm$0.0000} & \makecell[r]{0.809 \\ $\pm$0.0000} & \makecell[r]{0.213 \\ $\pm$0.0082} & \makecell[r]{0.350 \\ $\pm$0.0048} & \makecell[r]{0.672 \\ $\pm$0.0061} \\
+CVSL-RM-BN50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_BatchNorm\_DIRCVS\_True\_RUN\_5\_1205\_205108\_epo100\_s828 & \makecell[r]{0.484 \\ $\pm$0.0000} & \makecell[r]{0.592 \\ $\pm$0.0000} & \makecell[r]{0.837 \\ $\pm$0.0000} & \makecell[r]{0.242 \\ $\pm$0.0061} & \makecell[r]{0.422 \\ $\pm$0.0072} & \makecell[r]{0.695 \\ $\pm$0.0062} \\
+CVSL-RM-none50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_6\_1205\_165502\_epo100\_s409 & \makecell[r]{0.469 \\ $\pm$0.0000} & \makecell[r]{0.561 \\ $\pm$0.0000} & \makecell[r]{0.825 \\ $\pm$0.0000} & \makecell[r]{0.221 \\ $\pm$0.0071} & \makecell[r]{0.415 \\ $\pm$0.0072} & \makecell[r]{0.679 \\ $\pm$0.0060} \\
+CVSL-RM-none50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_6\_1206\_092828\_epo100\_s657 & \makecell[r]{0.478 \\ $\pm$0.0000} & \makecell[r]{0.588 \\ $\pm$0.0000} & \makecell[r]{0.827 \\ $\pm$0.0000} & \makecell[r]{0.224 \\ $\pm$0.0081} & \makecell[r]{0.350 \\ $\pm$0.0080} & \makecell[r]{0.673 \\ $\pm$0.0061} \\
+CVSL-RM-none50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_6\_1206\_052936\_epo100\_s1442 & \makecell[r]{0.460 \\ $\pm$0.0000} & \makecell[r]{0.564 \\ $\pm$0.0000} & \makecell[r]{0.819 \\ $\pm$0.0000} & \makecell[r]{0.229 \\ $\pm$0.0075} & \makecell[r]{0.414 \\ $\pm$0.0088} & \makecell[r]{0.685 \\ $\pm$0.0060} \\
+CVSL-RM-none50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_6\_1205\_205643\_epo100\_s740 & \makecell[r]{0.465 \\ $\pm$0.0000} & \makecell[r]{0.558 \\ $\pm$0.0000} & \makecell[r]{0.816 \\ $\pm$0.0000} & \makecell[r]{0.224 \\ $\pm$0.0056} & \makecell[r]{0.418 \\ $\pm$0.0045} & \makecell[r]{0.682 \\ $\pm$0.0051} \\
+CVSL-RM-none50 & pku\_LlamaCtxV18\_AE\_ST\_True\_VAE\_KMEANS\_INITVS\_equal\_INITCTX\_True\_INITVSGR\_False\_VS\_0.0\_CTX\_50.0\_TM\_1.0\_LC\_1.0\_NORM\_none\_DIRCVS\_True\_RUN\_6\_1206\_013042\_epo100\_s316 & \makecell[r]{0.460 \\ $\pm$0.0000} & \makecell[r]{0.561 \\ $\pm$0.0000} & \makecell[r]{0.827 \\ $\pm$0.0000} & \makecell[r]{0.238 \\ $\pm$0.0062} & \makecell[r]{0.430 \\ $\pm$0.0094} & \makecell[r]{0.694 \\ $\pm$0.0067} \\
+\end{longtable}
+
+\end{document}

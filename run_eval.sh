@@ -10,6 +10,8 @@ TASK_TYPE="nlp_based"
 #TASK_TYPE="feature_based" # This one for apollo
 
 SKIP_COMPARE_CHECKPOINTS=True
+PLOT_RESULTS=True
+COMPUTE_CLUSTER_METRICS=True
 DIRECT_VS_BASELINE="pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1204_130756_epo100_s1919"
 KNLPMEANS_BASELINE="pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1204_134724_epo100_s595"
 EXTRA_ARGS=()
@@ -61,13 +63,31 @@ while [[ $# -gt 0 ]]; do
             USE_CPU="$2"
             shift
             ;;
+        --plot_results=*)
+            PLOT_RESULTS="${1#*=}"
+            ;;
+        --plot_results)
+            PLOT_RESULTS="$2"
+            shift
+            ;;
+        --compute_cluster_metrics=*)
+            COMPUTE_CLUSTER_METRICS="${1#*=}"
+            ;;
+        --compute_cluster_metrics)
+            COMPUTE_CLUSTER_METRICS="$2"
+            shift
+            ;;
         --help|-h)
             cat <<'EOF'
-Usage: bash srun_eval.sh [--model=armo|smol|<hf-model>] [--dataset=ultra|pku] [extra eval args...]
+Usage: bash run_eval.sh [--model=armo|smol|<hf-model>] [--dataset=ultra|pku]
+                        [--plot_results=True|False]
+                        [--compute_cluster_metrics=True|False] [extra eval args...]
+Plotting can still produce word clouds when --do_llm_summarization=True.
 
 Examples:
-  bash srun_eval.sh --model=armo --dataset=ultra
-  bash srun_eval.sh --model=smol --dataset=pku --checkpoint_path=run_name
+  bash run_eval.sh --model=armo --dataset=ultra
+  bash run_eval.sh --model=smol --dataset=pku --checkpoint_path=run_name
+  bash run_eval.sh --plot_results=False --compute_cluster_metrics=False
 EOF
             exit 0
             ;;
@@ -105,6 +125,8 @@ if [[ $DATASET_ALIAS == "oasst" ]]; then
     DIRECT_VS_BASELINE="oasst_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1203_153930_epo40_s280"
 fi
 EXTRA_ARGS+=("--task_type=$TASK_TYPE")
+EXTRA_ARGS+=("--plot_results=$PLOT_RESULTS")
+EXTRA_ARGS+=("--compute_cluster_metrics=$COMPUTE_CLUSTER_METRICS")
 
 
 

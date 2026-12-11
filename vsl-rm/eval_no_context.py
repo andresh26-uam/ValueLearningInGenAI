@@ -94,6 +94,14 @@ class EvalArguments(ScriptArguments):
         default=False,
         metadata={"help": "If True, do not analyze alternative checkpoints: ignores compare_checkpoint_paths and never prompts for them."},
     )
+    plot_results: bool = field(
+        default=True,
+        metadata={"help": "If True, write evaluation plots. Word clouds are still written when do_llm_summarization is True."},
+    )
+    compute_cluster_metrics: bool = field(
+        default=True,
+        metadata={"help": "If True, compute and save cluster-specific metrics and clustering-comparison tables."},
+    )
     results_dir: Optional[str] = field(
         default=None,
         metadata={"help": "Path to output CSV file. (Normally saved under .results/script_args.output_dir/script_args.run_name/metrics.csv)"},
@@ -591,7 +599,7 @@ def build_trainer(script_args: EvalArguments, model: MORMForClassification, data
 # (split name, trainer metric prefix); split names match the evaluate_contexts output files.
 CLUSTERING_SPLITS = (("validation", "eval"), ("test", "test"))
 # Clusterings compared across checkpoints. Every available clustering is analyzed per checkpoint.
-COMPARED_CLUSTERINGS = ("value_system",)
+COMPARED_CLUSTERINGS = ("value_system", "context")
 
 
 @dataclass
@@ -725,6 +733,7 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
                 analysis_rows.append({"model": clusterings.name, "clustering": clustering_name,
                                       **analyze_clustering(split_features, labels, reference_labels=reference)})
         _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_clustering_analysis.csv")
+        _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_cluster_analysis.csv")
 
         similarity_rows = []
         for alternative in alternatives:
@@ -737,6 +746,7 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
                     })
         if similarity_rows:
             _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_clustering_similarity.csv")
+            _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_similarity.csv")
 
 
 def main() -> None:
@@ -857,7 +867,7 @@ def main() -> None:
             trainer: CtxMORewardTrainer
 
             value_names = list(dataset.value_keys)
-            if script_args.task_type == "nlp_based":
+            if script_args.compute_cluster_metrics and script_args.task_type == "nlp_based":
                 eval_response_lengths = compute_response_token_lengths(dataset.eval_dataset)
                 test_response_lengths = compute_response_token_lengths(dataset.test_dataset)
             else:
@@ -901,7 +911,7 @@ def main() -> None:
                     gtgr_to_gtvs_agreement_per_cluster = None
                     lrgr_to_gtvs_agreement_per_cluster = None
                     lrgr_to_lrvs_agreement_per_cluster = None
-                    if pairwise_labels is not None:
+                    if script_args.compute_cluster_metrics and pairwise_labels is not None:
                         pairwise_labels_arr = np.asarray(pairwise_labels)
                         m = min(len(pairwise_labels_arr), n_pairs)
                         gtgr_to_gtvs_agreement = compute_value_outcome_agreement(pairwise_labels_arr[:m])
@@ -916,7 +926,7 @@ def main() -> None:
                             if pair_cluster_labels is not None:
                                 lrgr_to_gtvs_agreement_per_cluster = compute_lrgr_to_gtvs_agreement_per_cluster(
                                     pairwise_predictions_arr[:m], pairwise_labels_arr[:m], pair_cluster_labels[:m])
-                    if pairwise_predictions is not None:
+                    if script_args.compute_cluster_metrics and pairwise_predictions is not None:
                         pairwise_predictions_arr = np.asarray(pairwise_predictions)
                         m = min(len(pairwise_predictions_arr), n_pairs)
                         lrgr_to_lrvs_agreement = compute_lrgr_to_lrvs_agreement(pairwise_predictions_arr[:m])
@@ -935,16 +945,17 @@ def main() -> None:
                         "LRGR-To-LRVS": lrgr_to_lrvs_agreement_per_cluster,
                     }
 
-                    plot_groundings_violin(
-                        groundings,
-                        value_names,
-                        os.path.join(script_args.results_dir, f"{split_name}_groundings_violin.png"),
-                        cluster_labels=cluster_labels,
-                        title=f"Grounding predictions ({split_name} set)"
-                        + (" by value-system cluster" if cluster_labels is not None else ""),
-                        value_outcome_agreements=value_outcome_agreements,
-                        value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
-                    )
+                    if script_args.plot_results:
+                        plot_groundings_violin(
+                            groundings,
+                            value_names,
+                            os.path.join(script_args.results_dir, f"{split_name}_groundings_violin.png"),
+                            cluster_labels=cluster_labels,
+                            title=f"Grounding predictions ({split_name} set)"
+                            + (" by value-system cluster" if cluster_labels is not None else ""),
+                            value_outcome_agreements=value_outcome_agreements,
+                            value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
+                        )
 
                     labels_array = np.asarray(split_dataset["labels"])  # (N_pairs, 2, num_values + 1)
                     value_labels = labels_array[:, :, :-1]  # (N_pairs, 2, num_values)
@@ -953,40 +964,41 @@ def main() -> None:
                     if pair_cluster_labels is not None:
                         pair_cluster_labels = pair_cluster_labels[:n_label_pairs]
 
-                    plot_grounding_differences_violin(
-                        groundings,
-                        value_labels,
-                        value_names,
-                        os.path.join(script_args.results_dir, f"{split_name}_groundings_diff_violin.png"),
-                        cluster_labels=cluster_labels,
-                        title=f"Grounding differences, higher-labeled - lower-labeled per value ({split_name} set)"
-                        + (" by value-system cluster" if cluster_labels is not None else ""),
-                        value_outcome_agreements=value_outcome_agreements,
-                        value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
-                    )
-                    plot_grounding_differences_violin_by_overall_score(
-                        groundings,
-                        overall_scores,
-                        value_names,
-                        os.path.join(script_args.results_dir, f"{split_name}_groundings_diff_by_overall_score_violin.png"),
-                        cluster_labels=cluster_labels,
-                        title=f"Grounding differences, preferred - non-preferred by overall score ({split_name} set)"
-                        + (" by value-system cluster" if cluster_labels is not None else ""),
-                        value_outcome_agreements=value_outcome_agreements,
-                        value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
-                    )
+                    if script_args.plot_results:
+                        plot_grounding_differences_violin(
+                            groundings,
+                            value_labels,
+                            value_names,
+                            os.path.join(script_args.results_dir, f"{split_name}_groundings_diff_violin.png"),
+                            cluster_labels=cluster_labels,
+                            title=f"Grounding differences, higher-labeled - lower-labeled per value ({split_name} set)"
+                            + (" by value-system cluster" if cluster_labels is not None else ""),
+                            value_outcome_agreements=value_outcome_agreements,
+                            value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
+                        )
+                        plot_grounding_differences_violin_by_overall_score(
+                            groundings,
+                            overall_scores,
+                            value_names,
+                            os.path.join(script_args.results_dir, f"{split_name}_groundings_diff_by_overall_score_violin.png"),
+                            cluster_labels=cluster_labels,
+                            title=f"Grounding differences, preferred - non-preferred by overall score ({split_name} set)"
+                            + (" by value-system cluster" if cluster_labels is not None else ""),
+                            value_outcome_agreements=value_outcome_agreements,
+                            value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
+                        )
 
-                    plot_label_differences_violin(
-                        value_labels[:n_label_pairs],
-                        overall_scores[:n_label_pairs],
-                        value_names,
-                        os.path.join(script_args.results_dir, f"{split_name}_label_diff_violin.png"),
-                        cluster_labels=pair_cluster_labels,
-                        title=f"Ground-truth value label differences, preferred - non-preferred by overall score ({split_name} set)"
-                        + (" by value-system cluster" if pair_cluster_labels is not None else ""),
-                        value_outcome_agreements=value_outcome_agreements,
-                        value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
-                    )
+                        plot_label_differences_violin(
+                            value_labels[:n_label_pairs],
+                            overall_scores[:n_label_pairs],
+                            value_names,
+                            os.path.join(script_args.results_dir, f"{split_name}_label_diff_violin.png"),
+                            cluster_labels=pair_cluster_labels,
+                            title=f"Ground-truth value label differences, preferred - non-preferred by overall score ({split_name} set)"
+                            + (" by value-system cluster" if pair_cluster_labels is not None else ""),
+                            value_outcome_agreements=value_outcome_agreements,
+                            value_outcome_agreements_per_cluster=value_outcome_agreements_per_cluster,
+                        )
             print("Starting context evaluation...")
             output = trainer.evaluate_contexts(eval_dataset=dataset.eval_dataset,
                                                 test_dataset=dataset.test_dataset,
@@ -998,14 +1010,17 @@ def main() -> None:
                                                value_names=value_names,
                                                eval_response_lengths=eval_response_lengths,
                                                test_response_lengths=test_response_lengths,
+                                               plot_results=script_args.plot_results,
+                                               compute_cluster_metrics=script_args.compute_cluster_metrics,
                                                do_llm_summarization=script_args.do_llm_summarization,
                                                llm_provider=script_args.llm_provider)
             print("Saving context evaluation...")
             save_context_evaluation(output, output_dir=script_args.results_dir)
 
-            evaluate_clusterings(script_args, model, tokenizer, dataset,
-                                 {"validation": others_eval, "test": others_test},
-                                 alternatives_cache)
+            if script_args.compute_cluster_metrics:
+                evaluate_clusterings(script_args, model, tokenizer, dataset,
+                                     {"validation": others_eval, "test": others_test},
+                                     alternatives_cache)
         elif script_args.compare_checkpoint_paths:
             print(f"Warning: {script_args.checkpoint_path} is a NO_CONTEXT model (no clustering); skipping the clustering comparison.")
 

@@ -305,6 +305,7 @@ class BasePairwisePreferenceDataset():
         #self.eval_dataset = self.eval_dataset.select(range(min(len(self.train_dataset), 50)))
         #self.get_all_contexts_embeddings()
         
+        
 
     def calculate_features(self, recalculate_features, use_context, fe_kwargs, batch_size=12, num_proc=4):
 

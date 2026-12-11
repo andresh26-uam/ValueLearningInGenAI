@@ -7,5 +7,7 @@
 # CPU allocations should pass --mem and --cpus-per-task instead.
 #SBATCH --time=100:00:00
 
-CONFIG_FILE = "pku_vsl_ctx_complete.json"
-exec python vsl-rm/analyze.py --json_file "analysis_config/${CONFIG_FILE}"
+set -euo pipefail
+
+config_file="pku_vsl_ctx_complete.json"
+exec python vsl-rm/analyze.py --json_file "analysis_config/${config_file}"
