@@ -166,11 +166,14 @@ def plot_cluster_word_clouds(texts, labels, output_path: str, clustering_name: s
         title_words = ", ".join(popular_words) or f"Cluster {cluster_label}"
         if use_llm_categories and label_names is not None:
             title_words = label_names.get(cluster_label, title_words)
-        title = f"{clustering_name}, {title_words} (n={cluster_size})"
+        if clustering_name != "value_system":
+            title = f"{clustering_name}, {title_words} (n={cluster_size})"
+        else:
+            title = f"{title_words} (n={cluster_size})"
         if average_vs is not None:
             average_vs_text = ", ".join(
                 f"{weight:.3f}" for weight in np.ravel(average_vs))
-            title += f"\nmean predicted VS: [{average_vs_text}]"
+            title += f"\nVS: [{average_vs_text}]"
         clean_titles.append(title)
         if cluster_metrics is not None and cluster_label in cluster_metrics:
             for line in _coherence_and_representativeness_title_lines(cluster_metrics[cluster_label]):
@@ -232,7 +235,11 @@ def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], valu
         axis.set_ylabel("accuracy")
         label_text = f"Cluster {cluster_label}" if isinstance(
             cluster_label, (int, np.integer)) else str(cluster_label)
-        title = f"{clustering_name}, {label_text} (n={metrics.get('size', 0)})"
+        if clustering_name != "value_system":
+            title = f"{clustering_name}, {label_text} (n={metrics.get('size', 0)})"
+        else:
+            title = f"{label_text} (n={metrics.get('size', 0)})"
+        
         if clean_output_path is not None:
             if cluster_value_systems is None or cluster_label not in cluster_value_systems:
                 raise ValueError(

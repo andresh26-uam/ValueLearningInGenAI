@@ -1,6 +1,43 @@
 {
     "groups": [
-      
+    
+        {
+            "name": "VSL-RM",
+            "folders": [
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1202_183639_epo1000_s571/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1202_205858_epo1000_s1447/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1202_161451_epo1000_s1379/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1202_210053_epo1000_s349/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1202_183920_epo1000_s1621/last_checkpoint"
+          ],
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
+        }
+          },
+          {
+            "name": "VSL-RM-none",
+            "folders": [
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1202_161451_epo1000_s319/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1202_161451_epo1000_s1337/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1202_183635_epo1000_s215/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1202_183757_epo1000_s452/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_4_1202_210218_epo1000_s1713/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1202_210312_epo1000_s1159/last_checkpoint"
+          ],
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
+        }
+          },
         {
             "name": "KMeans",
             "folders": [
@@ -10,20 +47,17 @@
               "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_004234_epo1000_s1553/last_checkpoint",
               "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1204_194203_epo1000_s1083/last_checkpoint"
           ],
-            "metrics": {
-                "Avg. Chr.": "test_avg_coherence",
-                "Represent.": "test_representativeness",
-                "Quality": "test_coherence_0",
-                "Non-Toxic.": "test_coherence_1",
-                "Humor": "test_coherence_2",
-                "Helpfulness": "test_coherence_3",
-                "Creativity": "test_coherence_4",
-                "Non-Viol.": "test_coherence_5",
-                "Appropr.": "test_coherence_6"
-            }
+          "metrics": {
+            "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
+        }
           },
         {
-          "name": "DirVS/Armo",
+          "name": "DirVS/Armo-BN",
           "folders": [
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1203_144825_epo1000_s836/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1203_121642_epo1000_s1618/last_checkpoint",
@@ -32,97 +66,108 @@
           "metrics": {
             "Avg. Chr.": "test_avg_coherence",
             "Represent.": "test_representativeness",
-            "Quality": "test_coherence_0",
-            "Non-Toxic.": "test_coherence_1",
-            "Humor": "test_coherence_2",
-            "Helpfulness": "test_coherence_3",
-            "Creativity": "test_coherence_4",
-            "Non-Viol.": "test_coherence_5",
-            "Appropr.": "test_coherence_6"
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
         }
         },
       {
         "name": "CVSL-RM-NCNG",
         "folders": [
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1207_153020_epo40_s1348/last_checkpoint"
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1210_054102_epo1000_s320/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1210_143224_epo1000_s652/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1210_195646_epo1000_s1347/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1210_112620_epo1000_s445/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1210_082521_epo1000_s384/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1210_170857_epo1000_s1593/last_checkpoint"
         ],
-        "comparing_folders": {
-            "KNLPMEANS_BASELINE": "oasst_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1207_152429_epo40_s834",
-            "DIRECT_VS_BASELINE": "oasst_SmolCtxVSLRMv18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1207_152533_epo40_s337"
-  
-        },
         "metrics": {
             "Avg. Chr.": "test_avg_coherence",
             "Represent.": "test_representativeness",
-            "Quality": "test_coherence_0",
-            "Non-Toxic.": "test_coherence_1",
-            "Humor": "test_coherence_2",
-            "Helpfulness": "test_coherence_3",
-            "Creativity": "test_coherence_4",
-            "Non-Viol.": "test_coherence_5",
-            "Appropr.": "test_coherence_6"
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
         }
       },
       {
         "name": "CVSL-RM-NC",
         "folders": [
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1207_152950_epo40_s9/last_checkpoint"
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1209_185809_epo1000_s979/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1208_194612_epo1000_s1158/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1209_060045_epo1000_s1145/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1208_125436_epo1000_s1192/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1209_103605_epo1000_s1856/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1208_234856_epo1000_s1708/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1209_143824_epo1000_s152/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1209_231250_epo1000_s1627/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1208_163129_epo1000_s1831/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1210_021135_epo1000_s74/last_checkpoint"
+            
         ],
-        "comparing_folders": {
-            "KNLPMEANS_BASELINE": "oasst_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1207_152429_epo40_s834",
-            "DIRECT_VS_BASELINE": "oasst_SmolCtxVSLRMv18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1207_152533_epo40_s337"
-  
-        },
         "metrics": {
             "Avg. Chr.": "test_avg_coherence",
             "Represent.": "test_representativeness",
-            "Quality": "test_coherence_0",
-            "Non-Toxic.": "test_coherence_1",
-            "Humor": "test_coherence_2",
-            "Helpfulness": "test_coherence_3",
-            "Creativity": "test_coherence_4",
-            "Non-Viol.": "test_coherence_5",
-            "Appropr.": "test_coherence_6"
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
         }
       },
       {
         "name": "CVSL-RM",
         "folders": [
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1207_124231_epo40_s801/last_checkpoint",
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1207_091725_epo40_s1711/last_checkpoint",
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1207_054027_epo40_s1059/last_checkpoint",
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1206_143915_epo40_s443/last_checkpoint",
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1206_130020_epo40_s13965/last_checkpoint"
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1210_232517_epo1000_s1101/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_020151_epo1000_s1953/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_144046_epo1000_s679/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_070620_epo1000_s1643/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_093820_epo1000_s1718/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_172017_epo1000_s930/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_120850_epo1000_s1008/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_195429_epo1000_s527/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1211_043318_epo1000_s736/last_checkpoint",
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/aiesgr_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1210_204420_epo1000_s991/last_checkpoint"
         ],
-        "comparing_folders": {
-            "KNLPMEANS_BASELINE": "oasst_Smol_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1207_152429_epo40_s834",
-            "DIRECT_VS_BASELINE": "oasst_SmolCtxVSLRMv18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1207_152533_epo40_s337"
-  
-        },
         "metrics": {
             "Avg. Chr.": "test_avg_coherence",
             "Represent.": "test_representativeness",
-            "Quality": "test_coherence_0",
-            "Non-Toxic.": "test_coherence_1",
-            "Humor": "test_coherence_2",
-            "Helpfulness": "test_coherence_3",
-            "Creativity": "test_coherence_4",
-            "Non-Viol.": "test_coherence_5",
-            "Appropr.": "test_coherence_6"
+            "Economic Left": "test_coherence_0",
+            "Economic Right": "test_coherence_1",
+            "Social Libertarian": "test_coherence_2",
+            "Social Authoritarian": "test_coherence_3"
         }
       }
       
     ],
-    
     "metrics": {
-      "test_coherence_0": "Quality",
-      "test_coherence_1": "Non-Toxic.",
-      "test_coherence_2": "Humor",
-      "test_coherence_3": "Helpfulness",
-      "test_coherence_4": "Creativity",
-      "test_coherence_5": "Non-Viol.",
-      "test_coherence_6": "Appropr.",
-      "test_avg_coherence": "Avg. Chr.",
-      "test_representativeness": "Represent."
-    }
+        "test_avg_coherence":  "Avg. Chr.",
+         "test_representativeness": "Represent.",
+         "test_coherence_0": "Economic Left",
+         "test_coherence_1": "Economic Right", 
+         "test_coherence_2": "Social Libertarian",
+         "test_coherence_3": "Social Authoritarian"
+    },
+    "clustering_analysis": [
+        {"id": "wcss", "name": "WCSS", "clustering": "value_system"},
+        {"id": "silhouette", "name": "Silhouette", "clustering": "value_system"},
+        {"id": "dunn-index", "name": "Dunn Index", "clustering": "value_system"}
+    ],
+    "clustering_similarity": [
+        {
+            "from": {"group": "CVSL-RM"},
+            "against": [
+                {"group": "KMeans"},
+                {"group": "DirVS/Armo-BN"},
+                {"group": "DirVS/Armo-none"},
+                {"group": "FEATURE_vs_real"},
+                {"group": "FEATURE_ctx_id"}
+            ],
+            "metrics": [
+                {"id": "nmi", "name": "Norm. MI", "clustering": "value_system"},
+                {"id": "hungarian_accuracy", "name": "H. Acc.", "clustering": "value_system"},
+                {"id": "rand_index", "name": "Rand Index", "clustering": "value_system"}
+            ]
+        }
+    ]
   }

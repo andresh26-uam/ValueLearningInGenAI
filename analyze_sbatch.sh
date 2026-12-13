@@ -9,5 +9,5 @@
 
 set -euo pipefail
 
-config_file="pku_vsl_ctx_complete.json"
+config_file="oasst_vsl_ctx_complete_eval.json"
 exec python vsl-rm/analyze.py --json_file "analysis_config/${config_file}"

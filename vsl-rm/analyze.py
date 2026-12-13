@@ -60,6 +60,16 @@ class SimilarityColumn:
         return f"{self.against_group}: {self.metric.label}"
 
 
+@dataclass(frozen=True)
+class SimilarityObservation:
+    source_group: str
+    source_folder: Path
+    against_group: str
+    against_folder: Path
+    metric: ClusterMetricDefinition
+    value: float
+
+
 def _latex_escape(value: str) -> str:
     replacements = {
         "\\": r"\textbackslash{}",
@@ -765,9 +775,11 @@ def _collect_similarity_values(
 ) -> tuple[
     list[SimilarityColumn],
     dict[tuple[str, Path], dict[SimilarityColumn, list[float]]],
+    list[SimilarityObservation],
 ]:
     columns = []
     values_by_run: dict[tuple[str, Path], dict[SimilarityColumn, list[float]]] = {}
+    observations = []
     for source_group, against_group, metrics in comparisons:
         for metric in metrics:
             column = SimilarityColumn(against_group.label, metric)
@@ -801,13 +813,13 @@ def _collect_similarity_values(
                         ).as_posix()
                     except ValueError:
                         against_ref = against_folder.as_posix()
+                    target_scores = metric_rows["other"].astype(str).map(
+                        lambda model_ref: _path_suffix_score(model_ref, against_ref)
+                    )
+                    if target_scores.empty or target_scores.max() < 2:
+                        continue
                     against_rows = metric_rows.loc[
-                        metric_rows["other"].astype(str).map(
-                            lambda model_ref: _path_suffix_score(
-                                model_ref, against_ref
-                            )
-                            >= 2
-                        )
+                        target_scores == target_scores.max()
                     ]
                     numeric_values = pd.to_numeric(
                         against_rows[column_name], errors="coerce"
@@ -819,7 +831,18 @@ def _collect_similarity_values(
                     run_values.setdefault(SimilarityColumn(against_group.label, metric), []).extend(
                         float(value) for value in numeric_values
                     )
-    return columns, values_by_run
+                    observations.extend(
+                        SimilarityObservation(
+                            source_group.label,
+                            source_folder,
+                            against_group.label,
+                            against_folder,
+                            metric,
+                            float(value),
+                        )
+                        for value in numeric_values
+                    )
+    return columns, values_by_run, observations
 
 
 def _group_column(group: GroupMetrics, source_name: str) -> Optional[pd.Series]:
@@ -977,7 +1000,8 @@ def _cluster_analysis_summary_table(
 def _similarity_tables(
     columns: list[SimilarityColumn],
     values_by_run: dict[tuple[str, Path], dict[SimilarityColumn, list[float]]],
-) -> tuple[str, str]:
+    observations: list[SimilarityObservation],
+) -> tuple[str, str, str]:
     group_names = list(dict.fromkeys(group_name for group_name, _ in values_by_run))
     rendered_column_labels = {column: column.label for column in columns}
     label_counts: dict[str, int] = {}
@@ -988,11 +1012,45 @@ def _similarity_tables(
             rendered_column_labels[column] = (
                 f"{column.label} ({column.metric.clustering.replace('_', ' ')})"
             )
+    pair_lines = [
+        r"\begin{longtable}{llllllr}",
+        r"\caption{Pairwise clustering similarity for each source--target checkpoint pair.}\label{tab:clustering-similarity-pairs}\\",
+        r"\toprule",
+        r"From method & Source run & Against method & Target run & Clustering & Metric & Value \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"From method & Source run & Against method & Target run & Clustering & Metric & Value \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    for observation in observations:
+        pair_lines.append(
+            _latex_row(
+                [
+                    _latex_escape(observation.source_group),
+                    _latex_escape(observation.source_folder.parent.name),
+                    _latex_escape(observation.against_group),
+                    _latex_escape(observation.against_folder.parent.name),
+                    _latex_escape(observation.metric.clustering.replace("_", " ")),
+                    _latex_escape(observation.metric.label),
+                    _format_number(observation.value, decimals=6),
+                ]
+            )
+        )
+    if not observations:
+        pair_lines.append(
+            r"\multicolumn{7}{l}{No pairwise similarity data available} \\"
+        )
+    pair_lines.append(r"\end{longtable}")
+
     global_lines = [
         r"\begin{table}[p]",
         r"\centering",
         r"\small",
-        r"\caption{Group-level checkpoint-to-checkpoint clustering similarity. The standard deviation is the pooled sample SD across all available source--target checkpoint pairs, using the within-run and between-run sum-of-squares decomposition.}",
+        r"\caption{Group-level clustering similarity. The mean and sample SD summarize all available source--target checkpoint pairs. The SD uses the within-source-run and between-source-run sums-of-squares decomposition.}",
         r"\label{tab:clustering-similarity-summary}",
         r"\resizebox{\textwidth}{!}{%",
         rf"\begin{{tabular}}{{{'l' + 'r' * len(columns)}}}",
@@ -1050,7 +1108,11 @@ def _similarity_tables(
             r"\multicolumn{" + str(len(columns) + 2) + r"}{l}{No per-run similarity data available} \\"
         )
     auxiliary_lines.append(r"\end{longtable}")
-    return "\n".join(global_lines), "\n".join(auxiliary_lines)
+    return (
+        "\n".join(pair_lines),
+        "\n".join(auxiliary_lines),
+        "\n".join(global_lines),
+    )
 
 
 def _weights_table(groups: list[GroupMetrics], weight_definitions: list[MetricDefinition]) -> str:
@@ -1203,6 +1265,7 @@ def _build_document(
     similarity_values_by_run: Optional[
         dict[tuple[str, Path], dict[SimilarityColumn, list[float]]]
     ] = None,
+    similarity_observations: Optional[list[SimilarityObservation]] = None,
 ) -> str:
     sections = [
         r"\section*{Summary}",
@@ -1235,14 +1298,20 @@ def _build_document(
             ])
 
     if similarity_columns:
-        global_similarity_table, per_run_similarity_table = _similarity_tables(
+        (
+            pairwise_similarity_table,
+            per_run_similarity_table,
+            global_similarity_table,
+        ) = _similarity_tables(
             similarity_columns,
             similarity_values_by_run or {},
+            similarity_observations or [],
         )
         sections.extend([
             r"\section*{Clustering similarity}",
-            global_similarity_table,
+            pairwise_similarity_table,
             per_run_similarity_table,
+            global_similarity_table,
         ])
 
     body = "\n\n".join(sections)
@@ -1324,7 +1393,11 @@ def main() -> None:
         cluster_metric_definitions,
         results_root,
     )
-    similarity_columns, similarity_values_by_run = _collect_similarity_values(
+    (
+        similarity_columns,
+        similarity_values_by_run,
+        similarity_observations,
+    ) = _collect_similarity_values(
         similarity_comparisons,
         results_root,
     )
@@ -1336,6 +1409,7 @@ def main() -> None:
         cluster_metric_definitions,
         similarity_columns,
         similarity_values_by_run,
+        similarity_observations,
     )
 
     output_path = args.output_tex
