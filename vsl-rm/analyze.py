@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -65,9 +66,16 @@ class SimilarityObservation:
     source_group: str
     source_folder: Path
     against_group: str
-    against_folder: Path
+    against_folder: Optional[Path]
     metric: ClusterMetricDefinition
     value: float
+
+
+@dataclass(frozen=True)
+class FeatureClusteringDefinition:
+    reference: str
+    feature: str
+    clustering: str
 
 
 def _latex_escape(value: str) -> str:
@@ -163,6 +171,56 @@ def _matching_group_labels(reference: str, labels: list[str]) -> list[str]:
     ]
 
 
+def _feature_clustering_definition(reference: str) -> Optional[FeatureClusteringDefinition]:
+    match = re.fullmatch(r"FEATURE_(.+)_TYPE_(value_system|context)", reference, re.IGNORECASE)
+    if match is None:
+        return None
+    clustering = match.group(2).casefold()
+    canonical_reference = f"FEATURE_{match.group(1)}_TYPE_{clustering}"
+    return FeatureClusteringDefinition(canonical_reference, match.group(1), clustering)
+
+
+def _feature_clustering_definitions(payload: object) -> list[FeatureClusteringDefinition]:
+    if not isinstance(payload, dict):
+        return []
+    definitions = []
+    seen = set()
+    for comparison in payload.get("clustering_similarity", []):
+        if not isinstance(comparison, dict):
+            continue
+        references = comparison.get("against", [])
+        if isinstance(references, (str, dict)):
+            references = [references]
+        for reference in references:
+            name = _group_reference_name(reference)
+            definition = (
+                _feature_clustering_definition(name)
+                if name is not None
+                else None
+            )
+            if definition is not None and definition.reference not in seen:
+                seen.add(definition.reference)
+                definitions.append(definition)
+    return definitions
+
+
+def _feature_cluster_metric_definitions(
+    metric_definitions: list[ClusterMetricDefinition],
+    feature_definitions: list[FeatureClusteringDefinition],
+) -> list[ClusterMetricDefinition]:
+    derived = [
+        ClusterMetricDefinition(
+            metric.source,
+            f"{metric.label} ({feature.feature})",
+            feature.reference,
+        )
+        for feature in feature_definitions
+        for metric in metric_definitions
+        if metric.clustering == feature.clustering
+    ]
+    return [*metric_definitions, *derived]
+
+
 def _cluster_metric_definitions(payload: object, key: str) -> list[ClusterMetricDefinition]:
     if not isinstance(payload, dict):
         return []
@@ -182,9 +240,6 @@ def _cluster_metric_definitions(payload: object, key: str) -> list[ClusterMetric
                 f"{key} entry {index} must define 'id', 'name', and 'clustering'"
             )
         clustering = str(clustering)
-        if clustering.casefold().startswith("feature_"):
-            print(f"Skipping unsupported feature clustering metric: {source}")
-            continue
         if clustering not in {"value_system", "context"}:
             raise ValueError(
                 f"Unsupported clustering type '{clustering}' in {key} entry {index}"
@@ -234,7 +289,7 @@ def _comparison_targets_by_source(payload: object) -> dict[str, list[str]]:
         raw_against = comparison.get("against", [])
         if isinstance(raw_against, (str, dict)):
             raw_against = [raw_against]
-        target_labels = []
+        target_labels: list[str] = []
         for reference in raw_against:
             name = _group_reference_name(reference)
             if name is None or name.casefold().startswith("feature_"):
@@ -260,10 +315,72 @@ def _comparison_targets_by_source(payload: object) -> dict[str, list[str]]:
     return target_paths_by_source
 
 
+def _feature_targets_by_source(
+    payload: object,
+    results_root: Optional[Path] = None,
+) -> dict[str, list[FeatureClusteringDefinition]]:
+    config_groups = _config_groups(payload)
+    labels = [_group_label(item) for item in config_groups]
+    groups_by_label = dict(zip(labels, config_groups))
+    feature_targets_by_source: dict[str, list[FeatureClusteringDefinition]] = {}
+    if not isinstance(payload, dict):
+        return feature_targets_by_source
+
+    for comparison in payload.get("clustering_similarity", []):
+        if not isinstance(comparison, dict):
+            continue
+        raw_from = comparison.get("from", [])
+        if isinstance(raw_from, (str, dict)):
+            raw_from = [raw_from]
+        source_labels = []
+        for reference in raw_from:
+            name = _group_reference_name(reference)
+            if name is not None and not name.casefold().startswith("feature_"):
+                source_labels.extend(_matching_group_labels(name, labels))
+
+        raw_against = comparison.get("against", [])
+        if isinstance(raw_against, (str, dict)):
+            raw_against = [raw_against]
+        feature_targets = []
+        for reference in raw_against:
+            name = _group_reference_name(reference)
+            definition = (
+                _feature_clustering_definition(name)
+                if name is not None
+                else None
+            )
+            if definition is not None and definition not in feature_targets:
+                feature_targets.append(definition)
+
+        for source_label in source_labels:
+            folders = (
+                groups_by_label[source_label].get("folders")
+                or groups_by_label[source_label].get("paths")
+                or groups_by_label[source_label].get("folder")
+                or []
+            )
+            if isinstance(folders, (str, Path)):
+                folders = [folders]
+            for folder in folders:
+                source_key = _folder_reference_key(folder, results_root)
+                targets = feature_targets_by_source.setdefault(source_key, [])
+                for feature_target in feature_targets:
+                    if feature_target not in targets:
+                        targets.append(feature_target)
+
+    return feature_targets_by_source
+
+
 def _similarity_comparisons(
     payload: object,
     groups: list[GroupDefinition],
-) -> list[tuple[GroupDefinition, GroupDefinition, list[ClusterMetricDefinition]]]:
+) -> list[
+    tuple[
+        GroupDefinition,
+        GroupDefinition | FeatureClusteringDefinition,
+        list[ClusterMetricDefinition],
+    ]
+]:
     if not isinstance(payload, dict):
         return []
     labels = [group.label for group in groups]
@@ -293,8 +410,9 @@ def _similarity_comparisons(
             name = _group_reference_name(reference)
             if name is None:
                 continue
-            if name.casefold().startswith("feature_"):
-                print(f"Skipping unsupported feature clustering comparison: {name}")
+            feature_target = _feature_clustering_definition(name)
+            if feature_target is not None:
+                target_labels.append(feature_target)
                 continue
             matches = _matching_group_labels(name, labels)
             if not matches:
@@ -305,7 +423,19 @@ def _similarity_comparisons(
         metrics = _cluster_metric_definitions(raw_metric_payload, "clustering_similarity")
         for source_label in source_labels:
             for target_label in target_labels:
-                if source_label != target_label:
+                if isinstance(target_label, FeatureClusteringDefinition):
+                    if any(
+                        metric.clustering != target_label.clustering
+                        for metric in metrics
+                    ):
+                        raise ValueError(
+                            f"Similarity metrics for {target_label.reference} "
+                            f"must use clustering='{target_label.clustering}'."
+                        )
+                    comparisons.append(
+                        (groups_by_label[source_label], target_label, metrics)
+                    )
+                elif source_label != target_label:
                     comparisons.append(
                         (groups_by_label[source_label], groups_by_label[target_label], metrics)
                     )
@@ -325,7 +455,11 @@ def _checkpoint_argument(folder: str | Path) -> str:
     return Path(folder).as_posix()
 
 
-def _run_evaluation(raw_folder: str, comparing_folders: object = None) -> None:
+def _run_evaluation(
+    raw_folder: str,
+    comparing_folders: object = None,
+    comparing_features: Optional[list[FeatureClusteringDefinition]] = None,
+) -> None:
     project_root = Path(__file__).resolve().parents[1]
     checkpoint_path = _checkpoint_argument(raw_folder)
     namemodel = "llama" if "llama" in checkpoint_path.lower() else "smol" if "smol" in checkpoint_path.lower() else None
@@ -352,6 +486,13 @@ def _run_evaluation(raw_folder: str, comparing_folders: object = None) -> None:
         command.extend(["--skip_compare_checkpoints=False"])
     else:
         command.extend(["--skip_compare_checkpoints=True"])
+    if comparing_features:
+        command.extend(
+            [
+                "--compare_feature_clusterings",
+                *(feature.reference for feature in comparing_features),
+            ]
+        )
     
     subprocess.run(command, cwd=project_root, check=True)
 
@@ -409,6 +550,9 @@ def _load_groups_from_json(
     json_file: Path,
     results_root: Path,
     comparison_targets_by_source: Optional[dict[str, list[str]]] = None,
+    feature_targets_by_source: Optional[
+        dict[str, list[FeatureClusteringDefinition]]
+    ] = None,
 ) -> list[GroupDefinition]:
     payload = json.loads(json_file.read_text(encoding="utf-8"))
     if isinstance(payload, dict):
@@ -452,7 +596,14 @@ def _load_groups_from_json(
                         comparison_folders = comparison_targets_by_source[source_key]
                     else:
                         comparison_folders = item.get("comparing_folders")
-                    _run_evaluation(str(raw_folder), comparison_folders)
+                    feature_targets = (
+                        feature_targets_by_source.get(source_key, [])
+                        if feature_targets_by_source
+                        else []
+                    )
+                    _run_evaluation(
+                        str(raw_folder), comparison_folders, feature_targets
+                    )
                     resolved = _resolve_metrics_folder(candidate)
                     if resolved is None:
                         matching_checkpoints = [
@@ -503,24 +654,39 @@ def _ensure_cluster_analysis_outputs(
     groups: list[GroupDefinition],
     results_root: Path,
     comparison_targets_by_source: dict[str, list[str]],
+    feature_targets_by_source: dict[str, list[FeatureClusteringDefinition]],
     cluster_metric_definitions: list[ClusterMetricDefinition],
     similarity_comparisons: list[
-        tuple[GroupDefinition, GroupDefinition, list[ClusterMetricDefinition]]
+        tuple[
+            GroupDefinition,
+            GroupDefinition | FeatureClusteringDefinition,
+            list[ClusterMetricDefinition],
+        ]
     ],
 ) -> None:
     if not RUN_EVAL_COMPUTE_CLUSTER_METRICS:
         return
 
     similarity_requirements: dict[
-        str, list[tuple[str, ClusterMetricDefinition]]
+        str, list[tuple[str | FeatureClusteringDefinition, ClusterMetricDefinition]]
     ] = {}
     for source_group, against_group, metrics in similarity_comparisons:
         for source_folder in source_group.folders:
             source_key = _folder_reference_key(source_folder, results_root)
             requirements = similarity_requirements.setdefault(source_key, [])
-            for against_folder in against_group.folders:
+            targets = (
+                [against_group]
+                if isinstance(against_group, FeatureClusteringDefinition)
+                else against_group.folders
+            )
+            for against_target in targets:
                 for metric in metrics:
-                    requirement = (str(against_folder), metric)
+                    requirement = (
+                        against_target
+                        if isinstance(against_target, FeatureClusteringDefinition)
+                        else str(against_target),
+                        metric,
+                    )
                     if requirement not in requirements:
                         requirements.append(requirement)
 
@@ -537,6 +703,7 @@ def _ensure_cluster_analysis_outputs(
             similarity_csv = folder / "test_similarity.csv"
             legacy_similarity_csv = folder / "test_clustering_similarity.csv"
             compare_paths = comparison_targets_by_source.get(folder_key, [])
+            compare_features = feature_targets_by_source.get(folder_key, [])
             analysis_csv = next(
                 (
                     path
@@ -559,7 +726,7 @@ def _ensure_cluster_analysis_outputs(
                 ),
                 None,
             )
-            needs_similarity = bool(compare_paths) and (
+            needs_similarity = bool(compare_paths or compare_features) and (
                 existing_similarity_csv is None
                 or not _similarity_csv_is_complete(
                     existing_similarity_csv,
@@ -568,8 +735,13 @@ def _ensure_cluster_analysis_outputs(
                     results_root,
                 )
             )
-            if needs_cluster_analysis or needs_similarity:
-                _run_evaluation(folder_key, compare_paths)
+            needs_feature_values = bool(compare_features) and not (
+                _feature_cluster_values_complete(
+                    folder / "test_feature_clusters.csv", compare_features
+                )
+            )
+            if needs_cluster_analysis or needs_similarity or needs_feature_values:
+                _run_evaluation(folder_key, compare_paths, compare_features)
 
 
 def _cluster_analysis_csv_is_complete(
@@ -596,7 +768,9 @@ def _cluster_analysis_csv_is_complete(
 
 def _similarity_csv_is_complete(
     csv_path: Path,
-    requirements: list[tuple[str, ClusterMetricDefinition]],
+    requirements: list[
+        tuple[str | FeatureClusteringDefinition, ClusterMetricDefinition]
+    ],
     source_folder: Path,
     results_root: Path,
 ) -> bool:
@@ -608,13 +782,21 @@ def _similarity_csv_is_complete(
     source_rows = _source_model_rows(
         frame.rename(columns={"main": "model"}), source_folder, results_root
     )
-    for target_path, metric in requirements:
+    for target, metric in requirements:
         column = _metric_column(source_rows, metric.source)
         if column is None:
             return False
+        if isinstance(target, FeatureClusteringDefinition):
+            target_rows = source_rows.loc[
+                (source_rows["other"].astype(str) == target.reference)
+                & (source_rows["clustering"].astype(str) == target.clustering)
+            ]
+            if pd.to_numeric(target_rows[column], errors="coerce").notna().sum() == 0:
+                return False
+            continue
         target_rows = source_rows.loc[
             source_rows["other"].astype(str).map(
-                lambda other: _path_suffix_score(other, target_path) >= 2
+                lambda other: _path_suffix_score(other, target) >= 2
             )
             & (source_rows["clustering"].astype(str) == metric.clustering)
         ]
@@ -770,7 +952,13 @@ def _similarity_csv(folder: Path) -> Optional[Path]:
 
 
 def _collect_similarity_values(
-    comparisons: list[tuple[GroupDefinition, GroupDefinition, list[ClusterMetricDefinition]]],
+    comparisons: list[
+        tuple[
+            GroupDefinition,
+            GroupDefinition | FeatureClusteringDefinition,
+            list[ClusterMetricDefinition],
+        ]
+    ],
     results_root: Path,
 ) -> tuple[
     list[SimilarityColumn],
@@ -782,7 +970,12 @@ def _collect_similarity_values(
     observations = []
     for source_group, against_group, metrics in comparisons:
         for metric in metrics:
-            column = SimilarityColumn(against_group.label, metric)
+            against_label = (
+                against_group.reference
+                if isinstance(against_group, FeatureClusteringDefinition)
+                else against_group.label
+            )
+            column = SimilarityColumn(against_label, metric)
             if column not in columns:
                 columns.append(column)
         for source_folder in source_group.folders:
@@ -802,6 +995,36 @@ def _collect_similarity_values(
             for metric in metrics:
                 column_name = _metric_column(source_rows, metric.source)
                 if column_name is None or "clustering" not in source_rows.columns:
+                    continue
+                if isinstance(against_group, FeatureClusteringDefinition):
+                    feature_rows = source_rows.loc[
+                        (source_rows["other"].astype(str) == against_group.reference)
+                        & (
+                            source_rows["clustering"].astype(str)
+                            == against_group.clustering
+                        )
+                    ]
+                    numeric_values = pd.to_numeric(
+                        feature_rows[column_name], errors="coerce"
+                    ).dropna()
+                    if numeric_values.empty:
+                        continue
+                    key = (source_group.label, source_folder)
+                    run_values = values_by_run.setdefault(key, {})
+                    run_values.setdefault(column, []).extend(
+                        float(value) for value in numeric_values
+                    )
+                    observations.extend(
+                        SimilarityObservation(
+                            source_group.label,
+                            source_folder,
+                            against_label,
+                            None,
+                            metric,
+                            float(value),
+                        )
+                        for value in numeric_values
+                    )
                     continue
                 metric_rows = source_rows.loc[
                     source_rows["clustering"].astype(str) == metric.clustering
@@ -828,14 +1051,14 @@ def _collect_similarity_values(
                         continue
                     key = (source_group.label, source_folder)
                     run_values = values_by_run.setdefault(key, {})
-                    run_values.setdefault(SimilarityColumn(against_group.label, metric), []).extend(
+                    run_values.setdefault(column, []).extend(
                         float(value) for value in numeric_values
                     )
                     observations.extend(
                         SimilarityObservation(
                             source_group.label,
                             source_folder,
-                            against_group.label,
+                            against_label,
                             against_folder,
                             metric,
                             float(value),
@@ -1033,7 +1256,11 @@ def _similarity_tables(
                     _latex_escape(observation.source_group),
                     _latex_escape(observation.source_folder.parent.name),
                     _latex_escape(observation.against_group),
-                    _latex_escape(observation.against_folder.parent.name),
+                    _latex_escape(
+                        observation.against_folder.parent.name
+                        if observation.against_folder is not None
+                        else "feature partition"
+                    ),
                     _latex_escape(observation.metric.clustering.replace("_", " ")),
                     _latex_escape(observation.metric.label),
                     _format_number(observation.value, decimals=6),
@@ -1050,7 +1277,7 @@ def _similarity_tables(
         r"\begin{table}[p]",
         r"\centering",
         r"\small",
-        r"\caption{Group-level clustering similarity. The mean and sample SD summarize all available source--target checkpoint pairs. The SD uses the within-source-run and between-source-run sums-of-squares decomposition.}",
+        r"\caption{Group-level clustering similarity. The mean and sample SD summarize all available source-run-to-target-run and source-run-to-feature-partition comparisons. The SD uses the within-source-run and between-source-run sums-of-squares decomposition.}",
         r"\label{tab:clustering-similarity-summary}",
         r"\resizebox{\textwidth}{!}{%",
         rf"\begin{{tabular}}{{{'l' + 'r' * len(columns)}}}",
@@ -1076,12 +1303,12 @@ def _similarity_tables(
         r"\end{tabular}%",
         r"}",
         r"\end{table}",
-        r"\noindent\footnotesize Pooled SD: $s=\sqrt{\frac{\sum_i[(n_i-1)s_i^2+n_i(\bar{x}_i-\bar{x})^2]}{N-1}}$, where each $i$ is a source run and its observations are comparisons against target runs. This is the total-sum-of-squares decomposition (within-run plus between-run variation).",
+        r"\noindent\footnotesize Pooled SD: $s=\sqrt{\frac{\sum_i[(n_i-1)s_i^2+n_i(\bar{x}_i-\bar{x})^2]}{N-1}}$, where each $i$ is a source run and its observations are comparisons against target runs or feature partitions. This is the total-sum-of-squares decomposition (within-run plus between-run variation).",
     ])
 
     auxiliary_lines = [
         r"\begin{longtable}{ll" + "r" * len(columns) + "}",
-        r"\caption{Auxiliary per-source-run clustering similarity averages and standard deviations across target runs.}\label{tab:clustering-similarity-per-run}\\",
+        r"\caption{Auxiliary per-source-run clustering similarity averages and standard deviations across target runs or feature partitions.}\label{tab:clustering-similarity-per-run}\\",
         r"\toprule",
         _latex_row(["From method", "Source run"] + [_latex_escape(rendered_column_labels[column]) for column in columns]),
         r"\midrule",
@@ -1112,6 +1339,84 @@ def _similarity_tables(
         "\n".join(pair_lines),
         "\n".join(auxiliary_lines),
         "\n".join(global_lines),
+    )
+
+
+def _feature_cluster_table(groups: list[GroupDefinition]) -> str:
+    lines = [
+        r"\begin{longtable}{llllrl}",
+        r"\caption{Feature-defined clusters and mean learned value systems on the test split.}\label{tab:feature-cluster-values}\\",
+        r"\toprule",
+        r"Method & Run & Feature & Feature value & $n$ & Mean learned value system \\",
+        r"\midrule",
+        r"\endfirsthead",
+        r"\toprule",
+        r"Method & Run & Feature & Feature value & $n$ & Mean learned value system \\",
+        r"\midrule",
+        r"\endhead",
+        r"\bottomrule",
+        r"\endfoot",
+    ]
+    row_count = 0
+    for group in groups:
+        for folder in group.folders:
+            csv_path = folder / "test_feature_clusters.csv"
+            if not csv_path.is_file():
+                continue
+            frame = pd.read_csv(csv_path)
+            for _, record in frame.iterrows():
+                try:
+                    feature_value = json.loads(str(record["feature_value"]))
+                except (KeyError, json.JSONDecodeError):
+                    feature_value = record.get("feature_value", "---")
+                try:
+                    mean_value_system = json.loads(
+                        str(record["mean_value_system"])
+                    )
+                except (KeyError, json.JSONDecodeError):
+                    mean_value_system = record.get("mean_value_system", "---")
+                if isinstance(feature_value, list):
+                    feature_value = "[" + ", ".join(map(str, feature_value)) + "]"
+                if isinstance(mean_value_system, list):
+                    mean_value_system = "[" + ", ".join(
+                        f"{float(value):.3f}" for value in mean_value_system
+                    ) + "]"
+                lines.append(
+                    _latex_row(
+                        [
+                            _latex_escape(group.label),
+                            _latex_escape(folder.parent.name),
+                            _latex_escape(str(record.get("feature", "---"))),
+                            _latex_escape(str(feature_value)),
+                            _format_number(record.get("size"), decimals=0),
+                            _latex_escape(str(mean_value_system)),
+                        ]
+                    )
+                )
+                row_count += 1
+    if row_count == 0:
+        lines.append(r"\multicolumn{6}{l}{No feature-cluster values available.} \\")
+    lines.append(r"\end{longtable}")
+    return "\n".join(lines)
+
+
+def _feature_cluster_values_complete(
+    csv_path: Path,
+    feature_definitions: list[FeatureClusteringDefinition],
+) -> bool:
+    if not csv_path.is_file():
+        return False
+    frame = pd.read_csv(csv_path)
+    if not {"feature", "clustering", "feature_value", "mean_value_system"}.issubset(
+        frame.columns
+    ):
+        return False
+    return all(
+        (
+            (frame["feature"].astype(str) == feature.feature)
+            & (frame["clustering"].astype(str) == feature.reference)
+        ).any()
+        for feature in feature_definitions
     )
 
 
@@ -1266,6 +1571,7 @@ def _build_document(
         dict[tuple[str, Path], dict[SimilarityColumn, list[float]]]
     ] = None,
     similarity_observations: Optional[list[SimilarityObservation]] = None,
+    feature_cluster_groups: Optional[list[GroupDefinition]] = None,
 ) -> str:
     sections = [
         r"\section*{Summary}",
@@ -1312,6 +1618,12 @@ def _build_document(
             pairwise_similarity_table,
             per_run_similarity_table,
             global_similarity_table,
+        ])
+
+    if feature_cluster_groups:
+        sections.extend([
+            r"\section*{Feature-based cluster values}",
+            _feature_cluster_table(feature_cluster_groups),
         ])
 
     body = "\n\n".join(sections)
@@ -1369,18 +1681,26 @@ def main() -> None:
 
     config_payload = json.loads(json_file.read_text(encoding="utf-8"))
     comparison_targets = _comparison_targets_by_source(config_payload)
-    groups = _load_groups_from_json(json_file, results_root, comparison_targets)
+    feature_targets = _feature_targets_by_source(config_payload, results_root)
+    feature_clustering_definitions = _feature_clustering_definitions(config_payload)
+    groups = _load_groups_from_json(
+        json_file, results_root, comparison_targets, feature_targets
+    )
     if not groups:
         raise SystemExit("No groups were defined in the JSON file.")
 
-    cluster_metric_definitions = _cluster_metric_definitions(
+    base_cluster_metric_definitions = _cluster_metric_definitions(
         config_payload, "clustering_analysis"
+    )
+    cluster_metric_definitions = _feature_cluster_metric_definitions(
+        base_cluster_metric_definitions, feature_clustering_definitions
     )
     similarity_comparisons = _similarity_comparisons(config_payload, groups)
     _ensure_cluster_analysis_outputs(
         groups,
         results_root,
         comparison_targets,
+        feature_targets,
         cluster_metric_definitions,
         similarity_comparisons,
     )
@@ -1410,6 +1730,7 @@ def main() -> None:
         similarity_columns,
         similarity_values_by_run,
         similarity_observations,
+        groups if feature_clustering_definitions else None,
     )
 
     output_path = args.output_tex

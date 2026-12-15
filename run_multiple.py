@@ -107,6 +107,9 @@ elif DATASET == "prism":
 elif DATASET == "aiesgr":
     NUM_VALUES = 4
     NUM_TRAIN_EPOCHS = [1000]
+elif DATASET == "aiesgrext":
+    NUM_VALUES = 4
+    NUM_TRAIN_EPOCHS = [100]
 else:
     raise ValueError(f"Unknown dataset {DATASET}")
 ARGS_TO_CHANGE = {

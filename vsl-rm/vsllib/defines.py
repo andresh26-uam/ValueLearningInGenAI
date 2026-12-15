@@ -15,7 +15,7 @@ openai/gpt-oss-120b
 qwen/qwen3.8-27b
 qwen/qwen3.6-27b """
 
-LLM_MODEL_EVAL = "qwen/qwen3.8-27b"
+LLM_MODEL_EVAL = "openai/gpt-oss-120b"
 LLM_MODEL_EVAL_OPENROUTER = "google/gemma-4-26b-a4b-it:free"
 
 # Free OpenRouter text->text chat LLMs from well-known companies (Google, Nvidia), verified against
@@ -75,7 +75,8 @@ OASST_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "oasst")
 OASSTFL_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "oasstfl")
 
 AIESGR_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "aiesgr")
-AIESMP_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "aiesmp") 
+AIESMP_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "aiesmp")
+AIESGREXT_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "aiesgrext") 
 
 APOLLO_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "apollo")
 SYNTH_PROCESSED_PATH = str(Path(LOCAL_DATASET_PATH) / "synth")
@@ -94,6 +95,7 @@ class SupportedDatasets(enum.Enum):
     OASST = "oasst"
     OASSTFL = "oasstfl"
     AIESGR = "aiesgr"
+    AIESGREXT = "aiesgrext"
     AIESMP = "aiesmp"
     APOLLO = "apollo"
 
@@ -106,6 +108,7 @@ class DatasetNames(enum.Enum):
     APOLLO = "apollo"
     AIESGR = "aiesgr"
     AIESMP = "aiesmp"
+    AIESGREXT = "aiesgrext"
     SYNTH = "synth"
 
 EXTRA_KEYS = {

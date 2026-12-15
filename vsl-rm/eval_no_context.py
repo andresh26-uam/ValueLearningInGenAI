@@ -11,6 +11,7 @@ import csv
 from pathlib import Path
 from pprint import pprint
 import sys
+import re
 from typing import Any, Dict, List, Optional
 from enum import Enum
 import json
@@ -89,6 +90,10 @@ class EvalArguments(ScriptArguments):
     compare_checkpoint_paths: List[str] = field(
         default_factory=list,
         metadata={"help": "Alternative checkpoints whose value-system clustering is compared against that of each evaluated checkpoint (on the evaluated checkpoint's data split). If not supplied, will ask the user to select them (OK to skip)."},
+    )
+    compare_feature_clusterings: List[str] = field(
+        default_factory=list,
+        metadata={"help": "Dataset columns to use as additional clustering comparisons, formatted FEATURE_<column>_TYPE_<value_system|context>."},
     )
     skip_compare_checkpoints: bool = field(
         default=False,
@@ -611,6 +616,124 @@ class ModelClusterings:
     configured_k: Dict[str, int]
 
 
+@dataclass(frozen=True)
+class FeatureClustering:
+    reference: str
+    feature: str
+    clustering: str
+
+
+def _parse_feature_clustering(reference: str) -> FeatureClustering:
+    match = re.fullmatch(
+        r"FEATURE_(.+)_TYPE_(value_system|context)", reference, re.IGNORECASE
+    )
+    if match is None:
+        raise ValueError(
+            f"Invalid feature clustering '{reference}'; expected "
+            "FEATURE_<column>_TYPE_<value_system|context>."
+        )
+    clustering = match.group(2).casefold()
+    return FeatureClustering(
+        f"FEATURE_{match.group(1)}_TYPE_{clustering}",
+        match.group(1),
+        clustering,
+    )
+
+
+def _feature_value_payload(value: Any) -> Any:
+    if isinstance(value, torch.Tensor):
+        value = value.detach().cpu().numpy()
+    if isinstance(value, np.ndarray):
+        value = value.tolist()
+    if isinstance(value, np.generic):
+        value = value.item()
+    if isinstance(value, dict):
+        return {str(key): _feature_value_payload(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_feature_value_payload(item) for item in value]
+    return value
+
+
+def _feature_cluster_labels(
+    split_dataset,
+    feature_clustering: FeatureClustering,
+) -> tuple[np.ndarray, Dict[int, Any]]:
+    if feature_clustering.feature not in split_dataset.column_names:
+        raise ValueError(
+            f"Dataset split does not contain feature column "
+            f"'{feature_clustering.feature}' required by "
+            f"{feature_clustering.reference}."
+        )
+    feature_values = split_dataset[feature_clustering.feature]
+    encoded_values = [
+        json.dumps(
+            _feature_value_payload(value),
+            sort_keys=True,
+            allow_nan=False,
+            separators=(",", ":"),
+        )
+        for value in feature_values
+    ]
+    ordered_values = sorted(set(encoded_values))
+    cluster_by_value = {
+        value: cluster for cluster, value in enumerate(ordered_values)
+    }
+    labels = np.asarray(
+        [cluster_by_value[value] for value in encoded_values], dtype=np.int64
+    )
+    values_by_cluster = {
+        cluster: json.loads(value)
+        for cluster, value in enumerate(ordered_values)
+    }
+    return labels, values_by_cluster
+
+
+def _feature_cluster_detail_rows(
+    split_dataset,
+    others: Dict[str, Any],
+    feature_clustering: FeatureClustering,
+) -> List[Dict[str, Any]]:
+    labels, values_by_cluster = _feature_cluster_labels(
+        split_dataset, feature_clustering
+    )
+    ctx = others.get("ctx")
+    if not isinstance(ctx, dict) or ctx.get("vs_predicted") is None:
+        raise ValueError(
+            "Feature-cluster summaries require model-predicted value systems."
+        )
+    predicted = ctx["vs_predicted"]
+    if isinstance(predicted, torch.Tensor):
+        predicted = predicted.detach().cpu().numpy()
+    predicted = np.asarray(predicted)
+    if len(predicted) == 2 * len(labels):
+        predicted = _per_pair(predicted, "vs_predicted")
+    if len(predicted) != len(labels):
+        raise ValueError(
+            f"Feature labels ({len(labels)}) and predicted value systems "
+            f"({len(predicted)}) must align one-per-pair."
+        )
+
+    rows = []
+    for cluster, feature_value in values_by_cluster.items():
+        cluster_mask = labels == cluster
+        rows.append(
+            {
+                "feature": feature_clustering.feature,
+                "clustering": feature_clustering.reference,
+                "cluster": cluster,
+                "size": int(cluster_mask.sum()),
+                "feature_value": json.dumps(
+                    feature_value, sort_keys=True, allow_nan=False
+                ),
+                "mean_value_system": json.dumps(
+                    np.mean(predicted[cluster_mask], axis=0).tolist(),
+                    allow_nan=False,
+                ),
+            }
+        )
+    return rows
+
+
 def _configured_k(config: MORMForClassificationConfig) -> Dict[str, int]:
     return {"value_system": int(config.max_value_systems), "context": int(config.max_contexts)}
 
@@ -705,6 +828,18 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
     main = ModelClusterings(removed_model_path_segment(str(script_args.checkpoint_path)), main_labels, _configured_k(model.config))
     train_features = np.asarray(
         dataset.train_dataset.select_columns([model.vs_features_name])[model.vs_features_name], dtype=np.float32)
+    feature_clusterings = [
+        _parse_feature_clustering(reference)
+        for reference in script_args.compare_feature_clusterings
+    ]
+    train_feature_labels = {
+        feature.reference: _feature_cluster_labels(dataset.train_dataset, feature)[0]
+        for feature in feature_clusterings
+    }
+    feature_cluster_counts = {
+        reference: len(np.unique(labels))
+        for reference, labels in train_feature_labels.items()
+    }
 
     # Free the GPU for the alternative checkpoints; only numpy outputs are needed from here on.
     model.to(device="cpu")
@@ -717,10 +852,21 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
         if alternatives_cache[cache_key] is not None:
             alternatives.append(alternatives_cache[cache_key])
 
-    all_ks = sorted({k for clusterings in (main, *alternatives) for k in clusterings.configured_k.values()})
+    all_ks = sorted(
+        {
+            k
+            for clusterings in (main, *alternatives)
+            for k in clusterings.configured_k.values()
+        }
+        | set(feature_cluster_counts.values())
+    )
     kmeans_by_k = {k: kmeans_clustering(train_features, K=k) for k in all_ks}
+    feature_cluster_detail_rows = []
     for split_name in split_outputs:
         split_features = features[split_name].astype(np.float32)
+        split_dataset = (
+            dataset.eval_dataset if split_name == "validation" else dataset.test_dataset
+        )
         kmeans_labels = {k: kmeans.predict(split_features) for k, kmeans in kmeans_by_k.items()}
 
         analysis_rows = [
@@ -732,6 +878,28 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
                 reference = {"kmeans": kmeans_labels[clusterings.configured_k[clustering_name]]}
                 analysis_rows.append({"model": clusterings.name, "clustering": clustering_name,
                                       **analyze_clustering(split_features, labels, reference_labels=reference)})
+        for feature in feature_clusterings:
+            feature_labels, _ = _feature_cluster_labels(split_dataset, feature)
+            feature_kmeans_labels = kmeans_labels[feature_cluster_counts[feature.reference]]
+            analysis_rows.append(
+                {
+                    "model": main.name,
+                    "clustering": feature.reference,
+                    **analyze_clustering(
+                        split_features,
+                        feature_labels,
+                        reference_labels={"kmeans": feature_kmeans_labels},
+                    ),
+                }
+            )
+            if split_name == "test":
+                feature_cluster_detail_rows.extend(
+                    _feature_cluster_detail_rows(
+                        split_dataset,
+                        split_outputs[split_name],
+                        feature,
+                    )
+                )
         _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_clustering_analysis.csv")
         _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_cluster_analysis.csv")
 
@@ -744,9 +912,35 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
                         **compare_clusterings(main.labels[split_name][clustering_name],
                                               alternative.labels[split_name][clustering_name], "main", "other"),
                     })
+        for feature in feature_clusterings:
+            if feature.clustering not in main.labels[split_name]:
+                raise ValueError(
+                    f"{main.name} does not expose a '{feature.clustering}' "
+                    f"clustering required to compare against {feature.reference}."
+                )
+            feature_labels, _ = _feature_cluster_labels(split_dataset, feature)
+            similarity_rows.append(
+                {
+                    "main": main.name,
+                    "other": feature.reference,
+                    "clustering": feature.clustering,
+                    **compare_clusterings(
+                        main.labels[split_name][feature.clustering],
+                        feature_labels,
+                        "main",
+                        "feature",
+                    ),
+                }
+            )
         if similarity_rows:
             _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_clustering_similarity.csv")
             _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_similarity.csv")
+    if feature_cluster_detail_rows:
+        _save_clustering_table(
+            feature_cluster_detail_rows,
+            script_args.results_dir,
+            "test_feature_clusters.csv",
+        )
 
 
 def main() -> None:

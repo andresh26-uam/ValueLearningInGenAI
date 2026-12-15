@@ -188,6 +188,12 @@ elif [[ "$DATASET" == "aiesgr" ]]; then
   #KNLPMEANS_BASELINE="oasst_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1017_162413_epo75_s1730"
   #DIRECT_VS_BASELINE="oasst_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1016_162211_epo75_s102"
   NUM_TRAIN_EPOCHS=1000
+elif [[ "$DATASET" == "aiesgrext" ]]; then
+  [[ -n "$DISCORDANCE_EPSILON" ]] || DISCORDANCE_EPSILON=0.2
+  training_initialization_data_size=10000
+  #KNLPMEANS_BASELINE="oasst_test_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1017_162413_epo75_s1730"
+  #DIRECT_VS_BASELINE="oasst_test_ST_True_DIRECT_VS_INITVS_equal_INITCTX_False_INITVSGR_True_VS_0.0_CTX_0.0_TM_0.0_LC_0.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1016_162211_epo75_s102"
+  NUM_TRAIN_EPOCHS=100
 else
   echo "Unknown dataset: $DATASET"
   exit 1
