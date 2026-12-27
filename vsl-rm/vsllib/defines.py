@@ -118,6 +118,7 @@ EXTRA_KEYS = {
     SupportedDatasets.OASST: OASST_EXTRA_KEYS,
     SupportedDatasets.OASSTFL: OASST_EXTRA_KEYS,
     SupportedDatasets.AIESGR: AIES_EXTRA_KEYS,
+    SupportedDatasets.AIESGREXT: AIES_EXTRA_KEYS,
     SupportedDatasets.AIESMP: AIES_EXTRA_KEYS,
     SupportedDatasets.APOLLO: APOLLO_EXTRA_KEYS,
     SupportedDatasets.SYNTH: SYNTH_EXTRA_KEYS
@@ -130,6 +131,7 @@ PROCESSED_DATASET_PATHS = {
     SupportedDatasets.OASST: OASST_PROCESSED_PATH,
     SupportedDatasets.OASSTFL: OASSTFL_PROCESSED_PATH,
     SupportedDatasets.AIESGR: AIESGR_PROCESSED_PATH,
+    SupportedDatasets.AIESGREXT: AIESGREXT_PROCESSED_PATH,
     SupportedDatasets.AIESMP: AIESMP_PROCESSED_PATH,
     SupportedDatasets.APOLLO: APOLLO_PROCESSED_PATH,
     SupportedDatasets.SYNTH: SYNTH_PROCESSED_PATH
@@ -141,6 +143,7 @@ HAS_UNDEFINED_LABELS = {
     SupportedDatasets.PRISM: False,
     SupportedDatasets.OASST: False,
     SupportedDatasets.OASSTFL: False,
+    SupportedDatasets.AIESGREXT: False,
     SupportedDatasets.AIESGR: False,
     SupportedDatasets.AIESMP: False,
     SupportedDatasets.APOLLO: False,
@@ -153,6 +156,7 @@ HAS_CUSTOM_VAL_SETS = {
     SupportedDatasets.OASST: True,
     SupportedDatasets.OASSTFL: True,
     SupportedDatasets.AIESGR: True,
+    SupportedDatasets.AIESGREXT: True,
     SupportedDatasets.AIESMP: True,
     SupportedDatasets.APOLLO: True,
     SupportedDatasets.SYNTH: True
@@ -165,6 +169,7 @@ HAS_CUSTOM_TEST_SETS = {
     SupportedDatasets.OASST: True,
     SupportedDatasets.OASSTFL: True,
     SupportedDatasets.AIESGR: True,
+    SupportedDatasets.AIESGREXT: True,
     SupportedDatasets.AIESMP: True,
     SupportedDatasets.APOLLO: True,
     SupportedDatasets.SYNTH: True

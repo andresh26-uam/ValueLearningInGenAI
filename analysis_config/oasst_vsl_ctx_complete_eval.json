@@ -191,7 +191,7 @@
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1204_054500_epo40_s108/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1203_160500_epo40_s1521/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1205_014630_epo40_s1504/last_checkpoint",
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1203_230608_epo40_s267last_checkpoint"
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/oasst_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1203_230608_epo40_s267/last_checkpoint"
         ],
         "metrics": {
             "Avg. Chr.": "eval_avg_coherence",

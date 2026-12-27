@@ -9,5 +9,5 @@
 
 set -euo pipefail
 
-config_file="aiesgr_vsl_ctx_complete.json"
+config_file="wandb_groups_oasst__llama.json"
 exec python vsl-rm/analyze.py --json_file "analysis_config/${config_file}"

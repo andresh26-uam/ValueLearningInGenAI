@@ -299,7 +299,7 @@
         }
       },
       {
-        "name": "CVSL-RM-BN-NCNORTNG",
+        "name": "CVSL-RM-BN-NC-NORTNG",
         "folders": [
             "no_context_vsl-SmolLM-135M-Instruct/pku_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_17_1211_151108_epo100_s647/last_checkpoint",
             "no_context_vsl-SmolLM-135M-Instruct/pku_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_21_1211_150940_epo100_s736/last_checkpoint",
@@ -327,7 +327,7 @@
         }
       },
       {
-        "name": "CVSL-RM-none-NCNORT",
+        "name": "CVSL-RM-none-NC-NORT",
         "folders": [
             "no_context_vsl-SmolLM-135M-Instruct/pku_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1210_204523_epo100_s132/last_checkpoint",
             "no_context_vsl-SmolLM-135M-Instruct/pku_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1210_221133_epo100_s661/last_checkpoint",
@@ -355,7 +355,7 @@
         }
       },
       {
-        "name": "CVSL-RM-BN-NCNORT",
+        "name": "CVSL-RM-BN-NC-NORT",
         "folders": [
             "no_context_vsl-SmolLM-135M-Instruct/pku_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_9_1211_073232_epo100_s336/last_checkpoint",
             "no_context_vsl-SmolLM-135M-Instruct/pku_SmolCtxVSLRMv18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_9_1211_060155_epo100_s120/last_checkpoint",
@@ -452,5 +452,71 @@
                 {"id": "rand_index", "name": "Rand Index", "clustering": "value_system"}
             ]
         }
-    ]
+    ],
+    "line_plots": [{
+        "name": "PKU. BN. ORT=1. Context Cluster Separation and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-BN-NC-1", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-01-1", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-1-1", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-10-1", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-50-1", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-100-1", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "KMeans-BN", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "DirVS/Armo-BN", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Cluster Separation", "metric": "wcss", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    },
+    {"name": "PKU. BN. ORT=0. Context Cluster Separation and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-BN-NC-NORT", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-01-NORT", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-1-NORT", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-10-NORT", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-50-NORT", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-BN-100-NORT", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "KMeans-BN", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "DirVS/Armo-BN", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Cluster Separation", "metric": "wcss", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    },
+    {"name": "PKU. none. ORT=0. Context Cluster Separation and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-none-NC-NORT", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-01-NORT", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-1-NORT", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-10-NORT", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-50-NORT", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-100-NORT", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "KMeans-none", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "DirVS/Armo-none", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Cluster Separation", "metric": "wcss", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    },
+    {
+        "name": "PKU. none. ORT=1. Context Separation and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-none-NC-NORT", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-01-1", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-1-1", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-10-1", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-50-1", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "CVSL-RM-none-100-1", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "KMeans-none", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]},
+                {"group": "DirVS/Armo-none", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "wcss"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Separation", "metric": "wcss", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    }]
 }

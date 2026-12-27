@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from itertools import combinations
 from pathlib import Path
-from typing import Optional
+from typing import Callable, Optional
 
 import numpy as np
 import pandas as pd
@@ -19,9 +19,15 @@ from scipy.stats import ttest_ind
 
 DEFAULT_RESULTS_ROOT = Path(__file__).resolve().parents[1] / "results"
 LLAMA_OR_SMOL = "llama"  # TODO: make this configurable
+TEST_OR_EVAL = "eval"  # TODO: make this configurable
 RUN_EVAL_PLOT_RESULTS = False
+SKIP_COMPARE_CHECKPOINTS = True
 RUN_EVAL_COMPUTE_CLUSTER_METRICS = True
 RUN_EVAL_DO_LLM_SUMMARIZATION = False
+LINE_PLOT_TRANSFORMS: dict[str, Callable[[float], float]] = {
+    "none": lambda value: value,
+    "negative": lambda value: -value,
+}
 
 @dataclass
 class GroupDefinition:
@@ -105,18 +111,18 @@ def _has_todo_folder(path: Path) -> bool:
     return any("TODO" in part for part in path.parts)
 
 
-def _resolve_metrics_folder(path: Path) -> Optional[Path]:
+def _resolve_metrics_folder(path: Path, test_or_eval="test") -> Optional[Path]:
     folder = path.parent if path.is_file() else path
     if _has_todo_folder(folder):
         return None
-    if path.is_file() and path.name == "test_metrics.csv":
+    if path.is_file() and path.name == f"{test_or_eval}_metrics.csv":
         return path.parent
-    if path.is_dir() and (path / "test_metrics.csv").is_file():
+    if path.is_dir() and (path / f"{test_or_eval}_metrics.csv").is_file():
         return path
     if path.is_dir():
         matches = [
             csv_path.parent
-            for csv_path in path.rglob("test_metrics.csv")
+            for csv_path in path.rglob(f"{test_or_eval}_metrics.csv")
             if not _has_todo_folder(csv_path.parent)
         ]
         if len(matches) == 1:
@@ -383,8 +389,8 @@ def _similarity_comparisons(
 ]:
     if not isinstance(payload, dict):
         return []
-    labels = [group.label for group in groups]
-    groups_by_label = {group.label: group for group in groups}
+    labels = [group.label for group in groups if "NG" not in group.label]
+    groups_by_label = {group.label: group for group in groups if "NG" not in group.label}
     comparisons = []
     for comparison in payload.get("clustering_similarity", []):
         if not isinstance(comparison, dict):
@@ -483,9 +489,10 @@ def _run_evaluation(
         comparing_paths = [_checkpoint_argument(path) for path in comparing_folders]
     if comparing_paths:
         command.extend(["--compare_checkpoint_paths", *comparing_paths])
-        command.extend(["--skip_compare_checkpoints=False"])
+        command.extend([f"--skip_compare_checkpoints={SKIP_COMPARE_CHECKPOINTS}"])
     else:
-        command.extend(["--skip_compare_checkpoints=True"])
+        command.extend([f"--skip_compare_checkpoints=True"])
+    
     if comparing_features:
         command.extend(
             [
@@ -493,14 +500,14 @@ def _run_evaluation(
                 *(feature.reference for feature in comparing_features),
             ]
         )
-    
+        
     subprocess.run(command, cwd=project_root, check=True)
 
 
-def _load_metrics_frame(folder: Path) -> pd.DataFrame:
-    csv_path = folder / "test_metrics.csv"
+def _load_metrics_frame(folder: Path, test_or_eval) -> pd.DataFrame:
+    csv_path = folder / f"{test_or_eval}_metrics.csv"
     if not csv_path.is_file():
-        raise FileNotFoundError(f"Missing test_metrics.csv in {folder}")
+        raise FileNotFoundError(f"Missing {test_or_eval}_metrics.csv in {folder}")
 
     frame = pd.read_csv(csv_path)
     if frame.empty:
@@ -525,16 +532,16 @@ def _load_value_system_weights_frame(folder: Path) -> pd.DataFrame:
     return numeric_frame
 
 
-def _load_group_from_folders(group: GroupDefinition) -> GroupMetrics:
+def _load_group_from_folders(group: GroupDefinition, test_or_eval) -> GroupMetrics:
     frames = []
     weight_frames = []
     metrics_files = []
     for folder in group.folders:
-        resolved_folder = _resolve_metrics_folder(folder)
+        resolved_folder = _resolve_metrics_folder(folder, test_or_eval)
         if resolved_folder is None:
-            raise FileNotFoundError(f"Could not locate test_metrics.csv for folder: {folder}")
-        frames.append(_load_metrics_frame(resolved_folder))
-        metrics_files.append((resolved_folder / "test_metrics.csv").resolve())
+            raise FileNotFoundError(f"Could not locate {test_or_eval}_metrics.csv for folder: {folder}")
+        frames.append(_load_metrics_frame(resolved_folder, test_or_eval))
+        metrics_files.append((resolved_folder / f"{test_or_eval}_metrics.csv").resolve())
         weights_frame = _load_value_system_weights_frame(resolved_folder)
         if not weights_frame.empty:
             weight_frames.append(weights_frame)
@@ -553,6 +560,7 @@ def _load_groups_from_json(
     feature_targets_by_source: Optional[
         dict[str, list[FeatureClusteringDefinition]]
     ] = None,
+    test_or_eval: str = "test",
 ) -> list[GroupDefinition]:
     payload = json.loads(json_file.read_text(encoding="utf-8"))
     if isinstance(payload, dict):
@@ -580,11 +588,11 @@ def _load_groups_from_json(
                 print(f"Skipping TODO folder: {candidate}")
                 continue
             print(f"Resolving metrics folder for group {index}, candidate: {candidate}")
-            resolved = _resolve_metrics_folder(candidate)
+            resolved = _resolve_metrics_folder(candidate, test_or_eval=test_or_eval)
             if resolved is None:
                 matching_checkpoints = [
                     folder.parent
-                    for folder in results_root.rglob("test_metrics.csv")
+                    for folder in results_root.rglob(f"{test_or_eval}_metrics.csv")
                     if raw_folder.casefold() in folder.parent.as_posix().casefold()
                     and not _has_todo_folder(folder.parent)
                 ]
@@ -604,11 +612,11 @@ def _load_groups_from_json(
                     _run_evaluation(
                         str(raw_folder), comparison_folders, feature_targets
                     )
-                    resolved = _resolve_metrics_folder(candidate)
+                    resolved = _resolve_metrics_folder(candidate, test_or_eval)
                     if resolved is None:
                         matching_checkpoints = [
                             folder.parent
-                            for folder in results_root.rglob("test_metrics.csv")
+                            for folder in results_root.rglob(f"{test_or_eval}_metrics.csv")
                             if raw_folder.casefold() in folder.parent.as_posix().casefold()
                             and not _has_todo_folder(folder.parent)
                         ]
@@ -663,6 +671,7 @@ def _ensure_cluster_analysis_outputs(
             list[ClusterMetricDefinition],
         ]
     ],
+    test_or_eval="test"
 ) -> None:
     if not RUN_EVAL_COMPUTE_CLUSTER_METRICS:
         return
@@ -737,7 +746,7 @@ def _ensure_cluster_analysis_outputs(
             )
             needs_feature_values = bool(compare_features) and not (
                 _feature_cluster_values_complete(
-                    folder / "test_feature_clusters.csv", compare_features
+                    folder / f"{test_or_eval}_feature_clusters.csv", compare_features
                 )
             )
             if needs_cluster_analysis or needs_similarity or needs_feature_values:
@@ -838,8 +847,8 @@ def _load_metric_definitions(json_file: Path) -> list[MetricDefinition]:
     raise ValueError("'metrics' must be a mapping or a list")
 
 
-def _collect_group_metrics(groups: list[GroupDefinition]) -> list[GroupMetrics]:
-    return [_load_group_from_folders(group) for group in groups]
+def _collect_group_metrics(groups: list[GroupDefinition], test_or_eval) -> list[GroupMetrics]:
+    return [_load_group_from_folders(group, test_or_eval) for group in groups]
 
 
 def _selected_metric_definitions(groups: list[GroupMetrics], metric_definitions: list[MetricDefinition]) -> list[MetricDefinition]:
@@ -1342,7 +1351,7 @@ def _similarity_tables(
     )
 
 
-def _feature_cluster_table(groups: list[GroupDefinition]) -> str:
+def _feature_cluster_table(groups: list[GroupDefinition], test_or_eval) -> str:
     lines = [
         r"\begin{longtable}{llllrl}",
         r"\caption{Feature-defined clusters and mean learned value systems on the test split.}\label{tab:feature-cluster-values}\\",
@@ -1360,7 +1369,7 @@ def _feature_cluster_table(groups: list[GroupDefinition]) -> str:
     row_count = 0
     for group in groups:
         for folder in group.folders:
-            csv_path = folder / "test_feature_clusters.csv"
+            csv_path = folder / f"{test_or_eval}_feature_clusters.csv"
             if not csv_path.is_file():
                 continue
             frame = pd.read_csv(csv_path)
@@ -1572,6 +1581,7 @@ def _build_document(
     ] = None,
     similarity_observations: Optional[list[SimilarityObservation]] = None,
     feature_cluster_groups: Optional[list[GroupDefinition]] = None,
+    test_or_eval = "test"
 ) -> str:
     sections = [
         r"\section*{Summary}",
@@ -1623,7 +1633,7 @@ def _build_document(
     if feature_cluster_groups:
         sections.extend([
             r"\section*{Feature-based cluster values}",
-            _feature_cluster_table(feature_cluster_groups),
+            _feature_cluster_table(feature_cluster_groups, test_or_eval),
         ])
 
     body = "\n\n".join(sections)
@@ -1651,6 +1661,420 @@ def _write_output(tex_content: str, output_path: Path) -> None:
     print(f"LaTeX results written to: {output_path.resolve()}")
 
 
+def _line_plot_axis_label(value: object) -> str:
+    if isinstance(value, (int, float, np.integer, np.floating)):
+        return f"{value:g}"
+    return str(value)
+
+
+def _line_plot_axis_sort_key(label: str) -> tuple[int, float | str]:
+    try:
+        return 0, float(label)
+    except ValueError:
+        return 1, label.casefold()
+
+
+def _line_plot_metric_sources(group_config: dict) -> set[str]:
+    raw_metrics = group_config.get("metric")
+    if raw_metrics is None:
+        return set()
+    if not isinstance(raw_metrics, list):
+        raw_metrics = [raw_metrics]
+    sources = set()
+    for metric in raw_metrics:
+        if isinstance(metric, str):
+            sources.add(metric)
+        elif isinstance(metric, dict):
+            source = metric.get("id") or metric.get("source") or metric.get("metric")
+            if source is None:
+                raise ValueError("Each line-plot metric entry must define an 'id' or 'source'.")
+            sources.add(str(source))
+        else:
+            raise ValueError("Line-plot metrics must be strings or objects.")
+    return sources
+
+
+def _line_plot_values(
+    group_name: str,
+    metric_source: str,
+    groups_by_label: dict[str, GroupMetrics],
+    cluster_groups_by_label: dict[str, GroupMetrics],
+    cluster_metric_definitions: list[ClusterMetricDefinition],
+    clustering: Optional[str] = None,
+) -> list[float]:
+    values = []
+    labels = _matching_group_labels(group_name, list(groups_by_label))
+    for label in labels:
+        group = groups_by_label[label]
+        column_name = _metric_column(group.frame, metric_source)
+        if column_name is not None:
+            column = group.frame[column_name]
+        else:
+            matching_cluster_metrics = [
+                definition
+                for definition in cluster_metric_definitions
+                if definition.source == metric_source
+                and (clustering is None or definition.clustering == clustering)
+            ]
+            if len(matching_cluster_metrics) > 1:
+                raise ValueError(
+                    f"Line-plot metric '{metric_source}' is ambiguous for "
+                    f"'{group_name}'; specify its clustering."
+                )
+            cluster_group = cluster_groups_by_label.get(label)
+            if not matching_cluster_metrics or cluster_group is None:
+                continue
+            column_name = matching_cluster_metrics[0].label
+            if column_name not in cluster_group.frame.columns:
+                continue
+            column = cluster_group.frame[column_name]
+        values.extend(pd.to_numeric(column, errors="coerce").dropna().tolist())
+    return values
+
+
+def _apply_line_plot_transform(values: list[float], transform: object) -> list[float]:
+    transform_name = str(transform or "none").casefold()
+    transform_function = LINE_PLOT_TRANSFORMS.get(transform_name)
+    if transform_function is None:
+        available_transforms = ", ".join(sorted(LINE_PLOT_TRANSFORMS))
+        raise ValueError(
+            f"Unsupported line-plot transform '{transform_name}'. "
+            f"Available transforms: {available_transforms}."
+        )
+    return [float(transform_function(value)) for value in values]
+
+
+def _line_plot_summary(values: list[float]) -> dict[str, float]:
+    samples = np.asarray(values, dtype=float)
+    mean = float(np.mean(samples))
+    standard_deviation = float(np.std(samples, ddof=1)) if len(samples) > 1 else 0.0
+    below_mean = samples[samples < mean]
+    above_mean = samples[samples > mean]
+    lower_deviation = (
+        float(np.sqrt(np.mean((mean - below_mean) ** 2)))
+        if len(below_mean)
+        else 0.0
+    )
+    upper_deviation = (
+        float(np.sqrt(np.mean((above_mean - mean) ** 2)))
+        if len(above_mean)
+        else 0.0
+    )
+    return {
+        "mean": mean,
+        "standard_deviation": standard_deviation,
+        "standard_error": standard_deviation / np.sqrt(len(samples)),
+        "lower_deviation": lower_deviation,
+        "upper_deviation": upper_deviation,
+    }
+
+
+def _line_plot_axis_limits(
+    axis_config: dict,
+    values: list[float],
+) -> tuple[Optional[float], Optional[float]]:
+    lower_limit = None
+    upper_limit = None
+    if values:
+        data_minimum = min(values)
+        data_maximum = max(values)
+        padding = (data_maximum - data_minimum) * 0.25
+        if padding == 0:
+            padding = max(abs(data_minimum) * 0.25, 0.25)
+        lower_limit = data_minimum - padding
+        upper_limit = data_maximum + padding
+
+    for attribute, current_value in (
+        ("minimum", lower_limit),
+        ("maximum", upper_limit),
+    ):
+        if axis_config.get(attribute) is not None:
+            try:
+                configured_value = float(axis_config[attribute])
+            except (TypeError, ValueError) as error:
+                raise ValueError(
+                    f"Y-axis {attribute} must be a finite number."
+                ) from error
+            if not np.isfinite(configured_value):
+                raise ValueError(f"Y-axis {attribute} must be a finite number.")
+            if attribute == "minimum":
+                lower_limit = max(configured_value, current_value)
+            else:
+                upper_limit = min(configured_value, current_value)
+
+    if (
+        lower_limit is not None
+        and upper_limit is not None
+        and lower_limit >= upper_limit
+    ):
+        raise ValueError("Y-axis minimum must be less than its maximum.")
+    return lower_limit, upper_limit
+
+
+def _line_plot_line_style(line_type: object) -> str:
+    styles = {
+        "normal": "-",
+        "solid": "-",
+        "dashed": "--",
+        "dotted": ":",
+        "dashdot": "-.",
+    }
+    return styles.get(str(line_type).casefold(), str(line_type))
+
+
+def _write_line_plots(
+    payload: object,
+    groups: list[GroupMetrics],
+    cluster_groups: list[GroupMetrics],
+    cluster_metric_definitions: list[ClusterMetricDefinition],
+    output_path: Path,
+) -> None:
+    if not isinstance(payload, dict):
+        return
+    plot_definitions = payload.get("line_plots", [])
+    if not plot_definitions:
+        return
+    if not isinstance(plot_definitions, list):
+        raise ValueError("'line_plots' must be a list.")
+
+    import matplotlib.pyplot as plt
+
+    groups_by_label = {group.definition.label: group for group in groups}
+    cluster_groups_by_label = {
+        group.definition.label: group for group in cluster_groups
+    }
+    for plot_index, plot_definition in enumerate(plot_definitions, start=1):
+        if not isinstance(plot_definition, dict):
+            raise ValueError(f"Line plot {plot_index} must be an object.")
+        x_config = plot_definition.get("x")
+        plot_groups = plot_definition.get("plot_groups")
+        if not isinstance(x_config, dict) or not isinstance(x_config.get("groups"), list):
+            raise ValueError(f"Line plot {plot_index} must define x.groups as a list.")
+        if not isinstance(plot_groups, list) or not plot_groups:
+            raise ValueError(f"Line plot {plot_index} must define plot_groups.")
+
+        left_config = plot_definition.get("ylelft", plot_definition.get("yleft"))
+        right_config = plot_definition.get("yright")
+        if not isinstance(left_config, dict) or not isinstance(right_config, dict):
+            raise ValueError(
+                f"Line plot {plot_index} must define ylelft/yleft and yright."
+            )
+        axis_configs = [
+            (left_config, "left"),
+            (right_config, "right"),
+        ]
+        for axis_config, _ in axis_configs:
+            if not axis_config.get("metric"):
+                raise ValueError(f"Line plot {plot_index} has a y-axis without a metric.")
+
+        points_by_plot_group: dict[int, list[dict]] = {}
+        values_by_axis: dict[str, list[float]] = {"left": [], "right": []}
+        axis_labels = set()
+        for point_index, point in enumerate(x_config["groups"]):
+            if not isinstance(point, dict) or not point.get("group"):
+                raise ValueError(
+                    f"Line plot {plot_index} x.groups entry {point_index} "
+                    "must define a group."
+                )
+            plot_group_index = point.get("plot_group")
+            if (
+                not isinstance(plot_group_index, int)
+                or plot_group_index < 0
+                or plot_group_index >= len(plot_groups)
+            ):
+                raise ValueError(
+                    f"Line plot {plot_index} x.groups entry {point_index} "
+                    "has an invalid plot_group index."
+                )
+            axis_label = _line_plot_axis_label(point.get("axis_label", ""))
+            if not axis_label:
+                raise ValueError(
+                    f"Line plot {plot_index} x.groups entry {point_index} "
+                    "must define axis_label."
+                )
+            configured_sources = _line_plot_metric_sources(point)
+            point_data = {
+                "label": axis_label,
+                "group": str(point["group"]),
+                "spans_x_axis": axis_label.casefold() == "all",
+            }
+            for axis_config, axis_key in axis_configs:
+                metric_source = str(axis_config["metric"])
+                if configured_sources and metric_source not in configured_sources:
+                    raise ValueError(
+                        f"Line plot {plot_index} group '{point['group']}' does not "
+                        f"declare y-axis metric '{metric_source}' in its metric list."
+                    )
+                values = _line_plot_values(
+                    str(point["group"]),
+                    metric_source,
+                    groups_by_label,
+                    cluster_groups_by_label,
+                    cluster_metric_definitions,
+                    str(axis_config["clustering"])
+                    if axis_config.get("clustering") is not None
+                    else None,
+                )
+                values = _apply_line_plot_transform(
+                    values, axis_config.get("transform", "none")
+                )
+                values_by_axis[axis_key].extend(values)
+                point_data[axis_key] = _line_plot_summary(values) if values else None
+                if not values:
+                    print(
+                        f"Warning: no values for line-plot group '{point['group']}' "
+                        f"and metric '{metric_source}'."
+                    )
+            if not point_data["spans_x_axis"]:
+                axis_labels.add(axis_label)
+            points_by_plot_group.setdefault(plot_group_index, []).append(point_data)
+
+        if not axis_labels:
+            raise ValueError(
+                f"Line plot {plot_index} needs at least one x.groups axis_label "
+                "other than 'all' to define the x-axis."
+            )
+        ordered_labels = sorted(axis_labels, key=_line_plot_axis_sort_key)
+        positions = {label: index for index, label in enumerate(ordered_labels)}
+        output_stem = output_path.with_suffix("")
+        plot_variants = (
+            ("standard_deviation", "standard_deviation", "standard_deviation"),
+            ("standard_error", "standard_error", "standard_error"),
+            ("one_sided_deviation", "lower_deviation", "upper_deviation"),
+        )
+        for variant_name, lower_key, upper_key in plot_variants:
+            figure, left_axis = plt.subplots(figsize=(10, 6))
+            right_axis = left_axis.twinx()
+            y_axes = {"left": left_axis, "right": right_axis}
+            for axis_config, axis_key in axis_configs:
+                axis = y_axes[axis_key]
+                for plot_group_index, group_points in points_by_plot_group.items():
+                    plotted_points = [
+                        point for point in group_points if point[axis_key] is not None
+                    ]
+                    if not plotted_points:
+                        continue
+                    x_values = []
+                    means = []
+                    lower_deviations = []
+                    upper_deviations = []
+                    for point in plotted_points:
+                        point_positions = (
+                            range(len(ordered_labels))
+                            if point["spans_x_axis"]
+                            else [positions[point["label"]]]
+                        )
+                        for x_position in point_positions:
+                            summary = point[axis_key]
+                            x_values.append(x_position)
+                            means.append(summary["mean"])
+                            lower_deviations.append(summary[lower_key])
+                            upper_deviations.append(summary[upper_key])
+                    ordered_data = sorted(
+                        zip(
+                            x_values,
+                            means,
+                            lower_deviations,
+                            upper_deviations,
+                        ),
+                        key=lambda values: values[0],
+                    )
+                    x_values, means, lower_deviations, upper_deviations = map(
+                        list, zip(*ordered_data)
+                    )
+                    plot_group = plot_groups[plot_group_index]
+                    if not isinstance(plot_group, dict) or not plot_group.get("color"):
+                        raise ValueError(
+                            f"Line plot {plot_index} plot_groups[{plot_group_index}] "
+                            "must define a color."
+                        )
+                    color = plot_group["color"]
+                    line_style = _line_plot_line_style(
+                        axis_config.get("line_type", "normal")
+                    )
+                    plot_label = str(
+                        plot_group.get("label") or f"Plot group {plot_group_index + 1}"
+                    )
+                    axis.fill_between(
+                        x_values,
+                        np.asarray(means) - np.asarray(lower_deviations),
+                        np.asarray(means) + np.asarray(upper_deviations),
+                        color=color,
+                        alpha=0.16,
+                    )
+                    axis.plot(
+                        x_values,
+                        np.asarray(means) - np.asarray(lower_deviations),
+                        color=color,
+                        linestyle=line_style,
+                        alpha=0.7,
+                        label="_nolegend_",
+                    )
+                    axis.plot(
+                        x_values,
+                        np.asarray(means) + np.asarray(upper_deviations),
+                        color=color,
+                        linestyle=line_style,
+                        alpha=0.7,
+                        label="_nolegend_",
+                    )
+                    y_error = (
+                        np.asarray([lower_deviations, upper_deviations])
+                        if variant_name == "one_sided_deviation"
+                        else lower_deviations
+                    )
+                    axis.errorbar(
+                        x_values,
+                        means,
+                        yerr=y_error,
+                        fmt="none",
+                        ecolor=color,
+                        capsize=3,
+                    )
+                    axis.plot(
+                        x_values,
+                        means,
+                        color=color,
+                        linestyle=line_style,
+                        marker="o",
+                        label=f"{plot_label} - {axis_config.get('label', axis_config['metric'])}",
+                    )
+
+                lower_limit, upper_limit = _line_plot_axis_limits(
+                    axis_config, values_by_axis[axis_key]
+                )
+                axis.set_ylim(bottom=lower_limit, top=upper_limit)
+            FONT_SIZE = 16
+            left_axis.set_xlabel(str(x_config.get("label", "")), fontsize=FONT_SIZE)
+            left_axis.set_ylabel(str(left_config.get("label", left_config["metric"])), fontsize=FONT_SIZE)
+            right_axis.set_ylabel(str(right_config.get("label", right_config["metric"])), fontsize=FONT_SIZE)
+            left_axis.set_xticks(range(len(ordered_labels)), ordered_labels)
+            left_axis.tick_params(axis="both", labelsize=FONT_SIZE)
+            right_axis.tick_params(axis="both", labelsize=FONT_SIZE)
+
+            title = str(plot_definition.get("name") or f"Line plot {plot_index}")
+            left_axis.set_title(f"{title} ({variant_name.replace('_', ' ')})", fontsize = FONT_SIZE )
+            left_axis.grid(True, axis="y", alpha=0.25)
+            handles, labels = left_axis.get_legend_handles_labels()
+            right_handles, right_labels = right_axis.get_legend_handles_labels()
+            if handles or right_handles:
+                left_axis.legend(
+                    handles + right_handles,
+                    labels + right_labels,
+                    loc="best",
+                    fontsize=FONT_SIZE,
+                )
+            figure.tight_layout()
+            suffix = "" if variant_name == "standard_deviation" else f"_{variant_name}"
+            for extension in ("png", "pdf"):
+                figure_path = output_stem.parent / (
+                    f"{output_stem.name}_lineplot_{plot_index:02d}{suffix}.{extension}"
+                )
+                figure.savefig(figure_path, dpi=300, bbox_inches="tight")
+                print(f"Line plot written to: {figure_path.resolve()}")
+            plt.close(figure)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Analyze test_metrics.csv files and write a LaTeX report.")
     parser.add_argument(
@@ -1659,6 +2083,12 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_RESULTS_ROOT,
         help="Root directory that contains the results folders.",
     )
+    parser.add_argument(
+            "--test_or_eval",
+            type=str,
+            default=TEST_OR_EVAL,
+            help="Use test data or eval data for analysis. Options: 'test' or 'eval'. Default is 'test'.",
+        )
     parser.add_argument(
         "--json_file",
         type=Path,
@@ -1678,13 +2108,18 @@ def main() -> None:
     args = parse_args()
     results_root = args.results_root.resolve()
     json_file = args.json_file.resolve()
+    if "eval_representativeness" in Path(json_file).read_text(): # TODO improve this
+        args.test_or_eval = "eval"
+    else:
+        args.test_or_eval = "test"
+    
 
     config_payload = json.loads(json_file.read_text(encoding="utf-8"))
     comparison_targets = _comparison_targets_by_source(config_payload)
     feature_targets = _feature_targets_by_source(config_payload, results_root)
     feature_clustering_definitions = _feature_clustering_definitions(config_payload)
     groups = _load_groups_from_json(
-        json_file, results_root, comparison_targets, feature_targets
+        json_file, results_root, comparison_targets, feature_targets, test_or_eval=args.test_or_eval
     )
     if not groups:
         raise SystemExit("No groups were defined in the JSON file.")
@@ -1703,8 +2138,9 @@ def main() -> None:
         feature_targets,
         cluster_metric_definitions,
         similarity_comparisons,
+        test_or_eval=args.test_or_eval
     )
-    raw_group_metrics = _collect_group_metrics(groups)
+    raw_group_metrics = _collect_group_metrics(groups, test_or_eval=args.test_or_eval)
     metric_definitions = _selected_metric_definitions(raw_group_metrics, _load_metric_definitions(json_file))
     weight_definitions = _selected_weight_definitions(raw_group_metrics)
     group_metrics = [_normalize_group_metrics(group, metric_definitions) for group in raw_group_metrics]
@@ -1731,6 +2167,7 @@ def main() -> None:
         similarity_values_by_run,
         similarity_observations,
         groups if feature_clustering_definitions else None,
+        test_or_eval=args.test_or_eval
     )
 
     output_path = args.output_tex
@@ -1738,6 +2175,13 @@ def main() -> None:
         output_path = Path.cwd() / f"analyzed_results_{json_file.stem}_{datetime.now().strftime('%Y%m%d')}.tex"
     _write_output(document, output_path)
     _write_metrics_file_list(raw_group_metrics, json_file)
+    _write_line_plots(
+        config_payload,
+        raw_group_metrics,
+        cluster_groups,
+        cluster_metric_definitions,
+        output_path,
+    )
 
 
 if __name__ == "__main__":

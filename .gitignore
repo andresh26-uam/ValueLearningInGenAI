@@ -227,3 +227,6 @@ CLAUDE.md
 opinions_qa/*
 run_multiple_*
 .vscode/*
+
+analyzed_results_*
+wandb_groups_*

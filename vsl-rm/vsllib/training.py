@@ -1541,7 +1541,7 @@ class CtxMORewardTrainer(MORewardTrainer):
                         vs_predicted_per_pair, label_array
                     )
                     bars_path = os.path.join(
-                        output_dir, f"{otype}_{clustering_name}_cluster_metrics_bars.png"
+                        output_dir, f"{otype}_{clustering_name}_cluster_metrics_bars.pdf"
                     )
                     plot_cluster_metrics_bars(
                         cluster_metrics_by_clustering[clustering_name],
@@ -1566,7 +1566,7 @@ class CtxMORewardTrainer(MORewardTrainer):
                     cluster_metrics_by_clustering["overall"] = {"all": overall_metrics}
                     if plot_results:
                         overall_bars_path = os.path.join(
-                            output_dir, f"{otype}_overall_cluster_metrics_bars.png"
+                            output_dir, f"{otype}_overall_cluster_metrics_bars.pdf"
                         )
                         plot_cluster_metrics_bars(
                             cluster_metrics_by_clustering["overall"],
@@ -1605,7 +1605,7 @@ class CtxMORewardTrainer(MORewardTrainer):
                             subset = descriptions[descriptions["clustering"] == clustering_name]
                             description_text_maps[clustering_name] = dict(zip(subset["cluster"], subset["description"]))
                 kmeans_word_cloud_path = os.path.join(
-                    output_dir, f"{otype}_kmeans_word_clouds.png"
+                    output_dir, f"{otype}_kmeans_word_clouds.pdf"
                 )
                 if plot_results or do_llm_summarization:
                     plot_cluster_word_clouds(
@@ -1623,7 +1623,7 @@ class CtxMORewardTrainer(MORewardTrainer):
                         clean_output_path=_clean_chart_path(kmeans_word_cloud_path),
                     )
                 value_system_word_cloud_path = os.path.join(
-                    output_dir, f"{otype}_value_system_word_clouds.png"
+                    output_dir, f"{otype}_value_system_word_clouds.pdf"
                 )
                 if plot_results or do_llm_summarization:
                     plot_cluster_word_clouds(
@@ -1642,7 +1642,7 @@ class CtxMORewardTrainer(MORewardTrainer):
                     )
                 if len(labels) == 3:
                     context_word_cloud_path = os.path.join(
-                        output_dir, f"{otype}_context_word_clouds.png"
+                        output_dir, f"{otype}_context_word_clouds.pdf"
                     )
                     if plot_results or do_llm_summarization:
                         plot_cluster_word_clouds(

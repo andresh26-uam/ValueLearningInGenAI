@@ -2,6 +2,7 @@ import csv
 from datetime import datetime
 from dataclasses import dataclass, field
 from enum import Enum
+import itertools
 import json
 import sys
 from typing import Any, Iterable
@@ -773,6 +774,8 @@ def argument_parser(script_args: ScriptArguments, class_source=ScriptArguments) 
         script_args.loss_func_type_kwargs = {}
     if "n_epochs_for_grounding" in script_args.loss_func_type_kwargs and isinstance(script_args.loss_func_type_kwargs["n_epochs_for_grounding"], float) and script_args.loss_func_type_kwargs["n_epochs_for_grounding"] < 1:
         script_args.loss_func_type_kwargs["n_epochs_for_grounding"] = int(script_args.loss_func_type_kwargs["n_epochs_for_grounding"] * script_args.num_train_epochs)
+    else:
+        script_args.loss_func_type_kwargs["n_epochs_for_grounding"] = int(script_args.num_train_epochs)
     print(f"Using loss function {script_args.loss_func_type} with kwargs {script_args.loss_func_type_kwargs}")
     if script_args.discordance_epsilon < 0:
         script_args.discordance_epsilon = None
@@ -1555,6 +1558,14 @@ def variation_of_information(ground_truth: np.ndarray, predicted: np.ndarray) ->
     h_cols = -np.sum(p_cols * np.log(p_cols))
     return float(h_rows + h_cols - 2.0 * mutual_info_score(None, None, contingency=counts))
 
+def context_cluster_separation(features: np.ndarray, labels: np.ndarray) -> float:
+    # this should be sum over all clusters of the average distance between all pairs of points in that cluster
+    total = 0.0
+    for cluster in np.unique(labels):
+        members = features[labels == cluster].astype(np.float64)
+        if len(members) > 1:
+            total += (pdist(members, metric="euclidean", p=2)**2).mean()
+    return -total
 
 def within_cluster_sum_of_squares(features: np.ndarray, labels: np.ndarray) -> float:
     """WCSS (a.k.a. inertia): sum of squared Euclidean distances of every point to its
@@ -1632,6 +1643,7 @@ CLUSTERING_SIMILARITY_METRICS: Dict[str, SimilarityMetric] = {
 CLUSTERING_QUALITY_METRICS: Dict[str, Callable[[np.ndarray, np.ndarray], float]] = {
     "dunn_index": dunn_index,
     "ray_turi_index": ray_turi_index,
+    "ccs": context_cluster_separation,
     "wcss": within_cluster_sum_of_squares,
     "davies_bouldin_index": lambda x, y: float(davies_bouldin_score(x, y)) if _has_multiple_clusters(y) else float("nan"),
     "calinski_harabasz_index": lambda x, y: float(calinski_harabasz_score(x, y)) if _has_multiple_clusters(y) else float("nan"),

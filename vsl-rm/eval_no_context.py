@@ -96,7 +96,7 @@ class EvalArguments(ScriptArguments):
         metadata={"help": "Dataset columns to use as additional clustering comparisons, formatted FEATURE_<column>_TYPE_<value_system|context>."},
     )
     skip_compare_checkpoints: bool = field(
-        default=False,
+        default=True,
         metadata={"help": "If True, do not analyze alternative checkpoints: ignores compare_checkpoint_paths and never prompts for them."},
     )
     plot_results: bool = field(
@@ -136,6 +136,8 @@ class EvalArguments(ScriptArguments):
 
 
 def _is_valid_checkpoint_dir(path: Path) -> bool:
+    if path is None:
+        return False
     return (
         path.exists()
         and path.is_dir()
@@ -151,7 +153,10 @@ def _auto_solve_candidate_checkpoint_path(path: str, output_path: str) -> Path:
     if not _is_valid_checkpoint_dir(path_obj):
         print(f"Warning: The selected checkpoint path does not contain expected files (config.json): {path_obj}")
         # Attempt to resolve nested checkpoint path
-        sub_dirs = [item for item in os.listdir(path_obj) if os.path.isdir(os.path.join(path_obj, item))]
+        try:
+            sub_dirs = [item for item in os.listdir(path_obj) if os.path.isdir(os.path.join(path_obj, item))]
+        except FileNotFoundError:
+            return None
         if len(sub_dirs) == 1:
             path_obj = path_obj / sub_dirs[0]
         else:
@@ -273,7 +278,7 @@ def _prompt_for_checkpoint_path(output_path: Path, *, allow_finish: bool, datase
             return resolved_checkpoint_path
         print("trying... 2")
 
-def _resolve_compare_checkpoint_paths(script_args: EvalArguments, output_path: Path, main_checkpoint_paths: List[Path]) -> List[Path]:
+def _resolve_compare_checkpoint_paths(script_args: EvalArguments, output_path: Path, main_checkpoint_paths: List[Path], ask=True) -> List[Path]:
     """Alternative checkpoints for the clustering comparison; prompts (OK to finish) for
     invalid supplied paths, or repeatedly when none were supplied."""
     resolved: List[Path] = []
@@ -283,17 +288,18 @@ def _resolve_compare_checkpoint_paths(script_args: EvalArguments, output_path: P
             resolved.append(candidate_path)
             continue
         print(f"Alternative checkpoint path does not exist: {candidate_path}")
-        prompted_path = _prompt_for_checkpoint_path(
-            output_path,
-            allow_finish=True,
-            dataset=script_args.dataset,
-            already_selected=main_checkpoint_paths + resolved,
-        )
-        if prompted_path is not None:
-            resolved.append(prompted_path)
+        if ask:
+            prompted_path = _prompt_for_checkpoint_path(
+                output_path,
+                allow_finish=True,
+                dataset=script_args.dataset,
+                already_selected=main_checkpoint_paths + resolved,
+            )
+            if prompted_path is not None:
+                resolved.append(prompted_path)
     if len(script_args.compare_checkpoint_paths) == 0:
         print("Select alternative checkpoints to compare clusterings against (OK to skip/finish).")
-        while True:
+        while True and ask:
             prompted_path = _prompt_for_checkpoint_path(
                 output_path,
                 allow_finish=True,
@@ -378,9 +384,9 @@ def parse_eval_args() -> tuple[List[EvalArguments], Dict[str, Any]]:
         script_args.compare_checkpoint_paths = []
     elif not script_args.weights_only:
         script_args.compare_checkpoint_paths = [
-            str(path) for path in _resolve_compare_checkpoint_paths(script_args, output_path, resolved_checkpoint_paths)
+            str(path) for path in _resolve_compare_checkpoint_paths(script_args, output_path, resolved_checkpoint_paths, ask=False) if "TODO" not in str(path)
         ]
-    print("RESOLVED.")
+        
     results_root = Path(script_args.results_dir) if script_args.results_dir is not None and os.path.exists(script_args.results_dir) else Path(RESULTS_DIR)
 
     eval_script_args_all: List[EvalArguments] = []
@@ -845,12 +851,13 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
     model.to(device="cpu")
     torch.cuda.empty_cache()
     alternatives: List[ModelClusterings] = []
-    for checkpoint_path in script_args.compare_checkpoint_paths:
-        cache_key = (checkpoint_path, int(script_args.data_seed))
-        if cache_key not in alternatives_cache:
-            alternatives_cache[cache_key] = collect_alternative_clusterings(checkpoint_path, script_args, tokenizer, dataset)
-        if alternatives_cache[cache_key] is not None:
-            alternatives.append(alternatives_cache[cache_key])
+    if not script_args.skip_compare_checkpoints:
+        for checkpoint_path in script_args.compare_checkpoint_paths:
+            cache_key = (checkpoint_path, int(script_args.data_seed))
+            if cache_key not in alternatives_cache:
+                alternatives_cache[cache_key] = collect_alternative_clusterings(checkpoint_path, script_args, tokenizer, dataset)
+            if alternatives_cache[cache_key] is not None:
+                alternatives.append(alternatives_cache[cache_key])
 
     all_ks = sorted(
         {
@@ -904,37 +911,38 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
         _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_cluster_analysis.csv")
 
         similarity_rows = []
-        for alternative in alternatives:
-            for clustering_name in COMPARED_CLUSTERINGS:
-                if clustering_name in main.labels[split_name] and clustering_name in alternative.labels[split_name]:
-                    similarity_rows.append({
-                        "main": main.name, "other": alternative.name, "clustering": clustering_name,
-                        **compare_clusterings(main.labels[split_name][clustering_name],
-                                              alternative.labels[split_name][clustering_name], "main", "other"),
-                    })
-        for feature in feature_clusterings:
-            if feature.clustering not in main.labels[split_name]:
-                raise ValueError(
-                    f"{main.name} does not expose a '{feature.clustering}' "
-                    f"clustering required to compare against {feature.reference}."
+        if not script_args.skip_compare_checkpoints:
+            for alternative in alternatives:
+                for clustering_name in COMPARED_CLUSTERINGS:
+                    if clustering_name in main.labels[split_name] and clustering_name in alternative.labels[split_name]:
+                        similarity_rows.append({
+                            "main": main.name, "other": alternative.name, "clustering": clustering_name,
+                            **compare_clusterings(main.labels[split_name][clustering_name],
+                                                alternative.labels[split_name][clustering_name], "main", "other"),
+                        })
+            for feature in feature_clusterings:
+                if feature.clustering not in main.labels[split_name]:
+                    raise ValueError(
+                        f"{main.name} does not expose a '{feature.clustering}' "
+                        f"clustering required to compare against {feature.reference}."
+                    )
+                feature_labels, _ = _feature_cluster_labels(split_dataset, feature)
+                similarity_rows.append(
+                    {
+                        "main": main.name,
+                        "other": feature.reference,
+                        "clustering": feature.clustering,
+                        **compare_clusterings(
+                            main.labels[split_name][feature.clustering],
+                            feature_labels,
+                            "main",
+                            "feature",
+                        ),
+                    }
                 )
-            feature_labels, _ = _feature_cluster_labels(split_dataset, feature)
-            similarity_rows.append(
-                {
-                    "main": main.name,
-                    "other": feature.reference,
-                    "clustering": feature.clustering,
-                    **compare_clusterings(
-                        main.labels[split_name][feature.clustering],
-                        feature_labels,
-                        "main",
-                        "feature",
-                    ),
-                }
-            )
-        if similarity_rows:
-            _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_clustering_similarity.csv")
-            _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_similarity.csv")
+            if similarity_rows:
+                _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_clustering_similarity.csv")
+                _save_clustering_table(similarity_rows, script_args.results_dir, f"{split_name}_similarity.csv")
     if feature_cluster_detail_rows:
         _save_clustering_table(
             feature_cluster_detail_rows,

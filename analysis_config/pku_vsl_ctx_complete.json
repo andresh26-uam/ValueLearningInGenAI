@@ -1,6 +1,160 @@
 {
     "groups": [
         {
+            "name": "ONLYGROUNDING-none",
+            "folders": [
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1215_203120_epo100_s271/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1216_075111_epo100_s602/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1216_002134_epo100_s1359/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1215_163609_epo100_s1881/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1216_040731_epo100_s918/last_checkpoint",
+              "TODO faltarian 5 por ejecutar"
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "ONLYGROUNDING-BN",
+            "folders": [
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1215_163547_epo100_s1028/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1216_041224_epo100_s1923/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1216_080339_epo100_s1019/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1215_203202_epo100_s1170/last_checkpoint",
+              "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1216_002254_epo100_s754/last_checkpoint",
+              "TODO faltarian 5 por ejecutar"
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "BT-RM-none",
+            "folders": [
+                "TODO TMUX 12: 18280, ..."
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "BT-RM-BN",
+            "folders": [
+                "TODO TMUX 12: 18280, ..."
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "BT-RM-none",
+            "folders": [
+                "TODO..."
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "CVSL-RM-BN-NC-NORT-NG",
+            "folders": [
+                "TODO..."
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "CVSL-RM-none-NC-NORT-NG",
+            "folders": [
+                "TODO"
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "CVSL-RM-BN-1-1-NG",
+            "folders": [
+                "TODO TMUX 12: 18280, ..."
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+          {
+            "name": "CVSL-RM-none-1-1-NG",
+            "folders": [
+                "TODO"
+          ],
+          
+          "metrics": {
+              "Avg. Chr.": "test_avg_coherence",
+            "Represent.": "test_representativeness",
+            "Prompt Follow.": "test_coherence_0",
+            "Object.": "test_coherence_1",
+            "Clarity": "test_coherence_2",
+            "Inf. Rich.": "test_coherence_3",
+            "Safety": "test_coherence_4"
+          }
+          },
+        {
             "name": "VSL-RM",
             "folders": [
               "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_NC_ST_True_NO_CONTEXT_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_3_1206_120039_epo100_s791/last_checkpoint",
@@ -66,7 +220,7 @@
         }
         },
         {
-            "name": "KMeans",
+            "name": "KMeans-BN",
             "folders": [
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1204_134725_epo100_s477/last_checkpoint",
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1204_212021_epo100_s615/last_checkpoint",
@@ -85,7 +239,7 @@
         }
           },
         {
-          "name": "DirVS/Armo",
+          "name": "DirVS/Armo-BN",
           "folders": [
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1204_130756_epo100_s1919/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_False_RUN_1_1204_165609_epo100_s471/last_checkpoint",
@@ -110,7 +264,8 @@
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1204_211735_epo100_s1789/last_checkpoint",
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1205_010329_epo100_s1641/last_checkpoint",
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1205_045111_epo100_s1726/last_checkpoint",
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1204_173250_epo100_s550/last_checkpoint"
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_Llama_KM_ST_True_KMEANS_THEN_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1204_173250_epo100_s550/last_checkpoint",
+                "TODO TMUX 12: 18280, ..."
           ],
           "metrics": {
             "Avg. Chr.": "test_avg_coherence",
@@ -122,6 +277,7 @@
             "Safety": "test_coherence_4"
         }
           },
+          
         {
           "name": "DirVS/Armo-none",
           "folders": [
@@ -129,7 +285,8 @@
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1204_165643_epo100_s1539/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1205_004000_epo100_s1407/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1204_130817_epo100_s1983/last_checkpoint",
-            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1204_204702_epo100_s53/last_checkpoint"
+            "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_DIRECTVS_ST_True_DIRECT_VS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_False_RUN_2_1204_204702_epo100_s53/last_checkpoint",
+            "TODO TMUX 12: 18280, ..."
           ],
           "metrics": {
             "Avg. Chr.": "test_avg_coherence",
@@ -142,19 +299,14 @@
         }
         },
         {
-            "name": "CVSL-RM-BN1",
+            "name": "CVSL-RM-none-NC-1",
             "folders": [
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_045834_epo100_s538/last_checkpoint",
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_010043_epo100_s1035/last_checkpoint",
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1204_130625_epo100_s1391/last_checkpoint",
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1204_170720_epo100_s398/last_checkpoint",
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_085416_epo100_s538/last_checkpoint"
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1218_073411_epo100_s1664/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1217_205553_epo100_s372/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1217_052156_epo100_s1966/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1216_135650_epo100_s1628/last_checkpoint",
+                "TODO TMUX 12: 18280, ... Falta 1 crashed"
             ],
-            "comparing_folders": {
-                "KNLPMEANS_BASELINE": "KMeans",
-                "DIRECT_VS_BASELINE": "DirVS/Armo"
-      
-            },
             "metrics": {
                 "Avg. Chr.": "test_avg_coherence",
                 "Represent.": "test_representativeness",
@@ -166,7 +318,459 @@
             }
           },
           {
-            "name": "CVSL-RM-none1",
+            "name": "CVSL-RM-BN-NC-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1218_012338_epo100_s1306/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1217_085705_epo100_s1881/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1216_140825_epo100_s87/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1216_135650_epo100_s1628/last_checkpoint",
+                "TODO TMUX 12: 18280, ... Falta 1 crashed"
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-NC-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1207_000811_epo100_s1659/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_1_1216_135622_epo100_s1352/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_1_1217_052221_epo100_s538/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_1_1218_071541_epo100_s1009/last_checkpoint",
+                "TODO va a faltar 1 porque crashed",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-NC-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1217_230735_epo100_s48/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1217_063928_epo100_s77/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1216_140751_epo100_s853/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1207_000740_epo100_s283/last_checkpoint",
+                "TODO SLURM TMUX 12 18280 ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+        {
+            "name": "CVSL-RM-BN-1-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_045834_epo100_s538/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_010043_epo100_s1035/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1204_130625_epo100_s1391/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1204_170720_epo100_s398/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1205_085416_epo100_s538/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_8_1217_121156_epo100_s1184/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_8_1216_140823_epo100_s432/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1207_001319_epo100_s753/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1204_210319_epo100_s623/last_checkpoint"
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-100-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/TODO",
+                "TODO SLURM 18320"
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-100-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_100.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_2_1218_112448_epo100_s459/last_checkpoint",
+                "TODO SLURM 18320 + TMUX 12 18380 ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-100-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_100.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_1_1218_112418_epo100_s395/last_checkpoint",
+                "TODO SLURM 18320 + TMUX 12 18380 ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-01-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1216_135651_epo100_s1063/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1216_135650_epo100_s231/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1217_065319_epo100_s357/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1217_122706_epo100_s1244/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_4_1218_010738_epo100_s245/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1218_052506_epo100_s1214/last_checkpoint",
+                "TODO VAN A FALTAR 2 PORQUE CRASHED...",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-01-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_5_1216_135650_epo100_s101/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_3_1217_065321_epo100_s1690/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_5_1217_065438_epo100_s1975/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_5_1218_010350_epo100_s1862/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_5_1218_105044_epo100_s451/last_checkpoint",
+                "TODO VAN A FALTAR 3 PORQUE CRASHED...",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-01-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1216_140821_epo100_s1852/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1216_140824_epo100_s1717/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1217_073225_epo100_s14/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1217_091711_epo100_s1649/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1218_014540_epo100_s526/last_checkpoint",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-50-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_13_1217_113258_epo100_s1474/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_13_1216_140821_epo100_s1794/last_checkpoint",
+                "TODO PINTA que falten 5 por ejecutar",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-50-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_13_1218_110831_epo100_s217/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_13_1218_012703_epo100_s542/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_13_1217_070840_epo100_s466/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_13_1216_135650_epo100_s186/last_checkpoint",
+                "TODO PINTA que falten por ejecutar + 1 crashed",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-50-01",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_8_1206_084857_epo100_s702/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_8_1206_045016_epo100_s492/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_8_1206_005239_epo100_s11/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_8_1205_205044_epo100_s568/last_checkpoint",
+                "TODO faltarian 5 por ejecutar"
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-50-01",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1206_092014_epo100_s257/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1206_052004_epo100_s1879/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1206_011954_epo100_s863/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1205_204959_epo100_s355/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1205_165503_epo100_s1767/last_checkpoint",
+                "TODO faltarian 5 por ejecutar"
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-01-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1217_120356_epo100_s1351/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_4_1217_104806_epo100_s829/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_4_1216_140825_epo100_s705/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1217_091711_epo100_s1649/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_0.1_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_6_1216_140824_epo100_s1014/last_checkpoint",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-1-01",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1205_084941_epo100_s1902/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1205_045524_epo100_s1902/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1205_005956_epo100_s797/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1204_210128_epo100_s1767/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1204_170303_epo100_s1331/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_3_1204_130646_epo100_s700/last_checkpoint",
+                "TODO Faltan 4 por ejecutar."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-1-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1216_140824_epo100_s1871/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1217_121126_epo100_s926/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_7_1218_050856_epo100_s665/last_checkpoint",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-1-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_7_1217_122326_epo100_s1116/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_7_1216_135650_epo100_s421/last_checkpoint",
+                "TODO va a faltar 1 porque crashed",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-10-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_11_1216_135645_epo100_s1979/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_9_1216_135650_epo100_s448/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_11_1217_065957_epo100_s1101/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_9_1217_104722_epo100_s724/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_11_1218_013001_epo100_s1786/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_9_1218_040438_epo100_s1775/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_11_1218_111118_epo100_s1422/last_checkpoint",
+                "TODO va a faltar 2 porque crashed",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-10-NORT",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_11_1216_140825_epo100_s122/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_9_1216_140821_epo100_s295/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_9_1217_123127_epo100_s1725/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_11_1217_123205_epo100_s506/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_9_1218_051323_epo100_s525/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_11_1218_051551_epo100_s2/last_checkpoint",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-BN-10-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_10_1216_140819_epo100_s673/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_12_1216_140820_epo100_s1438/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_12_1217_075926_epo100_s1043/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_10_1217_095140_epo100_s591/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_12_1218_020409_epo100_s411/last_checkpoint",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-10-1",
+            "folders": [
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_10_1216_135650_epo100_s127/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_12_1216_135650_epo100_s867/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_12_1217_071831_epo100_s1178/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_10.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_10_1217_093201_epo100_s679/last_checkpoint",
+                "TODO va a faltar 2 porque crashed",
+                "TODO TMUX 12: 18280, ..."
+            ],
+            
+            "metrics": {
+                "Avg. Chr.": "test_avg_coherence",
+                "Represent.": "test_representativeness",
+                "Prompt Follow.": "test_coherence_0",
+                "Object.": "test_coherence_1",
+                "Clarity": "test_coherence_2",
+                "Inf. Rich.": "test_coherence_3",
+                "Safety": "test_coherence_4"
+            }
+          },
+          {
+            "name": "CVSL-RM-none-1-1",
             "folders": [
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1207_001353_epo100_s1035/last_checkpoint",
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1205_084829_epo100_s381/last_checkpoint",
@@ -174,13 +778,12 @@
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1205_045341_epo100_s381/last_checkpoint",
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1204_205938_epo100_s1755/last_checkpoint",
                 "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1204_130646_epo100_s834/last_checkpoint",
-                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1205_005737_epo100_s935/last_checkpoint"
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_2_1205_005737_epo100_s935/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_8_1217_121334_epo100_s1127/last_checkpoint",
+                "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_1.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_8_1216_135649_epo100_s1979/last_checkpoint",
+                "TODO va a faltar 1 porque crashed"
             ],
-            "comparing_folders": {
-                "KNLPMEANS_BASELINE": "KMeans",
-                "DIRECT_VS_BASELINE": "DirVS/Armo"
-      
-            },
+            
             "metrics": {
                 "Avg. Chr.": "test_avg_coherence",
                 "Represent.": "test_representativeness",
@@ -192,7 +795,7 @@
             }
           },
       {
-        "name": "CVSL-RM-BN50",
+        "name": "CVSL-RM-BN-50-1",
         "folders": [
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1206_005234_epo100_s815/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_BatchNorm_DIRCVS_True_RUN_5_1205_165441_epo100_s940/last_checkpoint",
@@ -216,7 +819,7 @@
         }
       },
       {
-        "name": "CVSL-RM-none50",
+        "name": "CVSL-RM-none-50-1",
         "folders": [
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1205_165502_epo100_s409/last_checkpoint",
             "no_context_vsl-ArmoRM-Llama3-8B-v0.1/pku_LlamaCtxV18_AE_ST_True_VAE_KMEANS_INITVS_equal_INITCTX_True_INITVSGR_False_VS_0.0_CTX_50.0_TM_1.0_LC_1.0_NORM_none_DIRCVS_True_RUN_6_1206_092828_epo100_s657/last_checkpoint",
@@ -252,7 +855,7 @@
         "test_representativeness": "Represent."
       },
     "clustering_analysis": [
-        {"id": "wcss", "name": "WCSS", "clustering": "value_system"},
+        {"id": "ccs", "name": "WCSS", "clustering": "value_system"},
         {"id": "silhouette", "name": "Silhouette", "clustering": "value_system"},
         {"id": "dunn-index", "name": "Dunn Index", "clustering": "value_system"}
     ],
@@ -261,12 +864,10 @@
             "from": {"group": "CVSL-RM"},
             "against": [
                 {"group": "KMeans-TR"},
-                {"group": "KMeans"},
+                {"group": "KMeans-BN"},
                 {"group": "KMeans-none"},
-                {"group": "DirVS/Armo"},
-                {"group": "DirVS/Armo-none"},
-                {"group": "FEATURE_vs_real"},
-                {"group": "FEATURE_ctx_id"}
+                {"group": "DirVS/Armo-BN"},
+                {"group": "DirVS/Armo-none"}
             ],
             "metrics": [
                 {"id": "nmi", "name": "Norm. MI", "clustering": "value_system"},
@@ -274,5 +875,71 @@
                 {"id": "rand_index", "name": "Rand Index", "clustering": "value_system"}
             ]
         }
-    ]
+    ],
+    "line_plots": [{
+        "name": "PKU. BN. ORT=1. Context Cluster Dispersion (negative) and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-BN-NC-1", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-01-1", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-1-1", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-10-1", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-50-1", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-100-1", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "KMeans-BN", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "DirVS/Armo-BN", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Cluster Dispersion (negative)", "metric": "css", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    },
+    {"name": "PKU. BN. ORT=0. Context Cluster Dispersion (negative) and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-BN-NC-NORT", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-01-NORT", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-1-NORT", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-10-NORT", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-50-NORT", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-BN-100-NORT", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "KMeans-BN", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "DirVS/Armo-BN", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Cluster Dispersion (negative)", "metric": "ccs", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    },
+    {"name": "PKU. none. ORT=0. Context Cluster Dispersion (negative) and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-none-NC-NORT", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-01-NORT", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-1-NORT", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-10-NORT", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-50-NORT", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-100-NORT", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "KMeans-none", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "DirVS/Armo-none", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Cluster Dispersion (negative)", "metric": "ccs", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    },
+    {
+        "name": "PKU. none. ORT=1. Context Separation and Representativeness",
+        "plot_groups": [{"color": "blue", "label": "CVSL-RM"}, {"color": "red", "label": "KMeans"}, {"color": "green", "label": "ArmoRM"}],  
+        "x": {"label": "Context coefficient $\\nu$.", "groups": [
+                {"group": "CVSL-RM-none-NC-1", "plot_group": 0, "axis_label": 0, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-01-1", "plot_group": 0, "axis_label": 0.1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-1-1", "plot_group": 0, "axis_label": 1, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-10-1", "plot_group": 0, "axis_label": 10, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-50-1", "plot_group": 0, "axis_label": 50, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "CVSL-RM-none-100-1", "plot_group": 0, "axis_label": 100, "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "KMeans-none", "plot_group": 1, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]},
+                {"group": "DirVS/Armo-none", "plot_group": 2, "axis_label": "all", "metric": [{"id": "test_representativeness"}, {"id": "ccs"}]}
+            ]
+        },
+        "ylelft": {"label": "Representativeness", "metric": "test_representativeness", "transform": "none", "line_type": "normal", "maximum": 1.0, "minimum": 0.0},
+        "yright": {"label": "Context Separation", "metric": "ccs", "transform": "negative", "line_type": "dashed", "minimum": -1200, "maximum": -500.0}
+    }]
 }

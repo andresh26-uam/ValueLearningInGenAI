@@ -247,7 +247,7 @@ def plot_cluster_metrics_bars(cluster_metrics: Dict[Any, Dict[str, float]], valu
                 )
             value_system_text = ", ".join(
                 f"{weight:.3f}" for weight in np.ravel(cluster_value_systems[cluster_label]))
-            clean_titles.append(f"{title}\nmean predicted VS: [{value_system_text}]")
+            clean_titles.append(f"{title}\nmean predicted VS:\n[{value_system_text}]")
         for line in _coherence_and_representativeness_title_lines(metrics):
             if not line.startswith("coherence:") and not line.startswith("representativeness:"):
                 title += f"\n{line}"

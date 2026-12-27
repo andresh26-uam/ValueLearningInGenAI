@@ -331,23 +331,22 @@ done
 if [[ "$DO_TRAIN" == "True" ]]; then
     if [[ -z "$CHECKPOINT_NAME" || "$CHECKPOINT_NAME" == "wait" ]]; then
         echo "Error: Checkpoint name was not set by training script. Omitting eval" >&2
-        exit 0
     fi
     echo "Training completed. Checkpoint name: $CHECKPOINT_NAME"
     
-    echo "EXECUTING EVAL" 
+    #echo "EXECUTING EVAL" 
 
-    bash run_eval.sh \
-    --use_cpu="$CPU" \
-    --gpus="$GPUS" \
-    --model "$MODEL_ALIAS" \
-    --dataset "$DATASET" \
-    "--checkpoint_path=${CHECKPOINT_NAME}" \
-    --do_llm_summarization=False \
-    --tsne_perplexity=30 \
-    --tsne_seed=0 \
-    "--skip_compare_checkpoints=${SKIP_COMPARE_CHECKPOINTS}" \
-    --compare_checkpoint_paths "${KNLPMEANS_BASELINE}" "${DIRECT_VS_BASELINE}"
+    #bash run_eval.sh \
+    #--use_cpu="$CPU" \
+    #--gpus="$GPUS" \
+    #--model "$MODEL_ALIAS" \
+    #--dataset "$DATASET" \
+    #"--checkpoint_path=${CHECKPOINT_NAME}" \
+    #--do_llm_summarization=False \
+    #--tsne_perplexity=30 \
+    #--tsne_seed=0 \
+    #"--skip_compare_checkpoints=${SKIP_COMPARE_CHECKPOINTS}" \
+    #--compare_checkpoint_paths "${KNLPMEANS_BASELINE}" "${DIRECT_VS_BASELINE}"
 
 
 else
