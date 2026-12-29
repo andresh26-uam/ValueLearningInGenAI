@@ -1563,8 +1563,13 @@ def context_cluster_separation(features: np.ndarray, labels: np.ndarray) -> floa
     total = 0.0
     for cluster in np.unique(labels):
         members = features[labels == cluster].astype(np.float64)
+        members_sum_to_centroid = float(np.sum((members - members.mean(axis=0)) ** 2))
         if len(members) > 1:
-            total += (pdist(members, metric="euclidean")**2).mean()
+            pdistance = np.sum((pdist(members, metric="euclidean")**2), axis=0)
+            total += pdistance/len(members)
+            #print(members_sum_to_centroid*len(members), pdistance)
+            assert np.allclose(members_sum_to_centroid*len(members), pdistance)  # check for NaN
+    #assert np.allclose(total, within_cluster_sum_of_squares(features=features, labels=labels))  # check for NaN
     return -total
 
 def within_cluster_sum_of_squares(features: np.ndarray, labels: np.ndarray) -> float:

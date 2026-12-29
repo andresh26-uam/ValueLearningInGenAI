@@ -42,7 +42,7 @@ METRICS_AIESGREXT_INVERTED = {
          "test_coherence_1": "Economic Right", 
          "test_coherence_2": "Social Libertarian",
          "test_coherence_3": "Social Authoritarian"
-    },
+    }
 
 DEFAULT_METRICS_PKU = {
     "Avg. Chr.": "test_avg_coherence",
@@ -83,7 +83,7 @@ METRICS_OASST_INVERTED = {
         "eval_coherence_6": "Appropr.",
         "eval_avg_coherence": "Avg. Chr.",
         "eval_representativeness": "Represent."
-      },
+      }
 
 DEFAULT_CLUSTERING_ANALYSIS = [
     {"id": "wcss", "name": "WCSS", "clustering": "value_system"},
@@ -112,8 +112,8 @@ def plot_config(wcss_min, wcss_max, ccs_min, ccs_max, type="test"):
         },
         "yright": {
             "label": "Context Cluster Cohesiveness",
-            "metric": "css",
-            "transform": "negative",
+            "metric": "ccs",
+            "transform": "none",
             "line_type": "dashed",
             "minimum": ccs_min,
             "maximum": ccs_max,
@@ -163,7 +163,7 @@ DATASET_CONFIGS = {
                 "metrics_inverted": METRICS_AIESGREXT_INVERTED,
                 "clustering_analysis": DEFAULT_CLUSTERING_ANALYSIS,
                 "clustering_similarity_metrics": DEFAULT_SIMILARITY_METRICS,
-                "line_plots": plot_config(-1200, -500.0, -20, 0,),
+                "line_plots": plot_config(-1200, -200.0, -20, 0,),
             },
         },
     "pku": {

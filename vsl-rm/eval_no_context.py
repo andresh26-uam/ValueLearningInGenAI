@@ -374,7 +374,7 @@ def parse_eval_args() -> tuple[List[EvalArguments], Dict[str, Any]]:
             if prompted_path is None:
                 if len(resolved_checkpoint_paths) == 0:
                     print(f"There are no valid checkpoint paths available for model type: {script_args.model_name}. Revise the folders in {output_path}")
-                    exit(0)
+                    
                 assert len(resolved_checkpoint_paths) > 0, "At least one valid checkpoint path must be provided."
                 break
             else:
@@ -909,7 +909,7 @@ def evaluate_clusterings(script_args: EvalArguments, model: MORMForClassificatio
                 )
         _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_clustering_analysis.csv")
         _save_clustering_table(analysis_rows, script_args.results_dir, f"{split_name}_cluster_analysis.csv")
-
+        
         similarity_rows = []
         if not script_args.skip_compare_checkpoints:
             for alternative in alternatives:
@@ -1064,7 +1064,7 @@ def main() -> None:
         print("Eval evaluation complete.")
         print(f"Checkpoint: {script_args.checkpoint_path}")
         print(f"CSV saved to: {Path(script_args.results_dir).resolve()}")
-
+        print("IF IS INSTANCE---")
         if isinstance(trainer, CtxMORewardTrainer):
             trainer: CtxMORewardTrainer
 
@@ -1218,14 +1218,18 @@ def main() -> None:
                                                llm_provider=script_args.llm_provider)
             print("Saving context evaluation...")
             save_context_evaluation(output, output_dir=script_args.results_dir)
-
+            print("DOING CLUSTER METRICS", script_args.compute_cluster_metrics)
+            
             if script_args.compute_cluster_metrics:
+
                 evaluate_clusterings(script_args, model, tokenizer, dataset,
                                      {"validation": others_eval, "test": others_test},
                                      alternatives_cache)
+        
         elif script_args.compare_checkpoint_paths:
             print(f"Warning: {script_args.checkpoint_path} is a NO_CONTEXT model (no clustering); skipping the clustering comparison.")
-
+        else:
+            print("IT IS NOT INSTANCE---")
         model = model.to(device="cpu")
         embed_model = embed_model.to(device="cpu") if embed_model is not None else None
         del trainer, dataset, model, tokenizer, dc, embed_model

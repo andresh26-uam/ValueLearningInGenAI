@@ -596,6 +596,7 @@ def _load_groups_from_json(
                     if raw_folder.casefold() in folder.parent.as_posix().casefold()
                     and not _has_todo_folder(folder.parent)
                 ]
+                
                 if len(matching_checkpoints) == 1:
                     resolved = matching_checkpoints[0]
                 else:
@@ -679,25 +680,26 @@ def _ensure_cluster_analysis_outputs(
     similarity_requirements: dict[
         str, list[tuple[str | FeatureClusteringDefinition, ClusterMetricDefinition]]
     ] = {}
-    for source_group, against_group, metrics in similarity_comparisons:
-        for source_folder in source_group.folders:
-            source_key = _folder_reference_key(source_folder, results_root)
-            requirements = similarity_requirements.setdefault(source_key, [])
-            targets = (
-                [against_group]
-                if isinstance(against_group, FeatureClusteringDefinition)
-                else against_group.folders
-            )
-            for against_target in targets:
-                for metric in metrics:
-                    requirement = (
-                        against_target
-                        if isinstance(against_target, FeatureClusteringDefinition)
-                        else str(against_target),
-                        metric,
-                    )
-                    if requirement not in requirements:
-                        requirements.append(requirement)
+    if similarity_comparisons is not None:
+        for source_group, against_group, metrics in similarity_comparisons:
+            for source_folder in source_group.folders:
+                source_key = _folder_reference_key(source_folder, results_root)
+                requirements = similarity_requirements.setdefault(source_key, [])
+                targets = (
+                    [against_group]
+                    if isinstance(against_group, FeatureClusteringDefinition)
+                    else against_group.folders
+                )
+                for against_target in targets:
+                    for metric in metrics:
+                        requirement = (
+                            against_target
+                            if isinstance(against_target, FeatureClusteringDefinition)
+                            else str(against_target),
+                            metric,
+                        )
+                        if requirement not in requirements:
+                            requirements.append(requirement)
 
     evaluated_folders = set()
     for group in groups:
@@ -706,7 +708,6 @@ def _ensure_cluster_analysis_outputs(
             if folder_key in evaluated_folders:
                 continue
             evaluated_folders.add(folder_key)
-
             cluster_analysis_csv = folder / "test_clustering_analysis.csv"
             legacy_cluster_analysis_csv = folder / "test_cluster_analysis.csv"
             similarity_csv = folder / "test_similarity.csv"
@@ -726,7 +727,11 @@ def _ensure_cluster_analysis_outputs(
                 or not _cluster_analysis_csv_is_complete(
                     analysis_csv, cluster_metric_definitions, folder, results_root
                 )
-            )
+            ) 
+            
+            if "NO_CONTEXT" in str(folder):
+                needs_cluster_analysis = False
+                needs_similarity = False
             existing_similarity_csv = next(
                 (
                     path
@@ -749,7 +754,7 @@ def _ensure_cluster_analysis_outputs(
                     folder / f"{test_or_eval}_feature_clusters.csv", compare_features
                 )
             )
-            if needs_cluster_analysis or needs_similarity or needs_feature_values:
+            if needs_cluster_analysis or (needs_similarity and not SKIP_COMPARE_CHECKPOINTS) or needs_feature_values:
                 _run_evaluation(folder_key, compare_paths, compare_features)
 
 
@@ -830,11 +835,13 @@ def _load_metric_definitions(json_file: Path) -> list[MetricDefinition]:
         return metric_definitions
 
     if isinstance(raw_metrics, list):
+        print("RAW METRICS LIST???,", raw_metrics)
         for index, item in enumerate(raw_metrics):
             if isinstance(item, str):
                 metric_definitions.append(MetricDefinition(source=item, label=item))
                 continue
             if isinstance(item, dict):
+                print("ITEM???,", item)
                 source_name = item.get("source") or item.get("name") or item.get("metric")
                 if source_name is None:
                     raise ValueError(f"Metric entry {index} does not define a source field")
@@ -1807,6 +1814,9 @@ def _line_plot_axis_limits(
         and upper_limit is not None
         and lower_limit >= upper_limit
     ):
+        print(
+            f"Warning: Y-axis minimum ({lower_limit}) is not less than maximum ({upper_limit}). Adjusting limits to fit the data."
+        )
         raise ValueError("Y-axis minimum must be less than its maximum.")
     return lower_limit, upper_limit
 
@@ -2118,9 +2128,11 @@ def main() -> None:
     comparison_targets = _comparison_targets_by_source(config_payload)
     feature_targets = _feature_targets_by_source(config_payload, results_root)
     feature_clustering_definitions = _feature_clustering_definitions(config_payload)
+    
     groups = _load_groups_from_json(
         json_file, results_root, comparison_targets, feature_targets, test_or_eval=args.test_or_eval
     )
+    
     if not groups:
         raise SystemExit("No groups were defined in the JSON file.")
 
@@ -2130,7 +2142,10 @@ def main() -> None:
     cluster_metric_definitions = _feature_cluster_metric_definitions(
         base_cluster_metric_definitions, feature_clustering_definitions
     )
-    similarity_comparisons = _similarity_comparisons(config_payload, groups)
+    if not SKIP_COMPARE_CHECKPOINTS:
+        similarity_comparisons = _similarity_comparisons(config_payload, groups)
+    else:
+        similarity_comparisons = None
     _ensure_cluster_analysis_outputs(
         groups,
         results_root,
@@ -2140,6 +2155,7 @@ def main() -> None:
         similarity_comparisons,
         test_or_eval=args.test_or_eval
     )
+
     raw_group_metrics = _collect_group_metrics(groups, test_or_eval=args.test_or_eval)
     metric_definitions = _selected_metric_definitions(raw_group_metrics, _load_metric_definitions(json_file))
     weight_definitions = _selected_weight_definitions(raw_group_metrics)
@@ -2156,7 +2172,7 @@ def main() -> None:
     ) = _collect_similarity_values(
         similarity_comparisons,
         results_root,
-    )
+    ) if not SKIP_COMPARE_CHECKPOINTS else ([], {}, [])
     document = _build_document(
         group_metrics,
         metric_definitions,
