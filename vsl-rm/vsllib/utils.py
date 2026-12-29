@@ -1564,7 +1564,7 @@ def context_cluster_separation(features: np.ndarray, labels: np.ndarray) -> floa
     for cluster in np.unique(labels):
         members = features[labels == cluster].astype(np.float64)
         if len(members) > 1:
-            total += (pdist(members, metric="euclidean", p=2)**2).mean()
+            total += (pdist(members, metric="euclidean")**2).mean()
     return -total
 
 def within_cluster_sum_of_squares(features: np.ndarray, labels: np.ndarray) -> float:

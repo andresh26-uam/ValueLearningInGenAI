@@ -1938,8 +1938,8 @@ def _write_line_plots(
         positions = {label: index for index, label in enumerate(ordered_labels)}
         output_stem = output_path.with_suffix("")
         plot_variants = (
-            ("standard_deviation", "standard_deviation", "standard_deviation"),
-            ("standard_error", "standard_error", "standard_error"),
+            #("standard_deviation", "standard_deviation", "standard_deviation"),
+            #("standard_error", "standard_error", "standard_error"),
             ("one_sided_deviation", "lower_deviation", "upper_deviation"),
         )
         for variant_name, lower_key, upper_key in plot_variants:
@@ -2066,7 +2066,7 @@ def _write_line_plots(
                 )
             figure.tight_layout()
             suffix = "" if variant_name == "standard_deviation" else f"_{variant_name}"
-            for extension in ("png", "pdf"):
+            for extension in ("pdf", ):
                 figure_path = output_stem.parent / (
                     f"{output_stem.name}_lineplot_{plot_index:02d}{suffix}.{extension}"
                 )

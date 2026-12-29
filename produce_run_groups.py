@@ -99,8 +99,26 @@ DEFAULT_SIMILARITY_METRICS = [
 ]
 
 
-def plot_config(wcss_min, wcss_max, type="test"):
-    return {
+def plot_config(wcss_min, wcss_max, ccs_min, ccs_max, type="test"):
+    return [{
+        "metrics": ["test_representativeness" if type=="test" else "eval_representativeness", "ccs"],
+        "yleft": {
+            "label": "Representativeness",
+            "metric": "test_representativeness" if type=="test" else "eval_representativeness",
+            "transform": "none",
+            "line_type": "normal",
+            "minimum": 0.0,
+            "maximum": 1.0,
+        },
+        "yright": {
+            "label": "Context Cluster Cohesiveness",
+            "metric": "css",
+            "transform": "negative",
+            "line_type": "dashed",
+            "minimum": ccs_min,
+            "maximum": ccs_max,
+        },
+    },{
         "metrics": ["test_representativeness" if type=="test" else "eval_representativeness", "wcss"],
         "yleft": {
             "label": "Representativeness",
@@ -111,14 +129,14 @@ def plot_config(wcss_min, wcss_max, type="test"):
             "maximum": 1.0,
         },
         "yright": {
-            "label": "Context Cluster Separation",
+            "label": "Negative WCSS",
             "metric": "wcss",
             "transform": "negative",
             "line_type": "dashed",
             "minimum": wcss_min,
             "maximum": wcss_max,
         },
-    }
+    }]
 
 
 # The OASST axis limits are provisional and should be adjusted to its data.
@@ -145,7 +163,7 @@ DATASET_CONFIGS = {
                 "metrics_inverted": METRICS_AIESGREXT_INVERTED,
                 "clustering_analysis": DEFAULT_CLUSTERING_ANALYSIS,
                 "clustering_similarity_metrics": DEFAULT_SIMILARITY_METRICS,
-                "line_plots": plot_config(-1200, -500.0),
+                "line_plots": plot_config(-1200, -500.0, -20, 0,),
             },
         },
     "pku": {
@@ -170,7 +188,7 @@ DATASET_CONFIGS = {
             "metrics_inverted": METRICS_PKU_INVERTED,
             "clustering_analysis": DEFAULT_CLUSTERING_ANALYSIS,
             "clustering_similarity_metrics": DEFAULT_SIMILARITY_METRICS,
-            "line_plots": plot_config(-1200, -500.0),
+            "line_plots": plot_config(-1200, -500.0, -20, 0,),
         },
     },
     "oasst_": {
@@ -197,7 +215,7 @@ DATASET_CONFIGS = {
             "metrics_inverted": METRICS_OASST_INVERTED,
             "clustering_analysis": DEFAULT_CLUSTERING_ANALYSIS,
             "clustering_similarity_metrics": DEFAULT_SIMILARITY_METRICS,
-            "line_plots": plot_config(-1200, -500.0, "eval"),
+            "line_plots": plot_config(-1200, -500.0, -20, 0, "eval"),
         },
     },
     "oasstfl": {
@@ -224,7 +242,7 @@ DATASET_CONFIGS = {
                 "metrics_inverted": METRICS_OASST_INVERTED,
                 "clustering_analysis": DEFAULT_CLUSTERING_ANALYSIS,
                 "clustering_similarity_metrics": DEFAULT_SIMILARITY_METRICS,
-                "line_plots": plot_config(-1200, -500.0, "eval"),
+                "line_plots": plot_config(-1200, -500.0, -20, 0, "eval"),
             },
         },
 }
@@ -463,47 +481,49 @@ def generate_clustering_similarity(specs, similarity_metrics):
 def generate_line_plots(dataset, dataset_config):
     params = dataset_config["cvsl_parameters"]
     visual = dataset_config["line_plots"]
+
     plots = []
-    for loss, norm, orth in product(
-        params["loss_func_type"], ["BatchNorm", "none"] if dataset_config["uses_none"] and dataset_config["uses_bn"] else ["BatchNorm"] if dataset_config["uses_bn"] else ["none"],
-        params["vae_orthogonality_coefficient"],
-    ):
-        if loss != "DEFAULT":
-            continue
-        norm_label = "BN" if norm == "BatchNorm" else "none"
-        loss_label = "NG" if loss == "ONLY_VALUE_SYSTEM" else "DEFAULT"
-        x_groups = []
-        for ctx in params["ctx_coefficient"]:
-            x_groups.append({
-                "group": make_cvsl_group_name(loss, norm, ctx, orth),
-                "plot_group": 0,
-                "axis_label": ctx,
-                "metric": [{"id": mid} for mid in visual["metrics"]],
-            })
-        for baseline, plot_group in (
-            (f"KMeans-{norm_label}", 1),
-            (f"DirVS/Armo-{norm_label}", 2),
+    for v in visual:
+        for loss, norm, orth in product(
+            params["loss_func_type"], ["BatchNorm", "none"] if dataset_config["uses_none"] and dataset_config["uses_bn"] else ["BatchNorm"] if dataset_config["uses_bn"] else ["none"],
+            params["vae_orthogonality_coefficient"],
         ):
-            x_groups.append({
-                "group": baseline,
-                "plot_group": plot_group,
-                "axis_label": "all",
-                "metric": [{"id": mid} for mid in visual["metrics"]],
+            if loss != "DEFAULT":
+                continue
+            norm_label = "BN" if norm == "BatchNorm" else "none"
+            loss_label = "NG" if loss == "ONLY_VALUE_SYSTEM" else "DEFAULT"
+            x_groups = []
+            for ctx in params["ctx_coefficient"]:
+                x_groups.append({
+                    "group": make_cvsl_group_name(loss, norm, ctx, orth),
+                    "plot_group": 0,
+                    "axis_label": ctx,
+                    "metric": [{"id": mid} for mid in v["metrics"]],
+                })
+            for baseline, plot_group in (
+                (f"KMeans-{norm_label}", 1),
+                (f"DirVS/Armo-{norm_label}", 2),
+            ):
+                x_groups.append({
+                    "group": baseline,
+                    "plot_group": plot_group,
+                    "axis_label": "all",
+                    "metric": [{"id": mid} for mid in v["metrics"]],
+                })
+            plots.append({
+                "name": (
+                    f"{dataset.upper()}. {norm_label}. ORT={orth}. {loss_label}. "
+                    "Context Cluster Separation and Representativeness"
+                ),
+                "plot_groups": [
+                    {"color": "blue", "label": "CVSL-RM"},
+                    {"color": "red", "label": "KMeans"},
+                    {"color": "green", "label": "ArmoRM"},
+                ],
+                "x": {"label": "Context coefficient $\\nu$.", "groups": x_groups},
+                "ylelft": dict(v["yleft"]),  # Match supplied JSON schema spelling
+                "yright": dict(v["yright"]),
             })
-        plots.append({
-            "name": (
-                f"{dataset.upper()}. {norm_label}. ORT={orth}. {loss_label}. "
-                "Context Cluster Separation and Representativeness"
-            ),
-            "plot_groups": [
-                {"color": "blue", "label": "CVSL-RM"},
-                {"color": "red", "label": "KMeans"},
-                {"color": "green", "label": "ArmoRM"},
-            ],
-            "x": {"label": "Context coefficient $\\nu$.", "groups": x_groups},
-            "ylelft": dict(visual["yleft"]),  # Match supplied JSON schema spelling
-            "yright": dict(visual["yright"]),
-        })
     return plots
 
 
@@ -564,7 +584,7 @@ def main():
             f"Available: {list(DATASET_CONFIGS[args.dataset])}"
         )
     config = DATASET_CONFIGS[args.dataset][args.model]
-    output = Path(args.output or f"wandb_groups_{args.dataset}_{args.model}.json")
+    output = Path(args.output or f"analysis_config/wandb_groups_{args.dataset}_{args.model}.json")
     specs = generate_group_specs(config)
     runs = fetch_runs(args.entity, args.project, config["defaults"], args.model, args.dataset)
     result, unmatched = generate_output(
